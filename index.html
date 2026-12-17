@@ -2,15 +2,44 @@
 <html lang="en">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
 
-<title>Kids Fun World</title>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="theme-color" content="#29265B">
+
+<meta name="description"
+content="Welcome to Wonderverse. Explore, learn and play in a magical universe.">
+
+<title>Wonderverse | Kids Fun World</title>
 
 <style>
 
-/* BASIC SETTINGS */
+/* =================================
+   1. DESIGN SYSTEM
+================================= */
+
+:root {
+
+    --primary: #7765E3;
+    --deep: #29265B;
+    --mint: #62DCC5;
+    --coral: #FF806E;
+    --yellow: #FFD166;
+
+    --background: #F5F3FF;
+    --white: #FFFFFF;
+    --text: #29265B;
+    --muted: #77758D;
+
+    --radius: 22px;
+
+    --shadow:
+    0 8px 25px rgba(41,38,91,0.08);
+
+}
 
 * {
     margin: 0;
@@ -18,319 +47,1182 @@ content="width=device-width, initial-scale=1.0">
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #F1F5FF;
-    color: #263238;
+
+    font-family:
+    "Trebuchet MS",
+    Arial,
+    sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+    min-height: 100dvh;
+
+    overflow-x: hidden;
+
+    -webkit-tap-highlight-color: transparent;
+
 }
 
-/* HEADER */
+button {
+    font: inherit;
+    cursor: pointer;
+}
 
-header {
-    background: #6C63FF;
+button:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 4px;
+}
+
+/* =================================
+   2. HEADER
+================================= */
+
+.header {
+
+    width: 100%;
+
+    padding:
+    max(16px, env(safe-area-inset-top))
+    5% 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    background: var(--white);
+
+}
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.logo-icon {
+
+    width: 42px;
+    height: 42px;
+
+    background: var(--primary);
+
+    border-radius: 14px;
+
+    display: grid;
+
+    place-items: center;
+
     color: white;
-    padding: 22px 16px;
-    text-align: center;
-    border-radius: 0 0 25px 25px;
+
+    font-size: 23px;
+
 }
 
-header h1 {
-    font-size: clamp(25px, 6vw, 36px);
+.logo h1 {
+
+    font-size: clamp(17px, 4vw, 23px);
+
+    font-weight: 900;
+
+    letter-spacing: -0.7px;
+
 }
 
-header p {
-    margin-top: 8px;
+.logo span {
+    color: var(--primary);
+}
+
+.header-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.reward {
+
+    background: #FFF5D9;
+
+    color: #9C7110;
+
+    padding: 10px 14px;
+
+    border-radius: 25px;
+
     font-size: 14px;
+
+    font-weight: bold;
+
 }
 
-/* MAIN CONTAINER */
+/* =================================
+   3. MAIN CONTAINER
+================================= */
 
 .container {
+
     width: 100%;
-    max-width: 900px;
+
+    max-width: 1200px;
+
     margin: auto;
-    padding: 18px;
+
+    padding: 22px 5% 110px;
+
 }
 
-/* WELCOME BOX */
+/* =================================
+   4. HERO SECTION
+================================= */
 
-.welcome {
-    background: #FFE6A7;
-    padding: 20px;
-    border-radius: 18px;
-    margin-bottom: 24px;
+.hero {
+
+    background:
+
+    radial-gradient(
+        circle at 85% 15%,
+        #A99BFF 0%,
+        transparent 35%
+    ),
+
+    linear-gradient(
+        125deg,
+        #35316D,
+        #7765E3
+    );
+
+    border-radius: 28px;
+
+    padding: 25px;
+
+    min-height: 220px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    color: white;
+
+    box-shadow: var(--shadow);
+
 }
 
-.welcome h2 {
-    font-size: 21px;
-    margin-bottom: 8px;
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 65%;
+
 }
 
-/* SECTION TITLE */
+.hero-tag {
 
-.section-title {
-    font-size: 21px;
+    display: inline-block;
+
+    background: rgba(255,255,255,0.18);
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
     margin-bottom: 15px;
+
 }
 
-/* GAME GRID */
+.hero h2 {
 
-.game-grid {
+    font-size: clamp(25px, 5vw, 38px);
+
+    line-height: 1.2;
+
+    margin-bottom: 10px;
+
+}
+
+.hero p {
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: #E8E4FF;
+
+}
+
+.hero-button {
+
+    margin-top: 18px;
+
+    background: var(--yellow);
+
+    color: var(--deep);
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 30px;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+    min-height: 44px;
+
+}
+
+.hero-button:active {
+    transform: scale(0.96);
+}
+
+/* =================================
+   5. ORIGINAL ZUNO MASCOT
+================================= */
+
+.mascot {
+
+    width: clamp(105px, 25vw, 190px);
+
+    flex-shrink: 0;
+
+    animation: float 3s ease-in-out infinite;
+
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+/* =================================
+   6. SECTION HEADINGS
+================================= */
+
+.section {
+
+    margin-top: 32px;
+
+}
+
+.section-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 17px;
+
+}
+
+.section-heading h2 {
+
+    font-size: clamp(19px, 4vw, 25px);
+
+    font-weight: 900;
+
+}
+
+.section-heading p {
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+}
+
+/* =================================
+   7. WORLD CARDS
+================================= */
+
+.world-grid {
+
     display: grid;
+
     grid-template-columns:
     repeat(2, minmax(0, 1fr));
 
     gap: 14px;
+
 }
 
-/* GAME CARDS */
+.world-card {
 
-.game-card {
-    background: white;
-    padding: 18px 10px;
-    border-radius: 18px;
-    text-align: center;
-    box-shadow: 0 3px 10px
-    rgba(0,0,0,0.06);
+    min-width: 0;
 
-    cursor: pointer;
-    transition: transform 0.2s;
-}
-
-.game-card:active {
-    transform: scale(0.96);
-}
-
-.game-icon {
-    font-size: 42px;
-    margin-bottom: 10px;
-}
-
-.game-card h3 {
-    font-size: 16px;
-    margin-bottom: 6px;
-}
-
-.game-card p {
-    font-size: 12px;
-    color: #777;
-}
-
-.play-btn {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 9px 18px;
-    background: #6C63FF;
-    color: white;
-    border-radius: 20px;
     border: none;
-    font-size: 13px;
-}
 
-/* GAME AREA */
+    border-radius: var(--radius);
 
-#gameScreen {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #E8F5FF;
-    z-index: 10;
-    padding: 15px;
-}
+    padding: 17px 12px;
 
-.game-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
+    text-align: left;
 
-.back-btn {
-    background: #6C63FF;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 20px;
-}
-
-.game-info {
-    font-weight: bold;
-    font-size: 16px;
-}
-
-#playArea {
     position: relative;
-    height: 75vh;
-    margin-top: 15px;
-    background: white;
-    border-radius: 20px;
+
     overflow: hidden;
-    border: 2px solid #D6E4FF;
+
+    min-height: 175px;
+
+    color: var(--deep);
+
+    box-shadow: var(--shadow);
+
+    transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+
 }
 
-.balloon {
+.world-card:active {
+
+    transform: scale(0.96);
+
+}
+
+.world-card h3 {
+
+    font-size: 16px;
+
+    margin-bottom: 7px;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.world-card p {
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 85%;
+
+}
+
+.world-icon {
+
+    font-size: 43px;
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.world-number {
+
     position: absolute;
-    font-size: 45px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    touch-action: manipulation;
-    animation: float 1.5s infinite alternate;
+
+    bottom: 10px;
+
+    right: 12px;
+
+    font-size: 11px;
+
+    opacity: 0.5;
+
+    font-weight: bold;
+
 }
 
-@keyframes float {
-    from { transform: translateY(0); }
-    to { transform: translateY(-12px); }
+/* WORLD COLOURS */
+
+.brain {
+    background: #DED8FF;
 }
 
-#startBtn {
-    margin-top: 15px;
-    padding: 14px 25px;
-    background: #FF6B6B;
-    color: white;
-    border: none;
-    border-radius: 25px;
-    font-size: 17px;
+.number {
+    background: #CFF5EC;
 }
 
-/* FOOTER */
+.color {
+    background: #FFE0D9;
+}
 
-footer {
-    text-align: center;
-    padding: 25px;
+.nature {
+    background: #E0F1C8;
+}
+
+.adventure {
+    background: #D7E7FF;
+}
+
+.world-card:nth-child(5) {
+    grid-column: 1 / -1;
+    min-height: 145px;
+}
+
+/* =================================
+   8. DISCOVERY SECTION
+================================= */
+
+.discovery {
+
+    background: white;
+
+    border-radius: 22px;
+
+    padding: 20px;
+
+    margin-top: 30px;
+
+    box-shadow: var(--shadow);
+
+}
+
+.discovery h2 {
+
+    font-size: 19px;
+
+    margin-bottom: 8px;
+
+}
+
+.discovery p {
+
     font-size: 13px;
-    color: #777;
+
+    line-height: 1.6;
+
+    color: var(--muted);
+
 }
 
-@media (min-width: 650px) {
-    .game-grid {
+/* =================================
+   9. BOTTOM NAVIGATION
+================================= */
+
+.bottom-nav {
+
+    position: fixed;
+
+    bottom: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    background: white;
+
+    display: flex;
+
+    justify-content: space-around;
+
+    align-items: center;
+
+    padding:
+    12px 5%
+    max(12px, env(safe-area-inset-bottom));
+
+    box-shadow:
+    0 -5px 20px rgba(41,38,91,0.08);
+
+    z-index: 20;
+
+}
+
+.nav-item {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 5px;
+
+    min-width: 48px;
+
+    min-height: 44px;
+
+}
+
+.nav-item span {
+
+    font-size: 22px;
+
+}
+
+.nav-item.active {
+
+    color: var(--primary);
+
+    font-weight: bold;
+
+}
+
+/* =================================
+   10. WORLD POPUP
+================================= */
+
+.modal {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(20,18,55,0.65);
+
+    z-index: 50;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+}
+
+.modal.show {
+
+    display: flex;
+
+}
+
+.modal-box {
+
+    background: white;
+
+    width: 100%;
+
+    max-width: 380px;
+
+    padding: 28px;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    animation: appear 0.25s ease;
+
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+.modal-icon {
+
+    font-size: 55px;
+
+    margin-bottom: 15px;
+
+}
+
+.modal-box h2 {
+
+    margin-bottom: 10px;
+
+}
+
+.modal-box p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+}
+
+.close-btn {
+
+    margin-top: 20px;
+
+    border: none;
+
+    background: var(--primary);
+
+    color: white;
+
+    padding: 12px 28px;
+
+    border-radius: 25px;
+
+    min-height: 44px;
+
+}
+
+/* =================================
+   11. RESPONSIVE TABLET
+================================= */
+
+@media (min-width: 600px) {
+
+    .container {
+        padding-top: 30px;
+    }
+
+    .hero {
+        min-height: 280px;
+        padding: 35px;
+    }
+
+    .world-grid {
+
         grid-template-columns:
         repeat(3, minmax(0, 1fr));
+
+        gap: 20px;
+
     }
+
+    .world-card:nth-child(5) {
+        grid-column: auto;
+        min-height: 175px;
+    }
+
+}
+
+/* =================================
+   12. LARGE TABLETS
+================================= */
+
+@media (min-width: 840px) {
+
+    .container {
+        padding-left: 35px;
+        padding-right: 35px;
+    }
+
+    .world-grid {
+
+        grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    }
+
+    .world-card:nth-child(5) {
+        grid-column: auto;
+    }
+
+    .hero {
+        min-height: 320px;
+    }
+
+}
+
+/* =================================
+   13. SMALL PHONES
+================================= */
+
+@media (max-width: 359px) {
+
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .header {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .logo h1 {
+        font-size: 16px;
+    }
+
+    .reward {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 17px;
+    }
+
+    .hero-content {
+        max-width: 67%;
+    }
+
+    .hero p {
+        font-size: 12px;
+    }
+
+    .world-card {
+        padding: 13px 9px;
+    }
+
+    .world-card h3 {
+        font-size: 14px;
+    }
+
+}
+
+/* =================================
+   14. LANDSCAPE
+================================= */
+
+@media (orientation: landscape)
+and (max-height: 500px) {
+
+    .container {
+        padding-top: 15px;
+    }
+
+    .hero {
+        min-height: 180px;
+    }
+
+    .mascot {
+        width: 110px;
+    }
+
+}
+
+/* =================================
+   15. ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
 }
 
 </style>
+
 </head>
 
 <body>
 
-<header>
-    <h1>🎮 Kids Fun World</h1>
-    <p>Learn • Play • Explore</p>
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="logo">
+
+        <div class="logo-icon">✦</div>
+
+        <h1>WONDER<span>VERSE</span></h1>
+
+    </div>
+
+    <div class="header-right">
+
+        <div class="reward">⭐ 0 Stars</div>
+
+    </div>
+
 </header>
+
+
+<!-- MAIN CONTENT -->
 
 <main class="container">
 
-    <section class="welcome">
-        <h2>👋 Hello, Little Champion!</h2>
-        <p>
-            Welcome to your magical world
-            of learning and fun!
-        </p>
-    </section>
 
-    <h2 class="section-title">
-        🌟 Choose Your Adventure
-    </h2>
+    <!-- HERO -->
 
-    <section class="game-grid">
+    <section class="hero">
 
-        <div class="game-card">
-            <div class="game-icon">🔤</div>
-            <h3>ABC Adventure</h3>
-            <p>Learn Alphabets</p>
-            <button class="play-btn">Coming Soon</button>
-        </div>
+        <div class="hero-content">
 
-        <div class="game-card">
-            <div class="game-icon">🔢</div>
-            <h3>Number Ninja</h3>
-            <p>Learn Numbers</p>
-            <button class="play-btn">Coming Soon</button>
-        </div>
+            <span class="hero-tag">
+                YOUR ADVENTURE STARTS HERE
+            </span>
 
-        <div class="game-card">
-            <div class="game-icon">🧩</div>
-            <h3>Memory Master</h3>
-            <p>Train Your Brain</p>
-            <button class="play-btn">Coming Soon</button>
-        </div>
+            <h2>Hey, Little Explorer!</h2>
 
-        <div class="game-card"
-             onclick="openBalloonGame()">
+            <p>
+                A universe full of discoveries
+                is waiting for you.
+            </p>
 
-            <div class="game-icon">🎈</div>
-            <h3>Balloon Pop</h3>
-            <p>Pop the Balloons!</p>
+            <button class="hero-button"
+            onclick="showWorlds()">
 
-            <button class="play-btn">
-                PLAY NOW
+                Explore Worlds →
+
             </button>
 
         </div>
 
-        <div class="game-card">
-            <div class="game-icon">🎨</div>
-            <h3>Color Splash</h3>
-            <p>Explore Colours</p>
-            <button class="play-btn">Coming Soon</button>
+
+        <!-- ORIGINAL ZUNO SVG -->
+
+        <svg class="mascot"
+        viewBox="0 0 180 200"
+        role="img"
+        aria-label="Zuno, an original friendly purple space creature">
+
+            <defs>
+
+                <linearGradient id="zunoBody"
+                x1="0" y1="0"
+                x2="1" y2="1">
+
+                    <stop offset="0%"
+                    stop-color="#B5A9FF"/>
+
+                    <stop offset="100%"
+                    stop-color="#7663DF"/>
+
+                </linearGradient>
+
+            </defs>
+
+            <!-- ANTENNA -->
+
+            <path d="M90 43 Q95 15 119 20"
+            stroke="#FFD166"
+            stroke-width="8"
+            fill="none"
+            stroke-linecap="round"/>
+
+            <circle cx="121" cy="18"
+            r="10"
+            fill="#FFD166"/>
+
+            <!-- BODY -->
+
+            <path d="
+            M35 83
+            Q35 32 88 35
+            Q143 34 148 85
+            L153 138
+            Q145 178 91 181
+            Q34 178 27 139 Z"
+            fill="url(#zunoBody)"/>
+
+            <!-- EARS -->
+
+            <circle cx="31" cy="94"
+            r="16"
+            fill="#9888F1"/>
+
+            <circle cx="148" cy="94"
+            r="16"
+            fill="#9888F1"/>
+
+            <!-- EYES -->
+
+            <ellipse cx="69" cy="104"
+            rx="8" ry="12"
+            fill="#29265B"/>
+
+            <ellipse cx="113" cy="104"
+            rx="8" ry="12"
+            fill="#29265B"/>
+
+            <!-- EYE LIGHT -->
+
+            <circle cx="72" cy="100"
+            r="3"
+            fill="white"/>
+
+            <circle cx="116" cy="100"
+            r="3"
+            fill="white"/>
+
+            <!-- SMILE -->
+
+            <path d="M76 128 Q91 142 107 128"
+            stroke="#29265B"
+            stroke-width="4"
+            fill="none"
+            stroke-linecap="round"/>
+
+            <!-- CHEEKS -->
+
+            <circle cx="53" cy="122"
+            r="8"
+            fill="#FF9DAD"
+            opacity="0.8"/>
+
+            <circle cx="128" cy="122"
+            r="8"
+            fill="#FF9DAD"
+            opacity="0.8"/>
+
+            <!-- BODY STAR -->
+
+            <path d="
+            M90 148
+            L94 157
+            L104 158
+            L97 165
+            L99 175
+            L90 170
+            L81 175
+            L83 165
+            L76 158
+            L86 157 Z"
+            fill="#FFD166"/>
+
+        </svg>
+
+    </section>
+
+
+    <!-- WORLDS -->
+
+    <section class="section"
+    id="worldSection">
+
+        <div class="section-heading">
+
+            <h2>Explore Your Worlds 🌍</h2>
+
+            <p>5 Worlds</p>
+
         </div>
 
-        <div class="game-card">
-            <div class="game-icon">🦖</div>
-            <h3>Dino Runner</h3>
-            <p>Adventure Time</p>
-            <button class="play-btn">Coming Soon</button>
+
+        <div class="world-grid">
+
+
+            <button class="world-card brain"
+            onclick="openWorld(
+            '🧠',
+            'Brain Galaxy',
+            'Discover puzzles, memory challenges and exciting brain adventures.'
+            )">
+
+                <span class="world-icon">🧠</span>
+
+                <h3>Brain Galaxy</h3>
+
+                <p>Think, discover and solve!</p>
+
+                <span class="world-number">WORLD 01</span>
+
+            </button>
+
+
+            <button class="world-card number"
+            onclick="openWorld(
+            '🔢',
+            'Number Nebula',
+            'Explore numbers, counting and magical mathematics challenges.'
+            )">
+
+                <span class="world-icon">🔢</span>
+
+                <h3>Number Nebula</h3>
+
+                <p>Numbers become adventures!</p>
+
+                <span class="world-number">WORLD 02</span>
+
+            </button>
+
+
+            <button class="world-card color"
+            onclick="openWorld(
+            '🎨',
+            'Color Cosmos',
+            'Discover colours, shapes and creative activities.'
+            )">
+
+                <span class="world-icon">🎨</span>
+
+                <h3>Color Cosmos</h3>
+
+                <p>Create something amazing!</p>
+
+                <span class="world-number">WORLD 03</span>
+
+            </button>
+
+
+            <button class="world-card nature"
+            onclick="openWorld(
+            '🌿',
+            'Nature Quest',
+            'Explore animals, plants and the wonders of nature.'
+            )">
+
+                <span class="world-icon">🌿</span>
+
+                <h3>Nature Quest</h3>
+
+                <p>Discover our beautiful planet!</p>
+
+                <span class="world-number">WORLD 04</span>
+
+            </button>
+
+
+            <button class="world-card adventure"
+            onclick="openWorld(
+            '🚀',
+            'Adventure Orbit',
+            'Jump into exciting arcade challenges and adventures.'
+            )">
+
+                <span class="world-icon">🚀</span>
+
+                <h3>Adventure Orbit</h3>
+
+                <p>Ready for takeoff?</p>
+
+                <span class="world-number">WORLD 05</span>
+
+            </button>
+
+
         </div>
 
     </section>
 
+
+    <!-- DISCOVERY -->
+
+    <section class="discovery">
+
+        <h2>✨ Every Day is an Adventure</h2>
+
+        <p>
+            Explore new ideas, discover interesting
+            things and enjoy learning through play.
+            Your Wonderverse journey starts here!
+        </p>
+
+    </section>
+
+
 </main>
 
-<footer>
-    © 2026 Kids Fun World
-    <br>
-    Made with ❤️ for Little Champions
-</footer>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav"
+aria-label="Main navigation">
+
+    <button class="nav-item active"
+    onclick="showHome()">
+
+        <span>🏠</span>
+        Home
+
+    </button>
+
+    <button class="nav-item"
+    onclick="showWorlds()">
+
+        <span>🌍</span>
+        Worlds
+
+    </button>
+
+    <button class="nav-item"
+    onclick="showDiscoveries()">
+
+        <span>✨</span>
+        Discover
+
+    </button>
+
+</nav>
 
 
-<!-- BALLOON POP GAME -->
+<!-- WORLD MODAL -->
 
-<div id="gameScreen">
+<div class="modal"
+id="worldModal"
+role="dialog"
+aria-modal="true"
+aria-labelledby="modalTitle"
+onclick="if(event.target===this) closeModal()">
 
-    <div class="game-header">
+    <div class="modal-box">
 
-        <button class="back-btn"
-                onclick="closeGame()">
-            ← Back
-        </button>
+        <div class="modal-icon"
+        id="modalIcon">🌍</div>
 
-        <div class="game-info">
-            ⭐ Score: <span id="score">0</span>
-        </div>
+        <h2 id="modalTitle">World Name</h2>
 
-        <div class="game-info">
-            ⏱️ <span id="timer">20</span>s
-        </div>
+        <p id="modalDescription"></p>
 
-    </div>
+        <button class="close-btn"
+        onclick="closeModal()">
 
-    <h2 style="text-align:center; margin-top:15px;">
-        🎈 Balloon Pop Challenge!
-    </h2>
+            Let's Explore!
 
-    <p style="text-align:center; margin-top:8px;">
-        Tap the balloons to pop them!
-    </p>
-
-    <div id="playArea"></div>
-
-    <div style="text-align:center;">
-
-        <button id="startBtn"
-                onclick="startGame()">
-            START GAME
         </button>
 
     </div>
@@ -338,151 +1230,86 @@ footer {
 </div>
 
 
+<!-- JAVASCRIPT -->
+
 <script>
 
-let score = 0;
-let time = 20;
-let gameInterval;
-let balloonInterval;
-let running = false;
+/* OPEN WORLD */
 
-function openBalloonGame() {
+function openWorld(icon, title, description) {
 
-    document.getElementById("gameScreen")
-        .style.display = "block";
+    document.getElementById("modalIcon")
+    .innerText = icon;
 
-    resetGame();
+    document.getElementById("modalTitle")
+    .innerText = title;
 
-}
+    document.getElementById("modalDescription")
+    .innerText = description;
 
-function closeGame() {
-
-    stopGame();
-
-    document.getElementById("gameScreen")
-        .style.display = "none";
+    document.getElementById("worldModal")
+    .classList.add("show");
 
 }
 
-function resetGame() {
 
-    stopGame();
+/* CLOSE MODAL */
 
-    score = 0;
-    time = 20;
+function closeModal() {
 
-    document.getElementById("score")
-        .innerText = score;
-
-    document.getElementById("timer")
-        .innerText = time;
-
-    document.getElementById("playArea")
-        .innerHTML = "";
-
-    document.getElementById("startBtn")
-        .innerText = "START GAME";
+    document.getElementById("worldModal")
+    .classList.remove("show");
 
 }
 
-function startGame() {
 
-    if (running) return;
+/* SHOW WORLDS */
 
-    resetGame();
+function showWorlds() {
 
-    running = true;
+    document.getElementById("worldSection")
+    .scrollIntoView({
+        behavior: "smooth"
+    });
 
-    document.getElementById("startBtn")
-        .innerText = "GAME RUNNING...";
+}
 
-    createBalloon();
 
-    balloonInterval = setInterval(
-        createBalloon, 650
+/* HOME */
+
+function showHome() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* DISCOVER */
+
+function showDiscoveries() {
+
+    alert(
+        "Your discoveries will appear here soon!"
     );
 
-    gameInterval = setInterval(function() {
-
-        time--;
-
-        document.getElementById("timer")
-            .innerText = time;
-
-        if (time <= 0) {
-            finishGame();
-        }
-
-    }, 1000);
-
 }
 
-function createBalloon() {
 
-    if (!running) return;
+/* ESCAPE KEY */
 
-    const area = document.getElementById("playArea");
+document.addEventListener("keydown", function(e) {
 
-    const balloon = document.createElement("button");
+    if(e.key === "Escape") {
+        closeModal();
+    }
 
-    balloon.className = "balloon";
-
-    const balloons = ["🎈", "🎈", "🎈", "🎈"];
-
-    balloon.innerText =
-        balloons[Math.floor(Math.random() *
-        balloons.length)];
-
-    const maxX = Math.max(0, area.clientWidth - 55);
-    const maxY = Math.max(0, area.clientHeight - 65);
-
-    balloon.style.left =
-        Math.random() * maxX + "px";
-
-    balloon.style.top =
-        Math.random() * maxY + "px";
-
-    balloon.onclick = function() {
-
-        if (!running) return;
-
-        score += 10;
-
-        document.getElementById("score")
-            .innerText = score;
-
-        balloon.remove();
-
-    };
-
-    area.appendChild(balloon);
-
-}
-
-function stopGame() {
-
-    running = false;
-
-    clearInterval(gameInterval);
-    clearInterval(balloonInterval);
-
-}
-
-function finishGame() {
-
-    stopGame();
-
-    document.getElementById("startBtn")
-        .innerText = "PLAY AGAIN";
-
-    document.getElementById("playArea")
-        .innerHTML =
-        "<h2 style='text-align:center; padding:40px;'>🎉 Great Job!<br><br>Your Score: "
-        + score + "</h2>";
-
-}
+});
 
 </script>
 
 </body>
+
 </html>
