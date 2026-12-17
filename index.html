@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Kids Fun World</title>
+
+<style>
+
+/* BASIC SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F1F5FF;
+    color: #263238;
+}
+
+/* HEADER */
+
+header {
+    background: #6C63FF;
+    color: white;
+    padding: 22px 16px;
+    text-align: center;
+    border-radius: 0 0 25px 25px;
+}
+
+header h1 {
+    font-size: clamp(25px, 6vw, 36px);
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 18px;
+}
+
+/* WELCOME BOX */
+
+.welcome {
+    background: #FFE6A7;
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 24px;
+}
+
+.welcome h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+/* SECTION TITLE */
+
+.section-title {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+/* GAME GRID */
+
+.game-grid {
+    display: grid;
+    grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+/* GAME CARDS */
+
+.game-card {
+    background: white;
+    padding: 18px 10px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 3px 10px
+    rgba(0,0,0,0.06);
+
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.game-card:active {
+    transform: scale(0.96);
+}
+
+.game-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.game-card h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.game-card p {
+    font-size: 12px;
+    color: #777;
+}
+
+.play-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 18px;
+    background: #6C63FF;
+    color: white;
+    border-radius: 20px;
+    border: none;
+    font-size: 13px;
+}
+
+/* GAME AREA */
+
+#gameScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #E8F5FF;
+    z-index: 10;
+    padding: 15px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.back-btn {
+    background: #6C63FF;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 20px;
+}
+
+.game-info {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+#playArea {
+    position: relative;
+    height: 75vh;
+    margin-top: 15px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid #D6E4FF;
+}
+
+.balloon {
+    position: absolute;
+    font-size: 45px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    animation: float 1.5s infinite alternate;
+}
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+}
+
+#startBtn {
+    margin-top: 15px;
+    padding: 14px 25px;
+    background: #FF6B6B;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 17px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    color: #777;
+}
+
+@media (min-width: 650px) {
+    .game-grid {
+        grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 Kids Fun World</h1>
+    <p>Learn • Play • Explore</p>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>👋 Hello, Little Champion!</h2>
+        <p>
+            Welcome to your magical world
+            of learning and fun!
+        </p>
+    </section>
+
+    <h2 class="section-title">
+        🌟 Choose Your Adventure
+    </h2>
+
+    <section class="game-grid">
+
+        <div class="game-card">
+            <div class="game-icon">🔤</div>
+            <h3>ABC Adventure</h3>
+            <p>Learn Alphabets</p>
+            <button class="play-btn">Coming Soon</button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🔢</div>
+            <h3>Number Ninja</h3>
+            <p>Learn Numbers</p>
+            <button class="play-btn">Coming Soon</button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🧩</div>
+            <h3>Memory Master</h3>
+            <p>Train Your Brain</p>
+            <button class="play-btn">Coming Soon</button>
+        </div>
+
+        <div class="game-card"
+             onclick="openBalloonGame()">
+
+            <div class="game-icon">🎈</div>
+            <h3>Balloon Pop</h3>
+            <p>Pop the Balloons!</p>
+
+            <button class="play-btn">
+                PLAY NOW
+            </button>
+
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🎨</div>
+            <h3>Color Splash</h3>
+            <p>Explore Colours</p>
+            <button class="play-btn">Coming Soon</button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🦖</div>
+            <h3>Dino Runner</h3>
+            <p>Adventure Time</p>
+            <button class="play-btn">Coming Soon</button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Kids Fun World
+    <br>
+    Made with ❤️ for Little Champions
+</footer>
+
+
+<!-- BALLOON POP GAME -->
+
+<div id="gameScreen">
+
+    <div class="game-header">
+
+        <button class="back-btn"
+                onclick="closeGame()">
+            ← Back
+        </button>
+
+        <div class="game-info">
+            ⭐ Score: <span id="score">0</span>
+        </div>
+
+        <div class="game-info">
+            ⏱️ <span id="timer">20</span>s
+        </div>
+
+    </div>
+
+    <h2 style="text-align:center; margin-top:15px;">
+        🎈 Balloon Pop Challenge!
+    </h2>
+
+    <p style="text-align:center; margin-top:8px;">
+        Tap the balloons to pop them!
+    </p>
+
+    <div id="playArea"></div>
+
+    <div style="text-align:center;">
+
+        <button id="startBtn"
+                onclick="startGame()">
+            START GAME
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let score = 0;
+let time = 20;
+let gameInterval;
+let balloonInterval;
+let running = false;
+
+function openBalloonGame() {
+
+    document.getElementById("gameScreen")
+        .style.display = "block";
+
+    resetGame();
+
+}
+
+function closeGame() {
+
+    stopGame();
+
+    document.getElementById("gameScreen")
+        .style.display = "none";
+
+}
+
+function resetGame() {
+
+    stopGame();
+
+    score = 0;
+    time = 20;
+
+    document.getElementById("score")
+        .innerText = score;
+
+    document.getElementById("timer")
+        .innerText = time;
+
+    document.getElementById("playArea")
+        .innerHTML = "";
+
+    document.getElementById("startBtn")
+        .innerText = "START GAME";
+
+}
+
+function startGame() {
+
+    if (running) return;
+
+    resetGame();
+
+    running = true;
+
+    document.getElementById("startBtn")
+        .innerText = "GAME RUNNING...";
+
+    createBalloon();
+
+    balloonInterval = setInterval(
+        createBalloon, 650
+    );
+
+    gameInterval = setInterval(function() {
+
+        time--;
+
+        document.getElementById("timer")
+            .innerText = time;
+
+        if (time <= 0) {
+            finishGame();
+        }
+
+    }, 1000);
+
+}
+
+function createBalloon() {
+
+    if (!running) return;
+
+    const area = document.getElementById("playArea");
+
+    const balloon = document.createElement("button");
+
+    balloon.className = "balloon";
+
+    const balloons = ["🎈", "🎈", "🎈", "🎈"];
+
+    balloon.innerText =
+        balloons[Math.floor(Math.random() *
+        balloons.length)];
+
+    const maxX = Math.max(0, area.clientWidth - 55);
+    const maxY = Math.max(0, area.clientHeight - 65);
+
+    balloon.style.left =
+        Math.random() * maxX + "px";
+
+    balloon.style.top =
+        Math.random() * maxY + "px";
+
+    balloon.onclick = function() {
+
+        if (!running) return;
+
+        score += 10;
+
+        document.getElementById("score")
+            .innerText = score;
+
+        balloon.remove();
+
+    };
+
+    area.appendChild(balloon);
+
+}
+
+function stopGame() {
+
+    running = false;
+
+    clearInterval(gameInterval);
+    clearInterval(balloonInterval);
+
+}
+
+function finishGame() {
+
+    stopGame();
+
+    document.getElementById("startBtn")
+        .innerText = "PLAY AGAIN";
+
+    document.getElementById("playArea")
+        .innerHTML =
+        "<h2 style='text-align:center; padding:40px;'>🎉 Great Job!<br><br>Your Score: "
+        + score + "</h2>";
+
+}
+
+</script>
+
+</body>
+</html>
