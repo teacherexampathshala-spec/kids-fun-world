@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Balloon Pop | Wonderverse</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #dff5ff, #f4eaff);
+  color: #29265b;
+  overflow: hidden;
+  text-align: center;
+}
+
+header {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.logo {
+  font-size: clamp(17px, 3vw, 24px);
+  font-weight: 900;
+}
+
+.score {
+  background: #fff1bd;
+  padding: 10px 16px;
+  border-radius: 25px;
+  font-weight: bold;
+}
+
+.game-info {
+  padding: 15px 10px 5px;
+}
+
+.game-info h1 {
+  font-size: clamp(25px, 5vw, 38px);
+  margin: 8px 0;
+}
+
+.game-info p {
+  margin: 8px;
+  font-size: 15px;
+}
+
+.game-area {
+  position: relative;
+  width: min(94%, 950px);
+  height: min(65vh, 650px);
+  min-height: 320px;
+  margin: 15px auto;
+  overflow: hidden;
+  border: 4px solid white;
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 15% 20%, white 0 4px, transparent 5px),
+    radial-gradient(circle at 80% 30%, white 0 5px, transparent 6px),
+    linear-gradient(180deg, #a7dcff, #d7c9ff);
+  box-shadow: 0 8px 25px #29265b20;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: clamp(48px, 8vw, 75px);
+  height: clamp(62px, 10vw, 95px);
+  border-radius: 50% 50% 45% 45%;
+  cursor: pointer;
+  border: 2px solid #ffffff70;
+  box-shadow: inset -9px -8px 12px #00000018;
+  animation: floatUp linear forwards;
+  touch-action: manipulation;
+}
+
+.balloon::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 20px;
+  background: #ffffff65;
+  border-radius: 50%;
+  top: 15px;
+  left: 13px;
+  transform: rotate(25deg);
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 9px solid currentColor;
+}
+
+@keyframes floatUp {
+  from {
+    bottom: -110px;
+  }
+  to {
+    bottom: 110%;
+  }
+}
+
+.controls {
+  padding: 5px 10px 20px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #7765e3;
+  color: white;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+#message {
+  min-height: 24px;
+  font-weight: bold;
+  margin: 8px;
+}
+
+@media (max-width: 360px) {
+  .game-area {
+    height: 58vh;
+  }
+
+  button {
+    padding: 12px 20px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .game-info {
+    padding: 5px;
+  }
+
+  .game-info h1 {
+    font-size: 23px;
+    margin: 3px;
+  }
+
+  .game-area {
+    height: 55vh;
+    min-height: 180px;
+    margin: 5px auto;
+  }
+
+  .controls {
+    padding: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .balloon {
+    animation-duration: 10s !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✨ WONDERVERSE</div>
+  <div class="score">⭐ Score: <span id="score">0</span></div>
+</header>
+
+<section class="game-info">
+  <h1>🎈 Balloon Pop!</h1>
+  <p>Tap the floating balloons and collect stars!</p>
+</section>
+
+<div class="game-area" id="gameArea"></div>
+
+<div class="controls">
+  <div id="message">Ready for some balloon fun?</div>
+  <button onclick="startGame()">▶ Start New Game</button>
+</div>
+
+<script>
+const gameArea = document.getElementById("gameArea");
+const scoreDisplay = document.getElementById("score");
+const message = document.getElementById("message");
+
+const colours = [
+  "#ff5c8a",
+  "#ffbd4a",
+  "#5c9dff",
+  "#54d6a0",
+  "#a879ff",
+  "#ff795c"
+];
+
+let score = 0;
+let gameRunning = false;
+let spawnTimer;
+
+function createBalloon() {
+
+  if (!gameRunning) return;
+
+  const balloon = document.createElement("button");
+
+  balloon.className = "balloon";
+  balloon.type = "button";
+  balloon.setAttribute("aria-label", "Pop balloon");
+
+  const colour = colours[
+    Math.floor(Math.random() * colours.length)
+  ];
+
+  balloon.style.background = colour;
+  balloon.style.color = colour;
+
+  const maxLeft = Math.max(
+    0,
+    gameArea.clientWidth - 85
+  );
+
+  balloon.style.left =
+    Math.random() * maxLeft + "px";
+
+  const duration = 4 + Math.random() * 3;
+
+  balloon.style.animationDuration = duration + "s";
+
+  balloon.addEventListener("click", function() {
+
+    if (!gameRunning) return;
+
+    score++;
+    scoreDisplay.textContent = score;
+
+    balloon.remove();
+
+    message.textContent = "Wonderful! ⭐ Keep going!";
+
+  });
+
+  gameArea.appendChild(balloon);
+
+  setTimeout(() => {
+    balloon.remove();
+  }, duration * 1000);
+}
+
+function startGame() {
+
+  clearInterval(spawnTimer);
+
+  gameArea.innerHTML = "";
+
+  score = 0;
+  scoreDisplay.textContent = score;
+
+  gameRunning = true;
+
+  message.textContent = "Pop as many balloons as you can!";
+
+  createBalloon();
+
+  spawnTimer = setInterval(createBalloon, 850);
+}
+
+</script>
+
+</body>
+</html>
