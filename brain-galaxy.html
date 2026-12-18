@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="theme-color" content="#29265B">
+
+<title>Brain Galaxy | Wonderverse</title>
+
+<style>
+
+:root {
+    --deep: #29265B;
+    --purple: #7765E3;
+    --lavender: #DED8FF;
+    --white: #FFFFFF;
+    --background: #F5F3FF;
+    --muted: #77758D;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: var(--background);
+    color: var(--deep);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button, a {
+    font: inherit;
+}
+
+.header {
+    background: white;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.logo {
+    font-size: clamp(17px, 4vw, 23px);
+    font-weight: 900;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.back-button {
+    text-decoration: none;
+    color: var(--deep);
+    background: #eeeaff;
+    padding: 11px 17px;
+    border-radius: 25px;
+    font-weight: bold;
+    min-height: 44px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 22px 5% 50px;
+}
+
+/* HERO */
+
+.hero {
+    background:
+    radial-gradient(circle at 85% 15%,
+    #B8ACFF, transparent 35%),
+    linear-gradient(125deg,#29265B,#7765E3);
+
+    border-radius: 28px;
+    padding: clamp(22px,5vw,45px);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    min-height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.hero-content {
+    max-width: 70%;
+    position: relative;
+    z-index: 2;
+}
+
+.tag {
+    display: inline-block;
+    background: #ffffff25;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(27px,5vw,42px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #E8E4FF;
+}
+
+.hero-icon {
+    font-size: clamp(65px,13vw,115px);
+    flex-shrink: 0;
+}
+
+/* SECTION */
+
+.section {
+    margin-top: 32px;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: clamp(21px,4vw,28px);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+/* GAME GRID */
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+}
+
+.game-card {
+    background: white;
+    padding: 19px;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px #29265B10;
+    min-width: 0;
+}
+
+.game-icon {
+    width: 65px;
+    height: 65px;
+    background: var(--lavender);
+    border-radius: 19px;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.game-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.game-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    min-height: 40px;
+}
+
+.badge {
+    display: inline-block;
+    background: #EEEAFE;
+    color: #6553C5;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.coming {
+    opacity: 0.85;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* TABLET */
+
+@media(min-width:600px) {
+
+    .container {
+        padding-top: 30px;
+    }
+
+    .game-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 20px;
+    }
+
+    .hero {
+        min-height: 290px;
+    }
+
+}
+
+/* LARGE SCREENS */
+
+@media(min-width:1000px) {
+
+    .game-grid {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+
+}
+
+/* SMALL PHONES */
+
+@media(max-width:359px) {
+
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .game-grid {
+        gap: 10px;
+    }
+
+    .game-card {
+        padding: 13px;
+    }
+
+    .game-card h3 {
+        font-size: 15px;
+    }
+
+}
+
+/* LANDSCAPE */
+
+@media(orientation:landscape) and (max-height:500px) {
+
+    .hero {
+        min-height: 170px;
+    }
+
+    .container {
+        padding-top: 12px;
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        ✦ WONDER<span>VERSE</span>
+    </div>
+
+    <a href="index.html" class="back-button">
+        ← Home
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <!-- BRAIN GALAXY HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tag">
+                WORLD 01 • THINK & DISCOVER
+            </span>
+
+            <h1>🧠 Brain Galaxy</h1>
+
+            <p>
+                Welcome, Little Thinker!
+
+                Explore magical puzzles, discover
+                hidden patterns and challenge
+                your amazing brain.
+            </p>
+
+        </div>
+
+        <div class="hero-icon">
+            🪐
+        </div>
+
+    </section>
+
+
+    <!-- GAME COLLECTION -->
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <h2>Explore Brain Games 🧩</h2>
+
+            <p>
+                Think smart, play and discover something new!
+            </p>
+
+        </div>
+
+
+        <div class="game-grid">
+
+
+            <article class="game-card">
+
+                <div class="game-icon">🧠</div>
+
+                <h3>Memory Master</h3>
+
+                <p>
+                    Remember pictures and
+                    find matching pairs.
+                </p>
+
+                <span class="badge">
+                    COMING SOON
+                </span>
+
+            </article>
+
+
+            <article class="game-card">
+
+                <div class="game-icon">🧩</div>
+
+                <h3>Jigsaw Puzzle</h3>
+
+                <p>
+                    Put puzzle pieces together
+                    and reveal beautiful pictures.
+                </p>
+
+                <span class="badge">
+                    COMING SOON
+                </span>
+
+            </article>
+
+
+            <article class="game-card">
+
+                <div class="game-icon">🔍</div>
+
+                <h3>Find the Difference</h3>
+
+                <p>
+                    Observe carefully and
+                    discover hidden differences.
+                </p>
+
+                <span class="badge">
+                    COMING SOON
+                </span>
+
+            </article>
+
+
+            <article class="game-card">
+
+                <div class="game-icon">🔢</div>
+
+                <h3>Pattern Detective</h3>
+
+                <p>
+                    Discover patterns and
+                    find what comes next.
+                </p>
+
+                <span class="badge">
+                    COMING SOON
+                </span>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+
+        ✨ Every Play Opens a New World.
+
+        <br><br>
+
+        WONDERVERSE
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>
