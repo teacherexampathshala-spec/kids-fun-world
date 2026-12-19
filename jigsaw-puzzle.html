@@ -205,6 +205,19 @@ h1 span {
     z-index: 3;
 }
 
+.tile {
+    overflow: hidden;
+    position: relative;
+    background: #ffffff;
+}
+
+.tile img {
+    position: absolute;
+    max-width: none;
+    display: block;
+    pointer-events: none;
+}
+    
 .actions {
     text-align: center;
     margin: 22px 0;
@@ -645,11 +658,11 @@ document.getElementById("previewImage").alt =
 
 /* DRAW PUZZLE */
 
+/* DRAW PUZZLE */
+
 function renderBoard() {
 
     board.innerHTML = "";
-
-    const total = size * size;
 
     tiles.forEach((piece, position) => {
 
@@ -666,94 +679,35 @@ function renderBoard() {
             `Puzzle piece ${position + 1}`
         );
 
-        button.style.backgroundImage = `url("${imageURL}")`;
+        // Create actual image element
+        const img = document.createElement("img");
 
-        button.style.backgroundSize =
-            `${size * 100}% ${size * 100}%`;
+        img.src = imageURL;
+        img.alt = "";
 
-        button.style.backgroundPosition =
-            `${size === 1 ? 0 : col * 100 / (size - 1)}% ` +
-            `${size === 1 ? 0 : row * 100 / (size - 1)}%`;
+        // Make the complete image fit across the puzzle grid
+        img.style.width = `${size * 100}%`;
+        img.style.height = `${size * 100}%`;
+
+        // Show the correct section of the image
+        img.style.left = `${-col * 100}%`;
+        img.style.top = `${-row * 100}%`;
+
+        button.appendChild(img);
 
         if (piece === position) {
             button.classList.add("correct");
         }
 
-        button.addEventListener("click", () => selectTile(position));
+        button.addEventListener("click", () => {
+            selectTile(position);
+        });
 
         board.appendChild(button);
 
     });
 
 }
-
-
-/* SELECT PIECE */
-
-function selectTile(position) {
-
-    if (finished) return;
-
-    startTimer();
-
-    const buttons = board.querySelectorAll(".tile");
-
-    if (selected === null) {
-
-        selected = position;
-
-        buttons[position].classList.add("selected");
-
-        message.textContent = "Great! Now choose another piece.";
-
-        return;
-    }
-
-    if (selected === position) {
-
-        buttons[position].classList.remove("selected");
-
-        selected = null;
-
-        message.textContent = "Choose a piece to move.";
-
-        return;
-    }
-
-    const first = selected;
-
-    [tiles[first], tiles[position]] =
-        [tiles[position], tiles[first]];
-
-    selected = null;
-
-    moves++;
-
-    movesDisplay.textContent = moves;
-
-    renderBoard();
-
-    const correct = tiles.filter(
-        (value, index) => value === index
-    ).length;
-
-    piecesDisplay.textContent =
-        correct + "/" + tiles.length;
-
-    if (correct === tiles.length) {
-
-        finishGame();
-
-    } else {
-
-        message.textContent =
-            "Nice move! Keep putting the picture together.";
-
-    }
-
-}
-
-
 /* WIN */
 
 function finishGame() {
