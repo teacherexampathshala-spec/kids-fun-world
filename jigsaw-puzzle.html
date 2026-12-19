@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jigsaw Puzzle | Kids Fun World</title>
+
+<style>
+:root {
+    --purple: #8067E8;
+    --mint: #62DCC5;
+    --yellow: #FFD166;
+    --dark: #17143F;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 10% 10%, #493B9B, transparent 35%),
+        radial-gradient(circle at 90% 80%, #542B85, transparent 35%),
+        linear-gradient(145deg, #100D32, #21144E, #10102E);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 17px clamp(15px, 4vw, 50px);
+}
+
+.logo {
+    font-size: clamp(17px, 3vw, 24px);
+    font-weight: 900;
+}
+
+.logo span {
+    color: var(--yellow);
+}
+
+.home-btn {
+    color: white;
+    text-decoration: none;
+    background: rgba(255,255,255,.13);
+    padding: 11px 17px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.container {
+    width: min(100% - 30px, 750px);
+    margin: auto;
+    padding-bottom: 35px;
+}
+
+.hero {
+    text-align: center;
+    padding: 22px 10px;
+}
+
+.hero-icon {
+    font-size: 55px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 45px);
+    margin: 10px 0;
+}
+
+h1 span {
+    color: var(--yellow);
+}
+
+.subtitle {
+    color: #D7D0F5;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.panel {
+    margin: 20px 0;
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.12);
+    text-align: center;
+}
+
+.panel h3 {
+    margin-bottom: 13px;
+}
+
+.levels {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.level-btn {
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.1);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.level-btn.active {
+    background: var(--mint);
+    color: var(--dark);
+    border-color: var(--mint);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.stat {
+    background: rgba(255,255,255,.1);
+    padding: 13px 5px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #D4CFF0;
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--yellow);
+}
+
+.instructions {
+    text-align: center;
+    color: #E2DDF8;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+.puzzle-wrap {
+    width: min(100%, 520px);
+    margin: 15px auto;
+    padding: 10px;
+    background: rgba(255,255,255,.1);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.15);
+}
+
+.puzzle-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    width: 100%;
+    aspect-ratio: 1;
+    background: #FFFFFF;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tile {
+    min-width: 0;
+    min-height: 0;
+    border: 2px solid rgba(255,255,255,.65);
+    border-radius: 4px;
+    padding: 0;
+    cursor: pointer;
+    background-repeat: no-repeat;
+    position: relative;
+    touch-action: manipulation;
+}
+
+.tile.selected {
+    outline: 4px solid var(--yellow);
+    outline-offset: -4px;
+    z-index: 2;
+    filter: brightness(1.12);
+}
+
+.tile.correct {
+    border-color: var(--mint);
+}
+
+.tile:focus-visible {
+    outline: 4px solid white;
+    outline-offset: -4px;
+    z-index: 3;
+}
+
+.actions {
+    text-align: center;
+    margin: 22px 0;
+}
+
+.action-btn {
+    border: none;
+    background: var(--yellow);
+    color: #30224E;
+    padding: 13px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    margin: 5px;
+    min-height: 46px;
+}
+
+.action-btn.secondary {
+    background: var(--mint);
+}
+
+.preview {
+    text-align: center;
+    margin: 15px auto;
+    color: #D8D2F5;
+    font-size: 13px;
+}
+
+.preview img {
+    display: block;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    margin: 10px auto;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,.3);
+}
+
+.message {
+    min-height: 25px;
+    text-align: center;
+    color: var(--mint);
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.win-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(12,8,35,.9);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.win-box {
+    width: min(100%, 390px);
+    padding: 30px 20px;
+    border-radius: 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #493B9B, #24184F);
+    border: 2px solid rgba(255,255,255,.2);
+}
+
+.win-emoji {
+    font-size: 60px;
+}
+
+.win-box h2 {
+    margin: 12px 0;
+}
+
+.win-box p {
+    color: #E0DAF8;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.win-stars {
+    font-size: 32px;
+    color: var(--yellow);
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #C6C1E9;
+    font-size: 13px;
+    padding: 20px;
+}
+
+footer span {
+    color: var(--mint);
+}
+
+@media(max-width: 400px) {
+    .puzzle-wrap {
+        padding: 6px;
+    }
+
+    .puzzle-board {
+        gap: 2px;
+    }
+
+    .tile {
+        border-width: 1px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">KIDS <span>FUN</span> WORLD</div>
+    <a href="brain-galaxy.html" class="home-btn">← Brain Galaxy</a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-icon">🧩</div>
+        <h1>Jigsaw <span>Puzzle</span></h1>
+        <p class="subtitle">
+            Little explorer, can you put all the pieces
+            together and complete the magical picture?
+            Let's find out!
+        </p>
+    </section>
+
+    <section class="panel">
+        <h3>Choose Your Challenge</h3>
+
+        <div class="levels">
+            <button class="level-btn active" data-level="3">
+                ⭐ Easy
+            </button>
+
+            <button class="level-btn" data-level="4">
+                ⭐⭐ Medium
+            </button>
+
+            <button class="level-btn" data-level="5">
+                ⭐⭐⭐ Advanced
+            </button>
+        </div>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <div class="stat-label">MOVES</div>
+            <div class="stat-value" id="moves">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">PIECES</div>
+            <div class="stat-value" id="pieces">0/9</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">TIME</div>
+            <div class="stat-value" id="timer">00:00</div>
+        </div>
+
+    </section>
+
+    <p class="instructions">
+        👆 Tap one piece, then tap another piece to swap them.
+        Complete the picture to win!
+    </p>
+
+    <div class="puzzle-wrap">
+        <div class="puzzle-board" id="puzzleBoard"></div>
+    </div>
+
+    <div class="message" id="message">
+        Let's solve the puzzle!
+    </div>
+
+    <div class="preview">
+        Picture to complete:
+        <img id="previewImage" alt="Completed rocket puzzle preview">
+    </div>
+
+    <div class="actions">
+        <button class="action-btn" id="restartBtn">
+            🔄 Restart Puzzle
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    <span>KIDS FUN WORLD</span> — Every Play Opens a New World.
+</footer>
+
+<div class="win-screen" id="winScreen">
+    <div class="win-box">
+        <div class="win-emoji">🏆</div>
+        <h2>Amazing Explorer!</h2>
+        <div class="win-stars" id="winStars">⭐⭐⭐</div>
+        <p id="winMessage"></p>
+
+        <button class="action-btn" id="playAgain">
+            Play Again 🚀
+        </button>
+
+        <br>
+
+        <button class="action-btn secondary" id="closeWin">
+            Close
+        </button>
+    </div>
+</div>
+
+<script>
+
+/* ORIGINAL ROCKET ARTWORK */
+
+const rocketArtwork = `
+<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 500 500">
+
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#4435A2"/>
+<stop offset="100%" stop-color="#171344"/>
+</linearGradient>
+
+<linearGradient id="rocket" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#FFB5C7"/>
+<stop offset="100%" stop-color="#FF668E"/>
+</linearGradient>
+</defs>
+
+<rect width="500" height="500" fill="url(#sky)"/>
+
+<circle cx="80" cy="90" r="4" fill="white"/>
+<circle cx="400" cy="110" r="5" fill="white"/>
+<circle cx="110" cy="300" r="5" fill="#FFD166"/>
+<circle cx="420" cy="340" r="4" fill="white"/>
+<circle cx="250" cy="65" r="3" fill="white"/>
+
+<circle cx="410" cy="180" r="42" fill="#62DCC5"/>
+<circle cx="390" cy="165" r="10" fill="#FFFFFF" opacity=".35"/>
+
+<path d="M180 360 Q150 405 170 455 Q210 425 225 385Z"
+fill="#FFD166"/>
+
+<path d="M320 360 Q350 405 330 455 Q290 425 275 385Z"
+fill="#FFD166"/>
+
+<path d="M250 55
+Q350 150 325 340
+L250 405
+L175 340
+Q150 150 250 55Z"
+fill="url(#rocket)"
+stroke="#FFFFFF"
+stroke-width="9"/>
+
+<path d="M205 350 Q250 390 295 350"
+fill="#62DCC5"/>
+
+<circle cx="250" cy="220" r="55"
+fill="#B7EDFF"
+stroke="#FFFFFF"
+stroke-width="13"/>
+
+<circle cx="235" cy="205" r="13"
+fill="#FFFFFF" opacity=".6"/>
+
+<path d="M228 275 Q250 292 272 275"
+fill="none"
+stroke="#7C345D"
+stroke-width="8"
+stroke-linecap="round"/>
+
+<path d="M230 400 Q250 460 270 400"
+fill="#FFB347"/>
+
+<path d="M238 405 Q250 440 262 405"
+fill="#FFD166"/>
+
+<text x="250" y="475"
+text-anchor="middle"
+font-size="24"
+font-weight="bold"
+fill="white">SPACE EXPLORER</text>
+
+</svg>`;
+
+
+/* IMAGE DATA */
+
+const imageURL = "data:image/svg+xml;charset=utf-8," +
+    encodeURIComponent(rocketArtwork);
+
+document.getElementById("previewImage").src = imageURL;
+
+
+/* GAME VARIABLES */
+
+let size = 3;
+let tiles = [];
+let selected = null;
+let moves = 0;
+let seconds = 0;
+let timerInterval = null;
+let started = false;
+let finished = false;
+
+
+/* ELEMENTS */
+
+const board = document.getElementById("puzzleBoard");
+const movesDisplay = document.getElementById("moves");
+const piecesDisplay = document.getElementById("pieces");
+const timerDisplay = document.getElementById("timer");
+const message = document.getElementById("message");
+
+
+/* SHUFFLE */
+
+function shuffle(array) {
+
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [result[i], result[j]] = [result[j], result[i]];
+
+    }
+
+    return result;
+}
+
+
+/* TIMER */
+
+function startTimer() {
+
+    if (started) return;
+
+    started = true;
+
+    timerInterval = setInterval(() => {
+
+        seconds++;
+
+        const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+        const sec = String(seconds % 60).padStart(2, "0");
+
+        timerDisplay.textContent = min + ":" + sec;
+
+    }, 1000);
+}
+
+
+/* CREATE PUZZLE */
+
+function startGame() {
+
+    clearInterval(timerInterval);
+
+    selected = null;
+    moves = 0;
+    seconds = 0;
+    started = false;
+    finished = false;
+
+    document.getElementById("winScreen").style.display = "none";
+
+    movesDisplay.textContent = "0";
+    piecesDisplay.textContent = "0/" + (size * size);
+    timerDisplay.textContent = "00:00";
+
+    message.textContent = "Let's solve the puzzle!";
+
+    const total = size * size;
+
+    /* Create a shuffled order with no pieces initially
+       in their correct positions. */
+
+    let shuffled;
+
+    do {
+        shuffled = shuffle(
+            Array.from({length: total}, (_, i) => i)
+        );
+    } while (
+        shuffled.some((value, index) => value === index)
+    );
+
+    tiles = shuffled;
+
+    board.style.gridTemplateColumns =
+        `repeat(${size}, minmax(0, 1fr))`;
+
+    renderBoard();
+
+}
+
+
+/* DRAW PUZZLE */
+
+function renderBoard() {
+
+    board.innerHTML = "";
+
+    const total = size * size;
+
+    tiles.forEach((piece, position) => {
+
+        const row = Math.floor(piece / size);
+        const col = piece % size;
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "tile";
+
+        button.setAttribute(
+            "aria-label",
+            `Puzzle piece ${position + 1}`
+        );
+
+        button.style.backgroundImage = `url("${imageURL}")`;
+
+        button.style.backgroundSize =
+            `${size * 100}% ${size * 100}%`;
+
+        button.style.backgroundPosition =
+            `${size === 1 ? 0 : col * 100 / (size - 1)}% ` +
+            `${size === 1 ? 0 : row * 100 / (size - 1)}%`;
+
+        if (piece === position) {
+            button.classList.add("correct");
+        }
+
+        button.addEventListener("click", () => selectTile(position));
+
+        board.appendChild(button);
+
+    });
+
+}
+
+
+/* SELECT PIECE */
+
+function selectTile(position) {
+
+    if (finished) return;
+
+    startTimer();
+
+    const buttons = board.querySelectorAll(".tile");
+
+    if (selected === null) {
+
+        selected = position;
+
+        buttons[position].classList.add("selected");
+
+        message.textContent = "Great! Now choose another piece.";
+
+        return;
+    }
+
+    if (selected === position) {
+
+        buttons[position].classList.remove("selected");
+
+        selected = null;
+
+        message.textContent = "Choose a piece to move.";
+
+        return;
+    }
+
+    const first = selected;
+
+    [tiles[first], tiles[position]] =
+        [tiles[position], tiles[first]];
+
+    selected = null;
+
+    moves++;
+
+    movesDisplay.textContent = moves;
+
+    renderBoard();
+
+    const correct = tiles.filter(
+        (value, index) => value === index
+    ).length;
+
+    piecesDisplay.textContent =
+        correct + "/" + tiles.length;
+
+    if (correct === tiles.length) {
+
+        finishGame();
+
+    } else {
+
+        message.textContent =
+            "Nice move! Keep putting the picture together.";
+
+    }
+
+}
+
+
+/* WIN */
+
+function finishGame() {
+
+    finished = true;
+
+    clearInterval(timerInterval);
+
+    const total = size * size;
+
+    let stars = 1;
+
+    if (moves <= total * 2) {
+        stars = 3;
+    } else if (moves <= total * 4) {
+        stars = 2;
+    }
+
+    document.getElementById("winStars").textContent =
+        "⭐".repeat(stars);
+
+    document.getElementById("winMessage").textContent =
+        `You completed the ${size} × ${size} puzzle in ` +
+        `${moves} moves and ${timerDisplay.textContent}!`;
+
+    document.getElementById("winScreen").style.display = "flex";
+
+    message.textContent = "You did it! Amazing work! 🎉";
+
+}
+
+
+/* DIFFICULTY */
+
+document.querySelectorAll(".level-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".level-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        size = Number(button.dataset.level);
+
+        startGame();
+
+    });
+
+});
+
+
+/* BUTTONS */
+
+document.getElementById("restartBtn")
+    .addEventListener("click", startGame);
+
+document.getElementById("playAgain")
+    .addEventListener("click", startGame);
+
+document.getElementById("closeWin")
+    .addEventListener("click", () => {
+        document.getElementById("winScreen").style.display = "none";
+    });
+
+
+/* START GAME */
+
+startGame();
+
+</script>
+
+</body>
+</html>
