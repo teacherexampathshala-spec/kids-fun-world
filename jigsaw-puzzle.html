@@ -1,574 +1,584 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jigsaw Puzzle | Kids Fun World</title>
-
-<style>
+<meta name="theme-color" content="#17143F">
+<title>Jigsaw Puzzle | Kids Fun World</title><style>
 :root {
-    --purple: #8067E8;
-    --mint: #62DCC5;
-    --yellow: #FFD166;
-    --dark: #17143F;
+    --purple:#8067E8;
+    --mint:#62DCC5;
+    --yellow:#FFD166;
+    --dark:#17143F;
 }
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
 body {
-    min-height: 100vh;
-    font-family: 'Trebuchet MS', Arial, sans-serif;
-    color: white;
+    min-height:100vh;
+    font-family:'Trebuchet MS',Arial,sans-serif;
+    color:white;
     background:
-        radial-gradient(circle at 10% 10%, #493B9B, transparent 35%),
-        radial-gradient(circle at 90% 80%, #542B85, transparent 35%),
-        linear-gradient(145deg, #100D32, #21144E, #10102E);
+        radial-gradient(circle at 10% 10%,#493B9B,transparent 35%),
+        radial-gradient(circle at 90% 80%,#542B85,transparent 35%),
+        linear-gradient(145deg,#100D32,#21144E,#10102E);
 }
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 17px clamp(15px, 4vw, 50px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:17px clamp(15px,4vw,50px);
 }
 
 .logo {
-    font-size: clamp(17px, 3vw, 24px);
-    font-weight: 900;
+    font-size:clamp(17px,3vw,24px);
+    font-weight:900;
 }
 
-.logo span {
-    color: var(--yellow);
-}
+.logo span {color:var(--yellow);}
 
 .home-btn {
-    color: white;
-    text-decoration: none;
-    background: rgba(255,255,255,.13);
-    padding: 11px 17px;
-    border-radius: 25px;
-    font-weight: bold;
+    color:white;
+    text-decoration:none;
+    background:rgba(255,255,255,.13);
+    padding:11px 17px;
+    border-radius:25px;
+    font-weight:bold;
+    white-space:nowrap;
 }
 
 .container {
-    width: min(100% - 30px, 750px);
-    margin: auto;
-    padding-bottom: 35px;
+    width:min(100% - 30px,750px);
+    margin:auto;
+    padding-bottom:30px;
 }
 
 .hero {
-    text-align: center;
-    padding: 22px 10px;
+    text-align:center;
+    padding:20px 10px;
 }
 
-.hero-icon {
-    font-size: 55px;
-}
+.hero-icon {font-size:55px;}
 
 h1 {
-    font-size: clamp(30px, 5vw, 45px);
-    margin: 10px 0;
+    font-size:clamp(30px,5vw,45px);
+    margin:10px 0;
 }
 
-h1 span {
-    color: var(--yellow);
-}
+h1 span {color:var(--yellow);}
 
 .subtitle {
-    color: #D7D0F5;
-    line-height: 1.6;
-    font-size: 15px;
+    color:#D7D0F5;
+    line-height:1.6;
+    font-size:15px;
 }
 
 .panel {
-    margin: 20px 0;
-    padding: 18px;
-    border-radius: 20px;
-    background: rgba(255,255,255,.09);
-    border: 1px solid rgba(255,255,255,.12);
-    text-align: center;
+    margin:18px 0;
+    padding:18px;
+    border-radius:20px;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.12);
+    text-align:center;
 }
 
-.panel h3 {
-    margin-bottom: 13px;
-}
+.panel h3 {margin-bottom:13px;}
 
 .levels {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+button {
+    font-family:inherit;
 }
 
 .level-btn {
-    border: 1px solid rgba(255,255,255,.2);
-    background: rgba(255,255,255,.1);
-    color: white;
-    padding: 11px 18px;
-    border-radius: 25px;
-    font-weight: bold;
-    cursor: pointer;
-    min-height: 44px;
+    border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.1);
+    color:white;
+    padding:11px 18px;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+    min-height:44px;
 }
 
 .level-btn.active {
-    background: var(--mint);
-    color: var(--dark);
-    border-color: var(--mint);
+    background:var(--mint);
+    color:var(--dark);
+}
+
+.toolbar {
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:15px 0;
+}
+
+.tool-btn {
+    border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.12);
+    color:white;
+    padding:10px 16px;
+    border-radius:22px;
+    cursor:pointer;
+    min-height:42px;
+    font-weight:bold;
 }
 
 .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin: 18px 0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin:18px 0;
 }
 
 .stat {
-    background: rgba(255,255,255,.1);
-    padding: 13px 5px;
-    border-radius: 16px;
-    text-align: center;
+    background:rgba(255,255,255,.1);
+    padding:13px 5px;
+    border-radius:16px;
+    text-align:center;
 }
 
 .stat-label {
-    font-size: 11px;
-    color: #D4CFF0;
-    margin-bottom: 6px;
+    font-size:11px;
+    color:#D4CFF0;
+    margin-bottom:6px;
 }
 
 .stat-value {
-    font-size: 21px;
-    font-weight: bold;
-    color: var(--yellow);
+    font-size:21px;
+    font-weight:bold;
+    color:var(--yellow);
 }
 
 .instructions {
-    text-align: center;
-    color: #E2DDF8;
-    font-size: 14px;
-    line-height: 1.6;
-    margin: 15px 0;
+    text-align:center;
+    color:#E2DDF8;
+    font-size:14px;
+    line-height:1.6;
+    margin:15px 0;
 }
 
 .puzzle-wrap {
-    width: min(100%, 520px);
-    margin: 15px auto;
-    padding: 10px;
-    background: rgba(255,255,255,.1);
-    border-radius: 20px;
-    border: 1px solid rgba(255,255,255,.15);
+    width:min(100%,520px);
+    margin:15px auto;
+    padding:12px;
+    background:rgba(255,255,255,.1);
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.15);
 }
 
 .puzzle-board {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3px;
-    width: 100%;
-    aspect-ratio: 1;
-    background: #FFFFFF;
-    border-radius: 12px;
-    overflow: hidden;
+    display:grid;
+    width:100%;
+    aspect-ratio:1;
+    gap:3px;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    touch-action:none;
 }
 
 .tile {
-    min-width: 0;
-    min-height: 0;
-    border: 2px solid rgba(255,255,255,.65);
-    border-radius: 4px;
-    padding: 0;
-    cursor: pointer;
-    background-repeat: no-repeat;
-    position: relative;
-    touch-action: manipulation;
+    min-width:0;
+    min-height:0;
+    position:relative;
+    border:2px solid rgba(255,255,255,.6);
+    border-radius:5px;
+    cursor:grab;
+    background-repeat:no-repeat;
+    background-color:#fff;
+    touch-action:none;
+    user-select:none;
+    -webkit-user-select:none;
+    transition:filter .15s;
 }
 
+.tile:active {cursor:grabbing;}
+
 .tile.selected {
-    outline: 4px solid var(--yellow);
-    outline-offset: -4px;
-    z-index: 2;
-    filter: brightness(1.12);
+    outline:4px solid var(--yellow);
+    outline-offset:-4px;
+    z-index:2;
+    filter:brightness(1.2);
 }
 
 .tile.correct {
-    border-color: var(--mint);
+    border-color:var(--mint);
 }
 
-.tile:focus-visible {
-    outline: 4px solid white;
-    outline-offset: -4px;
-    z-index: 3;
-}
-
-.tile {
-    overflow: hidden;
-    position: relative;
-    background: #ffffff;
-}
-
-.tile img {
-    position: absolute;
-    max-width: none;
-    display: block;
-    pointer-events: none;
-}
-    
-.actions {
-    text-align: center;
-    margin: 22px 0;
-}
-
-.action-btn {
-    border: none;
-    background: var(--yellow);
-    color: #30224E;
-    padding: 13px 24px;
-    border-radius: 25px;
-    font-size: 14px;
-    font-weight: 900;
-    cursor: pointer;
-    margin: 5px;
-    min-height: 46px;
-}
-
-.action-btn.secondary {
-    background: var(--mint);
-}
-
-.preview {
-    text-align: center;
-    margin: 15px auto;
-    color: #D8D2F5;
-    font-size: 13px;
-}
-
-.preview img {
-    display: block;
-    width: 100px;
-    height: 100px;
-    object-fit: cover;
-    margin: 10px auto;
-    border-radius: 12px;
-    border: 2px solid rgba(255,255,255,.3);
+.tile.dragging {
+    opacity:.4;
 }
 
 .message {
-    min-height: 25px;
-    text-align: center;
-    color: var(--mint);
-    font-weight: bold;
-    margin: 15px 0;
+    min-height:28px;
+    text-align:center;
+    color:var(--mint);
+    font-weight:bold;
+    margin:15px 0;
 }
 
+.progress-track {
+    height:9px;
+    background:rgba(255,255,255,.15);
+    border-radius:20px;
+    overflow:hidden;
+    margin:12px 0;
+}
+
+.progress-fill {
+    width:0%;
+    height:100%;
+    background:var(--mint);
+    border-radius:20px;
+    transition:width .25s;
+}
+
+.preview {
+    text-align:center;
+    margin:18px auto;
+    color:#D8D2F5;
+    font-size:13px;
+}
+
+.preview img {
+    display:block;
+    width:110px;
+    height:110px;
+    object-fit:cover;
+    margin:10px auto;
+    border-radius:12px;
+    border:2px solid rgba(255,255,255,.3);
+}
+
+.action-btn {
+    border:none;
+    background:var(--yellow);
+    color:#30224E;
+    padding:13px 24px;
+    border-radius:25px;
+    font-size:14px;
+    font-weight:900;
+    cursor:pointer;
+    margin:5px;
+    min-height:46px;
+}
+
+.action-btn.secondary {background:var(--mint);}
+
+.actions {text-align:center;margin:20px 0;}
+
 .win-screen {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    background: rgba(12,8,35,.9);
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:20;
+    background:rgba(12,8,35,.93);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
 }
 
 .win-box {
-    width: min(100%, 390px);
-    padding: 30px 20px;
-    border-radius: 25px;
-    text-align: center;
-    background: linear-gradient(145deg, #493B9B, #24184F);
-    border: 2px solid rgba(255,255,255,.2);
+    width:min(100%,390px);
+    padding:30px 20px;
+    border-radius:25px;
+    text-align:center;
+    background:linear-gradient(145deg,#493B9B,#24184F);
+    border:2px solid rgba(255,255,255,.2);
+    animation:pop .35s ease;
 }
 
-.win-emoji {
-    font-size: 60px;
+@keyframes pop {
+    from {transform:scale(.7);opacity:0;}
+    to {transform:scale(1);opacity:1;}
 }
 
-.win-box h2 {
-    margin: 12px 0;
-}
+.win-emoji {font-size:65px;}
+
+.win-box h2 {margin:12px 0;}
 
 .win-box p {
-    color: #E0DAF8;
-    line-height: 1.7;
-    margin-bottom: 15px;
+    color:#E0DAF8;
+    line-height:1.7;
+    margin-bottom:15px;
 }
 
 .win-stars {
-    font-size: 32px;
-    color: var(--yellow);
-    margin-bottom: 15px;
+    font-size:35px;
+    color:var(--yellow);
+    margin-bottom:15px;
 }
 
 footer {
-    text-align: center;
-    color: #C6C1E9;
-    font-size: 13px;
-    padding: 20px;
+    text-align:center;
+    color:#C6C1E9;
+    font-size:13px;
+    padding:20px;
 }
 
-footer span {
-    color: var(--mint);
+footer span {color:var(--mint);}
+
+@media(max-width:400px) {
+    .puzzle-wrap {padding:6px;}
+    .puzzle-board {gap:2px;}
+    .tile {border-width:1px;}
+    .level-btn {padding:10px 12px;}
 }
 
-@media(max-width: 400px) {
-    .puzzle-wrap {
-        padding: 6px;
-    }
-
-    .puzzle-board {
-        gap: 2px;
-    }
-
-    .tile {
-        border-width: 1px;
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
     }
 }
-
-@media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        transition-duration: .01ms !important;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header>
+</style></head><body><header>
     <div class="logo">KIDS <span>FUN</span> WORLD</div>
     <a href="brain-galaxy.html" class="home-btn">← Brain Galaxy</a>
-</header>
-
-<main class="container">
-
-    <section class="hero">
-        <div class="hero-icon">🧩</div>
-        <h1>Jigsaw <span>Puzzle</span></h1>
-        <p class="subtitle">
-            Little explorer, can you put all the pieces
-            together and complete the magical picture?
-            Let's find out!
-        </p>
-    </section>
-
-    <section class="panel">
-        <h3>Choose Your Challenge</h3>
-
-        <div class="levels">
-            <button class="level-btn active" data-level="3">
-                ⭐ Easy
-            </button>
-
-            <button class="level-btn" data-level="4">
-                ⭐⭐ Medium
-            </button>
-
-            <button class="level-btn" data-level="5">
-                ⭐⭐⭐ Advanced
-            </button>
-        </div>
-    </section>
-
-    <section class="stats">
-
-        <div class="stat">
-            <div class="stat-label">MOVES</div>
-            <div class="stat-value" id="moves">0</div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-label">PIECES</div>
-            <div class="stat-value" id="pieces">0/9</div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-label">TIME</div>
-            <div class="stat-value" id="timer">00:00</div>
-        </div>
-
-    </section>
-
-    <p class="instructions">
-        👆 Tap one piece, then tap another piece to swap them.
-        Complete the picture to win!
+</header><main class="container"><section class="hero">
+    <div class="hero-icon">🧩</div>
+    <h1>Jigsaw <span>Puzzle</span></h1>
+    <p class="subtitle">
+        Little explorer, put the magical pieces together
+        and complete the picture!
     </p>
-
-    <div class="puzzle-wrap">
-        <div class="puzzle-board" id="puzzleBoard"></div>
+</section><section class="panel">
+    <h3>Choose Your Challenge</h3>
+    <div class="levels">
+        <button class="level-btn active" data-level="3">⭐ Easy</button>
+        <button class="level-btn" data-level="4">⭐⭐ Medium</button>
+        <button class="level-btn" data-level="5">⭐⭐⭐ Advanced</button>
     </div>
-
-    <div class="message" id="message">
-        Let's solve the puzzle!
+</section><div class="toolbar">
+    <button class="tool-btn" id="soundBtn">🔊 Sound ON</button>
+    <button class="tool-btn" id="previewBtn">👁 Show Picture</button>
+</div><section class="stats">
+    <div class="stat">
+        <div class="stat-label">MOVES</div>
+        <div class="stat-value" id="moves">0</div>
     </div>
-
-    <div class="preview">
-        Picture to complete:
-        <img id="previewImage" alt="Completed rocket puzzle preview">
+    <div class="stat">
+        <div class="stat-label">PIECES</div>
+        <div class="stat-value" id="pieces">0/9</div>
     </div>
-
-    <div class="actions">
-        <button class="action-btn" id="restartBtn">
-            🔄 Restart Puzzle
-        </button>
+    <div class="stat">
+        <div class="stat-label">TIME</div>
+        <div class="stat-value" id="timer">00:00</div>
     </div>
-
-</main>
-
-<footer>
+</section><div class="progress-track">
+    <div class="progress-fill" id="progress"></div>
+</div><p class="instructions">
+    👆 Tap two pieces to swap them, or drag a piece
+    to another position. Complete the picture to win!
+</p><div class="puzzle-wrap">
+    <div class="puzzle-board" id="puzzleBoard"></div>
+</div><div class="message" id="message">
+    Let's solve the puzzle! 🌟
+</div><div class="preview" id="preview">
+    Picture to complete:
+    <img id="previewImage" alt="Puzzle preview">
+</div><div class="actions">
+    <button class="action-btn" id="restartBtn">
+        🔄 Restart Puzzle
+    </button>
+</div></main><footer>
     <span>KIDS FUN WORLD</span> — Every Play Opens a New World.
-</footer>
-
-<div class="win-screen" id="winScreen">
+</footer><div class="win-screen" id="winScreen">
     <div class="win-box">
         <div class="win-emoji">🏆</div>
         <h2>Amazing Explorer!</h2>
         <div class="win-stars" id="winStars">⭐⭐⭐</div>
         <p id="winMessage"></p>
-
-        <button class="action-btn" id="playAgain">
-            Play Again 🚀
-        </button>
-
+        <button class="action-btn" id="playAgain">Play Again 🚀</button>
         <br>
-
-        <button class="action-btn secondary" id="closeWin">
-            Close
-        </button>
+        <button class="action-btn secondary" id="closeWin">Close</button>
     </div>
-</div>
+</div><script>
 
-<script>
+/* =====================================
+   ORIGINAL PUZZLE ARTWORKS
+===================================== */
 
-
-/* ORIGINAL RANDOM PUZZLE ARTWORKS */
-
-const puzzleImages = [
+const artworks = [
 
 {
-    name: "Space Rocket",
-    artwork: `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
-    <defs>
-    <linearGradient id="sky1" x2="1" y2="1">
-    <stop stop-color="#4435A2"/>
-    <stop offset="1" stop-color="#171344"/>
-    </linearGradient>
-    </defs>
-    <rect width="500" height="500" fill="url(#sky1)"/>
-    <circle cx="80" cy="90" r="5" fill="white"/>
-    <circle cx="400" cy="110" r="5" fill="white"/>
-    <circle cx="110" cy="300" r="5" fill="#FFD166"/>
-    <circle cx="410" cy="180" r="42" fill="#62DCC5"/>
-    <path d="M180 360 Q150 405 170 455 Q210 425 225 385Z" fill="#FFD166"/>
-    <path d="M320 360 Q350 405 330 455 Q290 425 275 385Z" fill="#FFD166"/>
-    <path d="M250 55 Q350 150 325 340 L250 405 L175 340 Q150 150 250 55Z" fill="#FF83A5" stroke="white" stroke-width="9"/>
-    <circle cx="250" cy="220" r="55" fill="#B7EDFF" stroke="white" stroke-width="13"/>
-    <text x="250" y="475" text-anchor="middle" font-size="24" fill="white">SPACE EXPLORER</text>
-    </svg>`
+name:"Space Rocket",
+svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#4435A2"/><stop offset="1" stop-color="#171344"/></linearGradient></defs>
+<rect width="500" height="500" fill="url(#a)"/>
+<g fill="white"><circle cx="80" cy="90" r="6"/><circle cx="400" cy="110" r="5"/><circle cx="110" cy="300" r="5"/></g>
+<circle cx="410" cy="180" r="42" fill="#62DCC5"/>
+<path d="M180 360Q150 405 170 455Q210 425 225 385Z" fill="#FFD166"/>
+<path d="M320 360Q350 405 330 455Q290 425 275 385Z" fill="#FFD166"/>
+<path d="M250 55Q350 150 325 340L250 405L175 340Q150 150 250 55Z" fill="#FF83A5" stroke="white" stroke-width="9"/>
+<circle cx="250" cy="220" r="55" fill="#B7EDFF" stroke="white" stroke-width="13"/>
+<text x="250" y="475" text-anchor="middle" font-size="24" fill="white">SPACE EXPLORER</text>
+</svg>`
 },
 
 {
-    name: "Cute Animals",
-    artwork: `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
-    <rect width="500" height="500" fill="#FFE6A7"/>
-    <circle cx="250" cy="250" r="190" fill="#A7E8C8"/>
-    <circle cx="250" cy="230" r="105" fill="#D99A60"/>
-    <circle cx="165" cy="160" r="48" fill="#A66B43"/>
-    <circle cx="335" cy="160" r="48" fill="#A66B43"/>
-    <circle cx="210" cy="225" r="12" fill="#302044"/>
-    <circle cx="290" cy="225" r="12" fill="#302044"/>
-    <ellipse cx="250" cy="275" rx="45" ry="30" fill="#FFF0D0"/>
-    <ellipse cx="250" cy="265" rx="13" ry="10" fill="#302044"/>
-    <path d="M230 290 Q250 310 270 290" fill="none" stroke="#302044" stroke-width="7" stroke-linecap="round"/>
-    <text x="250" y="430" text-anchor="middle" font-size="30" font-weight="bold" fill="#493B69">HAPPY ANIMALS</text>
-    </svg>`
+name:"Cute Animals",
+svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<rect width="500" height="500" fill="#FFE6A7"/>
+<circle cx="250" cy="250" r="190" fill="#A7E8C8"/>
+<circle cx="250" cy="230" r="105" fill="#D99A60"/>
+<circle cx="165" cy="160" r="48" fill="#A66B43"/>
+<circle cx="335" cy="160" r="48" fill="#A66B43"/>
+<circle cx="210" cy="225" r="12" fill="#302044"/>
+<circle cx="290" cy="225" r="12" fill="#302044"/>
+<ellipse cx="250" cy="275" rx="45" ry="30" fill="#FFF0D0"/>
+<ellipse cx="250" cy="265" rx="13" ry="10" fill="#302044"/>
+<path d="M230 290Q250 310 270 290" fill="none" stroke="#302044" stroke-width="7" stroke-linecap="round"/>
+<text x="250" y="430" text-anchor="middle" font-size="30" font-weight="bold" fill="#493B69">HAPPY ANIMALS</text>
+</svg>`
 },
 
 {
-    name: "Underwater World",
-    artwork: `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
-    <rect width="500" height="500" fill="#48B9D5"/>
-    <path d="M0 390 Q120 330 250 390 T500 390 V500 H0Z" fill="#E9D28D"/>
-    <circle cx="80" cy="90" r="15" fill="#B8F4FF"/>
-    <circle cx="420" cy="120" r="10" fill="#B8F4FF"/>
-    <path d="M120 230 Q210 130 310 230 Q210 330 120 230Z" fill="#FF9D53" stroke="white" stroke-width="5"/>
-    <path d="M310 230 L390 160 L390 300Z" fill="#FFD166"/>
-    <circle cx="180" cy="215" r="10" fill="#302044"/>
-    <path d="M200 255 Q220 270 240 255" fill="none" stroke="#302044" stroke-width="5"/>
-    <path d="M70 390 Q50 300 100 270 Q130 350 110 390Z" fill="#42B878"/>
-    <path d="M400 390 Q380 310 430 280 Q460 350 440 390Z" fill="#42B878"/>
-    <text x="250" y="455" text-anchor="middle" font-size="30" font-weight="bold" fill="#FFFFFF">OCEAN WORLD</text>
-    </svg>`
+name:"Underwater World",
+svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<rect width="500" height="500" fill="#48B9D5"/>
+<path d="M0 390Q120 330 250 390T500 390V500H0Z" fill="#E9D28D"/>
+<circle cx="80" cy="90" r="15" fill="#B8F4FF"/>
+<circle cx="420" cy="120" r="10" fill="#B8F4FF"/>
+<path d="M120 230Q210 130 310 230Q210 330 120 230Z" fill="#FF9D53" stroke="white" stroke-width="5"/>
+<path d="M310 230L390 160L390 300Z" fill="#FFD166"/>
+<circle cx="180" cy="215" r="10" fill="#302044"/>
+<path d="M200 255Q220 270 240 255" fill="none" stroke="#302044" stroke-width="5"/>
+<path d="M70 390Q50 300 100 270Q130 350 110 390Z" fill="#42B878"/>
+<path d="M400 390Q380 310 430 280Q460 350 440 390Z" fill="#42B878"/>
+<text x="250" y="455" text-anchor="middle" font-size="30" font-weight="bold" fill="white">OCEAN WORLD</text>
+</svg>`
 },
 
 {
-    name: "Magical Castle",
-    artwork: `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
-    <rect width="500" height="500" fill="#9C8AEF"/>
-    <circle cx="390" cy="100" r="50" fill="#FFD166"/>
-    <path d="M70 390 L70 190 L150 190 L150 130 L210 130 L210 190 L290 190 L290 130 L350 130 L350 190 L430 190 L430 390Z" fill="#F5B6CE" stroke="white" stroke-width="6"/>
-    <path d="M70 190 L110 100 L150 190Z" fill="#FF806E"/>
-    <path d="M210 190 L240 90 L290 190Z" fill="#62DCC5"/>
-    <path d="M350 190 L390 100 L430 190Z" fill="#FF806E"/>
-    <rect x="205" y="290" width="90" height="100" rx="45" fill="#8067E8"/>
-    <rect x="110" y="230" width="45" height="55" rx="20" fill="#B7EDFF"/>
-    <rect x="345" y="230" width="45" height="55" rx="20" fill="#B7EDFF"/>
-    <text x="250" y="455" text-anchor="middle" font-size="30" font-weight="bold" fill="white">MAGIC CASTLE</text>
-    </svg>`
+name:"Magical Castle",
+svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<rect width="500" height="500" fill="#9C8AEF"/>
+<circle cx="390" cy="100" r="50" fill="#FFD166"/>
+<path d="M70 390V190H150V130H210V190H290V130H350V190H430V390Z" fill="#F5B6CE" stroke="white" stroke-width="6"/>
+<path d="M70 190L110 100L150 190Z" fill="#FF806E"/>
+<path d="M210 190L240 90L290 190Z" fill="#62DCC5"/>
+<path d="M350 190L390 100L430 190Z" fill="#FF806E"/>
+<rect x="205" y="290" width="90" height="100" rx="45" fill="#8067E8"/>
+<rect x="110" y="230" width="45" height="55" rx="20" fill="#B7EDFF"/>
+<rect x="345" y="230" width="45" height="55" rx="20" fill="#B7EDFF"/>
+<text x="250" y="455" text-anchor="middle" font-size="30" font-weight="bold" fill="white">MAGIC CASTLE</text>
+</svg>`
 }
 
 ];
-let imageURL = "";
-
-/* IMAGE DATA */
-
-imageURL = "data:image/svg+xml;charset=utf-8," +
-    encodeURIComponent(randomPicture.artwork);
-
-document.getElementById("previewImage").src = imageURL;
 
 
-/* GAME VARIABLES */
+/* =====================================
+   GAME STATE
+===================================== */
 
-let size = 3;
-let tiles = [];
-let selected = null;
-let moves = 0;
-let seconds = 0;
-let timerInterval = null;
-let started = false;
-let finished = false;
-
-
-/* ELEMENTS */
-
-const board = document.getElementById("puzzleBoard");
-const movesDisplay = document.getElementById("moves");
-const piecesDisplay = document.getElementById("pieces");
-const timerDisplay = document.getElementById("timer");
-const message = document.getElementById("message");
+let size=3;
+let tiles=[];
+let selected=null;
+let moves=0;
+let seconds=0;
+let started=false;
+let finished=false;
+let timerInterval=null;
+let soundOn=true;
+let currentArtwork=null;
+let imageURL="";
+let audioContext=null;
 
 
-/* SHUFFLE */
+/* =====================================
+   ELEMENTS
+===================================== */
 
-function shuffle(array) {
+const board=document.getElementById("puzzleBoard");
+const movesEl=document.getElementById("moves");
+const piecesEl=document.getElementById("pieces");
+const timerEl=document.getElementById("timer");
+const message=document.getElementById("message");
+const previewImage=document.getElementById("previewImage");
+const progress=document.getElementById("progress");
+const winScreen=document.getElementById("winScreen");
 
-    const result = [...array];
 
-    for (let i = result.length - 1; i > 0; i--) {
+/* =====================================
+   SOUND EFFECTS
+===================================== */
 
-        const j = Math.floor(Math.random() * (i + 1));
+function playSound(type){
 
-        [result[i], result[j]] = [result[j], result[i]];
+    if(!soundOn) return;
+
+    try{
+
+        const AudioCtx=window.AudioContext || window.webkitAudioContext;
+
+        if(!AudioCtx) return;
+
+        if(!audioContext) audioContext=new AudioCtx();
+
+        if(audioContext.state==="suspended"){
+            audioContext.resume();
+        }
+
+        const notes={
+            select:[420],
+            move:[520,680],
+            win:[523,659,784,1047]
+        };
+
+        const frequencies=notes[type] || [440];
+
+        frequencies.forEach((frequency,index)=>{
+
+            const oscillator=audioContext.createOscillator();
+            const gain=audioContext.createGain();
+
+            oscillator.type="sine";
+            oscillator.frequency.value=frequency;
+
+            gain.gain.setValueAtTime(.001,audioContext.currentTime+index*.12);
+            gain.gain.exponentialRampToValueAtTime(.12,audioContext.currentTime+index*.12+.02);
+            gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+index*.12+.18);
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.start(audioContext.currentTime+index*.12);
+            oscillator.stop(audioContext.currentTime+index*.12+.2);
+
+        });
+
+    }catch(error){
+        console.log("Audio unavailable",error);
+    }
+}
+
+
+/* =====================================
+   SHUFFLE
+===================================== */
+
+function shuffle(array){
+
+    const result=[...array];
+
+    for(let i=result.length-1;i>0;i--){
+
+        const j=Math.floor(Math.random()*(i+1));
+
+        [result[i],result[j]]=[result[j],result[i]];
 
     }
 
@@ -576,131 +586,220 @@ function shuffle(array) {
 }
 
 
-/* TIMER */
+/* =====================================
+   TIMER
+===================================== */
 
-function startTimer() {
+function startTimer(){
 
-    if (started) return;
+    if(started || finished) return;
 
-    started = true;
+    started=true;
 
-    timerInterval = setInterval(() => {
+    timerInterval=setInterval(()=>{
 
         seconds++;
 
-        const min = String(Math.floor(seconds / 60)).padStart(2, "0");
-        const sec = String(seconds % 60).padStart(2, "0");
+        const min=String(Math.floor(seconds/60)).padStart(2,"0");
+        const sec=String(seconds%60).padStart(2,"0");
 
-        timerDisplay.textContent = min + ":" + sec;
+        timerEl.textContent=min+":"+sec;
 
-    }, 1000);
+    },1000);
 }
 
 
-/* CREATE PUZZLE */
+/* =====================================
+   IMAGE GENERATION
+===================================== */
 
-function startGame() {
+function getImageURL(artwork){
+
+    const blob=new Blob([artwork.svg],{
+        type:"image/svg+xml"
+    });
+
+    return URL.createObjectURL(blob);
+}
+
+
+/* =====================================
+   UPDATE PROGRESS
+===================================== */
+
+function updateProgress(){
+
+    const correct=tiles.filter(
+        (piece,index)=>piece===index
+    ).length;
+
+    const total=size*size;
+
+    piecesEl.textContent=`${correct}/${total}`;
+
+    progress.style.width=(correct/total*100)+"%";
+
+    return correct;
+}
+
+
+/* =====================================
+   START GAME
+===================================== */
+
+function startGame(){
 
     clearInterval(timerInterval);
 
-    selected = null;
-    moves = 0;
-    seconds = 0;
-    started = false;
-    finished = false;
+    selected=null;
+    moves=0;
+    seconds=0;
+    started=false;
+    finished=false;
 
-    document.getElementById("winScreen").style.display = "none";
+    winScreen.style.display="none";
 
-    movesDisplay.textContent = "0";
-    piecesDisplay.textContent = "0/" + (size * size);
-    timerDisplay.textContent = "00:00";
+    movesEl.textContent="0";
+    piecesEl.textContent=`0/${size*size}`;
+    timerEl.textContent="00:00";
 
-    message.textContent = "Let's solve the puzzle!";
+    progress.style.width="0%";
 
-    const total = size * size;
-    // Select a random picture for every new game
+    message.textContent="Let's solve the puzzle! 🌟";
 
-const randomPicture =
-    puzzleImages[Math.floor(Math.random() * puzzleImages.length)];
+    currentArtwork=artworks[
+        Math.floor(Math.random()*artworks.length)
+    ];
 
-imageURL = "data:image/svg+xml;charset=utf-8," +
-    encodeURIComponent(randomPicture.artwork);
+    const oldURL=imageURL;
 
-// Update picture preview
+    imageURL=getImageURL(currentArtwork);
 
-document.getElementById("previewImage").src = imageURL;
+    previewImage.src=imageURL;
+    previewImage.alt=currentArtwork.name;
 
-document.getElementById("previewImage").alt =
-    randomPicture.name + " puzzle preview";
+    if(oldURL){
+        URL.revokeObjectURL(oldURL);
+    }
 
-    /* Create a shuffled order with no pieces initially
-       in their correct positions. */
+    const total=size*size;
 
-    let shuffled;
+    do{
 
-    do {
-        shuffled = shuffle(
-            Array.from({length: total}, (_, i) => i)
+        tiles=shuffle(
+            Array.from({length:total},(_,i)=>i)
         );
-    } while (
-        shuffled.some((value, index) => value === index)
-    );
 
-    tiles = shuffled;
+    }while(tiles.every((value,index)=>value===index));
 
-    board.style.gridTemplateColumns =
-        `repeat(${size}, minmax(0, 1fr))`;
+    board.style.gridTemplateColumns=
+        `repeat(${size},minmax(0,1fr))`;
 
     renderBoard();
 
+    updateProgress();
 }
 
 
-/* DRAW PUZZLE */
+/* =====================================
+   RENDER PUZZLE
+===================================== */
 
-/* DRAW PUZZLE */
+function renderBoard(){
 
-function renderBoard() {
+    board.innerHTML="";
 
-    board.innerHTML = "";
+    tiles.forEach((piece,position)=>{
 
-    tiles.forEach((piece, position) => {
+        const row=Math.floor(piece/size);
+        const col=piece%size;
 
-        const row = Math.floor(piece / size);
-        const col = piece % size;
+        const button=document.createElement("button");
 
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.className = "tile";
+        button.type="button";
+        button.className="tile";
 
         button.setAttribute(
             "aria-label",
-            `Puzzle piece ${position + 1}`
+            `Piece ${piece+1}, position ${position+1}`
         );
 
-        // Create actual image element
-        const img = document.createElement("img");
+        /*
+        Background image is divided into equal sections.
+        Every tile shows its original artwork position.
+        */
 
-        img.src = imageURL;
-        img.alt = "";
+        button.style.backgroundImage=`url("${imageURL}")`;
 
-        // Make the complete image fit across the puzzle grid
-        img.style.width = `${size * 100}%`;
-        img.style.height = `${size * 100}%`;
+        button.style.backgroundSize=`${size*100}% ${size*100}%`;
 
-        // Show the correct section of the image
-        img.style.left = `${-col * 100}%`;
-        img.style.top = `${-row * 100}%`;
+        button.style.backgroundPosition=
+            `${col/(size-1)*100}% ${row/(size-1)*100}%`;
 
-        button.appendChild(img);
-
-        if (piece === position) {
+        if(piece===position){
             button.classList.add("correct");
         }
 
-        button.addEventListener("click", () => {
+        if(selected===position){
+            button.classList.add("selected");
+        }
+
+        button.addEventListener("click",()=>{
             selectTile(position);
+        });
+
+        /* Drag and drop */
+
+        button.addEventListener("pointerdown",(event)=>{
+
+            if(finished) return;
+
+            button.dataset.dragging="false";
+
+            button.setPointerCapture(event.pointerId);
+
+            button.dataset.startX=event.clientX;
+            button.dataset.startY=event.clientY;
+
+        });
+
+        button.addEventListener("pointerup",(event)=>{
+
+            if(finished) return;
+
+            const startX=Number(button.dataset.startX);
+            const startY=Number(button.dataset.startY);
+
+            const distance=Math.hypot(
+                event.clientX-startX,
+                event.clientY-startY
+            );
+
+            if(distance>12){
+
+                const target=document.elementFromPoint(
+                    event.clientX,
+                    event.clientY
+                );
+
+                const targetTile=target?.closest(".tile");
+
+                if(targetTile && targetTile!==button){
+
+                    const targetPosition=[
+                        ...board.children
+                    ].indexOf(targetTile);
+
+                    if(targetPosition>=0){
+
+                        swapTiles(position,targetPosition);
+
+                    }
+
+                }
+
+            }
+
         });
 
         board.appendChild(button);
@@ -708,51 +807,135 @@ function renderBoard() {
     });
 
 }
-/* WIN */
 
-function finishGame() {
 
-    finished = true;
+/* =====================================
+   TAP TO SELECT
+===================================== */
+
+function selectTile(position){
+
+    if(finished) return;
+
+    startTimer();
+
+    if(selected===null){
+
+        selected=position;
+
+        playSound("select");
+
+        message.textContent="Select another piece! 👆";
+
+        renderBoard();
+
+        return;
+    }
+
+    if(selected===position){
+
+        selected=null;
+
+        message.textContent="Choose a piece!";
+
+        renderBoard();
+
+        return;
+    }
+
+    swapTiles(selected,position);
+}
+
+
+/* =====================================
+   SWAP PIECES
+===================================== */
+
+function swapTiles(first,second){
+
+    if(finished || first===second) return;
+
+    startTimer();
+
+    [tiles[first],tiles[second]]=[
+        tiles[second],
+        tiles[first]
+    ];
+
+    selected=null;
+
+    moves++;
+
+    movesEl.textContent=moves;
+
+    playSound("move");
+
+    renderBoard();
+
+    const correct=updateProgress();
+
+    if(correct===size*size){
+
+        finishGame();
+
+    }else{
+
+        message.textContent="Great! Keep going! 🌟";
+
+    }
+}
+
+
+/* =====================================
+   WIN CONDITION
+===================================== */
+
+function finishGame(){
+
+    finished=true;
 
     clearInterval(timerInterval);
 
-    const total = size * size;
+    const total=size*size;
 
-    let stars = 1;
+    let stars=1;
 
-    if (moves <= total * 2) {
-        stars = 3;
-    } else if (moves <= total * 4) {
-        stars = 2;
+    if(moves<=total*2){
+        stars=3;
+    }else if(moves<=total*4){
+        stars=2;
     }
 
-    document.getElementById("winStars").textContent =
+    document.getElementById("winStars").textContent=
         "⭐".repeat(stars);
 
-    document.getElementById("winMessage").textContent =
-        `You completed the ${size} × ${size} puzzle in ` +
-        `${moves} moves and ${timerDisplay.textContent}!`;
+    document.getElementById("winMessage").textContent=
+        `You completed ${currentArtwork.name} in ${moves} moves and ${timerEl.textContent}!`;
 
-    document.getElementById("winScreen").style.display = "flex";
+    winScreen.style.display="flex";
 
-    message.textContent = "You did it! Amazing work! 🎉";
+    message.textContent="Amazing! You did it! 🎉";
+
+    playSound("win");
 
 }
 
 
-/* DIFFICULTY */
+/* =====================================
+   DIFFICULTY
+===================================== */
 
-document.querySelectorAll(".level-btn").forEach(button => {
+document.querySelectorAll(".level-btn").forEach(button=>{
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click",()=>{
 
-        document.querySelectorAll(".level-btn").forEach(btn => {
+        document.querySelectorAll(".level-btn").forEach(btn=>{
             btn.classList.remove("active");
         });
 
         button.classList.add("active");
 
-        size = Number(button.dataset.level);
+        size=Number(button.dataset.level);
 
         startGame();
 
@@ -761,25 +944,63 @@ document.querySelectorAll(".level-btn").forEach(button => {
 });
 
 
-/* BUTTONS */
+/* =====================================
+   SOUND CONTROL
+===================================== */
+
+document.getElementById("soundBtn")
+.addEventListener("click",()=>{
+
+    soundOn=!soundOn;
+
+    document.getElementById("soundBtn").textContent=
+        soundOn?"🔊 Sound ON":"🔇 Sound OFF";
+
+    if(soundOn){
+        playSound("select");
+    }
+
+});
+
+
+/* =====================================
+   PREVIEW CONTROL
+===================================== */
+
+document.getElementById("previewBtn")
+.addEventListener("click",()=>{
+
+    const preview=document.getElementById("preview");
+
+    preview.style.display=
+        preview.style.display==="none"?"block":"none";
+
+});
+
+
+/* =====================================
+   BUTTONS
+===================================== */
 
 document.getElementById("restartBtn")
-    .addEventListener("click", startGame);
+.addEventListener("click",startGame);
 
 document.getElementById("playAgain")
-    .addEventListener("click", startGame);
+.addEventListener("click",startGame);
 
 document.getElementById("closeWin")
-    .addEventListener("click", () => {
-        document.getElementById("winScreen").style.display = "none";
-    });
+.addEventListener("click",()=>{
+
+    winScreen.style.display="none";
+
+});
 
 
-/* START GAME */
+/* =====================================
+   INITIALIZE
+===================================== */
 
 startGame();
 
-</script>
-
-</body>
+</script></body>
 </html>
