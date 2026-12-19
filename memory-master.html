@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Memory Master | Kids Fun World</title>
+
+<style>
+:root {
+    --purple: #8067E8;
+    --dark: #21164E;
+    --mint: #62DCC5;
+    --yellow: #FFD166;
+    --pink: #FF83B5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    min-height: 100vh;
+    color: white;
+    background:
+        radial-gradient(circle at 10% 10%, #493B9B, transparent 35%),
+        radial-gradient(circle at 90% 80%, #542B85, transparent 35%),
+        linear-gradient(145deg, #100D32, #21144E, #10102E);
+    overflow-x: hidden;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px clamp(15px, 4vw, 50px);
+    gap: 10px;
+}
+
+.logo {
+    font-size: clamp(17px, 3vw, 24px);
+    font-weight: 900;
+}
+
+.logo span {
+    color: var(--yellow);
+}
+
+.home-btn {
+    text-decoration: none;
+    color: white;
+    background: rgba(255,255,255,.13);
+    padding: 11px 18px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.container {
+    width: min(100% - 30px, 850px);
+    margin: auto;
+    padding-bottom: 40px;
+}
+
+.hero {
+    text-align: center;
+    padding: 22px 10px;
+}
+
+.hero-icon {
+    font-size: 55px;
+    margin-bottom: 8px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 45px);
+    margin-bottom: 10px;
+}
+
+h1 span {
+    color: var(--yellow);
+}
+
+.subtitle {
+    color: #D7D0F5;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* DIFFICULTY */
+
+.difficulty-box {
+    margin: 22px auto;
+    text-align: center;
+}
+
+.difficulty-box h3 {
+    margin-bottom: 13px;
+}
+
+.levels {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.level-btn {
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.10);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    min-width: 105px;
+}
+
+.level-btn.active {
+    background: var(--mint);
+    color: #21164E;
+    border-color: var(--mint);
+}
+
+/* GAME INFO */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.stat {
+    text-align: center;
+    padding: 15px 5px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.stat-label {
+    color: #D4CFF0;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.stat-value {
+    color: var(--yellow);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+/* GAME BOARD */
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.card {
+    aspect-ratio: 1 / 1;
+    border: 0;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #8067E8, #5945B8);
+    cursor: pointer;
+    position: relative;
+    perspective: 700px;
+    padding: 0;
+    touch-action: manipulation;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .4s ease;
+}
+
+.card.flipped .card-inner,
+.card.matched .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+}
+
+.card-front {
+    font-size: clamp(25px, 5vw, 42px);
+    color: white;
+    background: linear-gradient(145deg, #8067E8, #5945B8);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: #FFFFFF;
+    padding: 8px;
+}
+
+.card-back svg {
+    width: 100%;
+    height: 100%;
+}
+
+.card.matched .card-back {
+    background: #D8FFF1;
+    border: 3px solid var(--mint);
+}
+
+.card:disabled {
+    cursor: default;
+}
+
+/* BUTTONS */
+
+.action-area {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.action-btn {
+    border: none;
+    background: var(--yellow);
+    color: #30224E;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    margin: 5px;
+    min-height: 46px;
+}
+
+.action-btn.secondary {
+    background: var(--mint);
+}
+
+.message {
+    text-align: center;
+    color: #E1DDF9;
+    line-height: 1.6;
+    margin: 15px 0;
+    min-height: 25px;
+}
+
+/* WIN SCREEN */
+
+.win-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(12,8,35,.88);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.win-box {
+    width: min(100%, 400px);
+    padding: 35px 22px;
+    text-align: center;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #493B9B, #24184F);
+    border: 2px solid rgba(255,255,255,.2);
+    box-shadow: 0 15px 60px rgba(0,0,0,.3);
+}
+
+.win-emoji {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.win-box h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.win-box p {
+    color: #E0DAF8;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.win-stars {
+    color: var(--yellow);
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #C6C1E9;
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--mint);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 500px) {
+    .game-board {
+        gap: 9px;
+    }
+
+    .card,
+    .card-front,
+    .card-back {
+        border-radius: 13px;
+    }
+
+    .stats {
+        gap: 7px;
+    }
+
+    .stat {
+        padding: 12px 3px;
+    }
+}
+
+@media(max-width: 350px) {
+    .game-board {
+        gap: 7px;
+    }
+
+    .card-back {
+        padding: 4px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">KIDS <span>FUN</span> WORLD</div>
+    <a href="brain-galaxy.html" class="home-btn">← Brain Galaxy</a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-icon">🧠</div>
+        <h1>Memory <span>Master</span></h1>
+        <p class="subtitle">
+            Welcome, little explorer! Flip the cards,
+            remember the pictures and find matching pairs.
+            Let's train your amazing memory!
+        </p>
+    </section>
+
+    <section class="difficulty-box">
+        <h3>Choose Your Challenge</h3>
+
+        <div class="levels">
+            <button class="level-btn active" data-level="easy">
+                ⭐ Easy
+            </button>
+
+            <button class="level-btn" data-level="medium">
+                ⭐⭐ Medium
+            </button>
+
+            <button class="level-btn" data-level="advanced">
+                ⭐⭐⭐ Advanced
+            </button>
+        </div>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <div class="stat-label">MOVES</div>
+            <div class="stat-value" id="moves">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">MATCHED</div>
+            <div class="stat-value" id="matched">0/3</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">TIME</div>
+            <div class="stat-value" id="timer">00:00</div>
+        </div>
+
+    </section>
+
+    <div class="message" id="message">
+        Find all the matching picture pairs!
+    </div>
+
+    <section class="game-board" id="gameBoard"></section>
+
+    <div class="action-area">
+        <button class="action-btn" id="restartBtn">
+            🔄 Restart Game
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    <span>KIDS FUN WORLD</span> — Every Play Opens a New World.
+</footer>
+
+
+<!-- WIN SCREEN -->
+
+<div class="win-screen" id="winScreen">
+
+    <div class="win-box">
+
+        <div class="win-emoji">🏆</div>
+
+        <h2>Fantastic Job!</h2>
+
+        <div class="win-stars" id="winStars">⭐⭐⭐</div>
+
+        <p id="winMessage"></p>
+
+        <button class="action-btn" id="playAgain">
+            Play Again 🚀
+        </button>
+
+        <br>
+
+        <button class="action-btn secondary" id="closeWin">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ORIGINAL SVG ILLUSTRATIONS */
+
+const pictures = [
+
+{
+name: "Cat",
+svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 40 L20 12 L43 30 Q50 25 57 30 L80 12 L82 40 Q92 53 85 73 Q75 94 50 91 Q25 94 15 73 Q8 53 18 40Z" fill="#FFA6B8" stroke="#8E4B70" stroke-width="3"/>
+<path d="M25 35 L26 23 L39 35 M75 35 L74 23 L61 35" fill="#FFD7E0"/>
+<ellipse cx="35" cy="57" rx="5" ry="7" fill="#32274C"/>
+<ellipse cx="65" cy="57" rx="5" ry="7" fill="#32274C"/>
+<path d="M44 70 Q50 77 56 70" fill="none" stroke="#32274C" stroke-width="3" stroke-linecap="round"/>
+<path d="M45 65 L50 68 L55 65Z" fill="#E85D85"/>
+</svg>`
+},
+
+{
+name: "Dog",
+svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 25 Q3 15 12 57 Q17 70 29 62 L30 39Z" fill="#A66B43"/>
+<path d="M80 25 Q97 15 88 57 Q83 70 71 62 L70 39Z" fill="#A66B43"/>
+<circle cx="50" cy="52" r="39" fill="#D99A60"/>
+<ellipse cx="36" cy="49" rx="5" ry="7" fill="#302044"/>
+<ellipse cx="64" cy="49" rx="5" ry="7" fill="#302044"/>
+<ellipse cx="50" cy="68" rx="17" ry="12" fill="#F8D6B0"/>
+<ellipse cx="50" cy="64" rx="7" ry="5" fill="#302044"/>
+<path d="M50 69 Q44 79 38 73 M50 69 Q56 79 62 73" fill="none" stroke="#302044" stroke-width="3" stroke-linecap="round"/>
+</svg>`
+},
+
+{
+name: "Lion",
+svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="51" r="46" fill="#D98232"/>
+<circle cx="50" cy="51" r="34" fill="#FFD16D"/>
+<ellipse cx="36" cy="47" rx="5" ry="7" fill="#38264B"/>
+<ellipse cx="64" cy="47" rx="5" ry="7" fill="#38264B"/>
+<ellipse cx="50" cy="65" rx="17" ry="12" fill="#FFF0C9"/>
+<path d="M44 59 L50 64 L56 59Z" fill="#8C4A42"/>
+<path d="M50 64 Q44 76 38 70 M50 64 Q56 76 62 70" fill="none" stroke="#59384B" stroke-width="3" stroke-linecap="round"/>
+</svg>`
+},
+
+{
+name: "Rabbit",
+svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="34" cy="25" rx="13" ry="29" fill="#F6D5E5" stroke="#9E7798" stroke-width="2"/>
+<ellipse cx="66" cy="25" rx="13" ry="29" fill="#F6D5E5" stroke="#9E7798" stroke-width="2"/>
+<ellipse cx="34" cy="25" rx="5" ry="18" fill="#FF9EC3"/>
+<ellipse cx="66" cy="25" rx="5" ry="18" fill="#FF9EC3"/>
+<circle cx="50" cy="59" r="34" fill="#F5E9F1"/>
+<circle cx="38" cy="55" r="4" fill="#302044"/>
+<circle cx="62" cy="55" r="4" fill="#302044"/>
+<path d="M45 67 L50 71 L55 67Z" fill="#EF85AA"/>
+<path d="M50 71 Q44 80 39 74 M50 71 Q56 80 61 74" fill="none" stroke="#302044" stroke-width="2.5"/>
+</svg>`
+},
+
+{
+name: "Apple",
+svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M50 28 Q25 10 13 39 Q1 79 38 92 Q48 97 50 89 Q53 97 63 92 Q99 79 87 39 Q75 10 50 28Z" fill="#F24E58" stroke="#B62D4B" stroke-width="3"/>
+<path d="M50 27 Q48 12 57 5" stroke="#68482C" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M53 16 Q70 1 81 13 Q69 29 53 16Z" fill="#62C978"/>
+<circle cx="35" cy="57" r="4" fill="#302044"/>
+<circle cx="65" cy="57" r="4" fill="#302044"/>
+<path d="M43 68 Q50 76 57 68" fill="none" stroke="#302044" stroke-width="3" stroke-linecap="round"/>
+</svg>`
+},
+
+{
+name: "Banana",
+svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 25 Q30 87 78 77 Q92 72 91 58 Q76 76 55 63 Q35 51 29 20Z" fill="#FFD64F" stroke="#D59D22" stroke-width="4"/>
+<path d="M15 21 L28 18 L30 27 L19 31Z" fill="#80502B"/>
+<path d="M83 56 L94 53 L93 66 L86 68Z" fill="#80502B"/>
+<circle cx="46" cy="49" r="3" fill="#65442C"/>
+<circle cx="58" cy="56" r="3" fill="#65442C"/>
+</svg>`
+},
+
+{
+name: "Orange",
+svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="55" r="38" fill="#FF9C32" stroke="#D86D1C" stroke-width="3"/>
+<path d="M50 20 Q49 8 58 6" stroke="#77502D" stroke-width="5" fill="none"/>
+<path d="M56 14 Q73 0 82 14 Q70 29 56 14Z" fill="#55BF72"/>
+<circle cx="36" cy="53" r="4" fill="#51304B"/>
+<circle cx="64" cy="53" r="4" fill="#51304B"/>
+<path d="M40 68 Q50 77 60 68" fill="none" stroke="#51304B" stroke-width="3" stroke-linecap="round"/>
+</svg>`
+},
+
+{
+name: "Car",
+svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 55 L24 35 Q28 28 38 28 L65 28 Q73 28 79 40 L88 55Z" fill="#56B9F2" stroke="#276B9C" stroke-width="3"/>
+<path d="M29 37 L65 37 L74 54 L21 54Z" fill="#B9F0FF"/>
+<rect x="10" y="53" width="80" height="25" rx="8" fill="#FF6E75" stroke="#A94455" stroke-width="3"/>
+<circle cx="29" cy="78" r="10" fill="#37314D"/>
+<circle cx="29" cy="78" r="4" fill="#DDE7F5"/>
+<circle cx="72" cy="78" r="10" fill="#37314D"/>
+<circle cx="72" cy="78" r="4" fill="#DDE7F5"/>
+<rect x="13" y="60" width="9" height="6" rx="2" fill="#FFD166"/>
+<rect x="78" y="60" width="9" height="6" rx="2" fill="#FFD166"/>
+</svg>`
+},
+
+{
+name: "Rocket",
+svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M50 7 Q80 28 70 69 L50 88 L30 69 Q20 28 50 7Z" fill="#FF7D91" stroke="#A94270" stroke-width="3"/>
+<circle cx="50" cy="44" r="11" fill="#AEEAFF" stroke="#FFFFFF" stroke-width="4"/>
+<path d="M30 56 L13 77 L37 72Z" fill="#FFD166"/>
+<path d="M70 56 L87 77 L63 72Z" fill="#FFD166"/>
+<path d="M40 78 Q35 91 50 99 Q65 91 60 78Z" fill="#FFB64F"/>
+</svg>`
+},
+
+{
+name: "Fish",
+svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 50 Q43 12 78 40 L95 25 L91 51 L95 75 L78 60 Q43 88 20 50Z" fill="#62DCC5" stroke="#278B82" stroke-width="3"/>
+<circle cx="36" cy="45" r="5" fill="#302044"/>
+<path d="M52 37 Q62 50 52 64" fill="none" stroke="#278B82" stroke-width="3"/>
+<path d="M19 50 Q4 40 8 59" fill="#FFD166"/>
+</svg>`
+},
+
+{
+name: "Butterfly",
+svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M47 46 Q8 1 8 45 Q8 70 45 59Z" fill="#B58BFF" stroke="#7447BC" stroke-width="3"/>
+<path d="M53 46 Q92 1 92 45 Q92 70 55 59Z" fill="#FF9ACB" stroke="#C65A98" stroke-width="3"/>
+<path d="M47 58 Q9 56 23 88 Q46 89 50 64Z" fill="#62DCC5" stroke="#278B82" stroke-width="3"/>
+<path d="M53 58 Q91 56 77 88 Q54 89 50 64Z" fill="#FFD166" stroke="#C08B32" stroke-width="3"/>
+<rect x="46" y="35" width="8" height="39" rx="4" fill="#49315D"/>
+<path d="M48 36 Q37 18 35 27 M52 36 Q63 18 65 27" fill="none" stroke="#49315D" stroke-width="3"/>
+</svg>`
+}
+
+];
+
+
+/* GAME SETTINGS */
+
+const settings = {
+    easy: 3,
+    medium: 6,
+    advanced: 10
+};
+
+let currentLevel = "easy";
+let deck = [];
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let moves = 0;
+let matchedPairs = 0;
+let totalPairs = 3;
+let seconds = 0;
+let timerInterval = null;
+let started = false;
+let gameFinished = false;
+
+const board = document.getElementById("gameBoard");
+const movesDisplay = document.getElementById("moves");
+const matchedDisplay = document.getElementById("matched");
+const timerDisplay = document.getElementById("timer");
+const message = document.getElementById("message");
+
+
+/* SHUFFLE */
+
+function shuffle(array) {
+
+    for (let i = array.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [array[i], array[j]] = [array[j], array[i]];
+
+    }
+
+    return array;
+
+}
+
+
+/* TIMER */
+
+function startTimer() {
+
+    if (started) return;
+
+    started = true;
+
+    timerInterval = setInterval(() => {
+
+        seconds++;
+
+        const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+
+        const sec = String(seconds % 60).padStart(2, "0");
+
+        timerDisplay.textContent = min + ":" + sec;
+
+    }, 1000);
+
+}
+
+
+/* BUILD GAME */
+
+function startGame() {
+
+    clearInterval(timerInterval);
+
+    firstCard = null;
+    secondCard = null;
+    lockBoard = false;
+    moves = 0;
+    matchedPairs = 0;
+    seconds = 0;
+    started = false;
+    gameFinished = false;
+
+    totalPairs = settings[currentLevel];
+
+    movesDisplay.textContent = "0";
+    matchedDisplay.textContent = "0/" + totalPairs;
+    timerDisplay.textContent = "00:00";
+
+    message.textContent = "Find all the matching picture pairs!";
+
+    document.getElementById("winScreen").style.display = "none";
+
+    const selectedPictures = shuffle([...pictures]).slice(0, totalPairs);
+
+    deck = shuffle(
+        selectedPictures.flatMap((picture, index) => [
+            { ...picture, id: index + "-a" },
+            { ...picture, id: index + "-b" }
+        ])
+    );
+
+    board.innerHTML = "";
+
+    board.style.gridTemplateColumns =
+        currentLevel === "easy"
+        ? "repeat(3, minmax(0, 1fr))"
+        : "repeat(4, minmax(0, 1fr))";
+
+    deck.forEach((picture, index) => {
+
+        const card = document.createElement("button");
+
+        card.className = "card";
+
+        card.type = "button";
+
+        card.setAttribute("aria-label", "Hidden memory card");
+
+        card.innerHTML = `
+            <div class="card-inner">
+                <div class="card-front">✦</div>
+                <div class="card-back">${picture.svg}</div>
+            </div>
+        `;
+
+        card.addEventListener("click", () => flipCard(card, picture));
+
+        board.appendChild(card);
+
+    });
+
+}
+
+
+/* FLIP CARD */
+
+function flipCard(card, picture) {
+
+    if (
+        lockBoard ||
+        gameFinished ||
+        card.classList.contains("flipped") ||
+        card.classList.contains("matched")
+    ) return;
+
+    startTimer();
+
+    card.classList.add("flipped");
+
+    card.setAttribute("aria-label", picture.name);
+
+    if (!firstCard) {
+
+        firstCard = { card, picture };
+
+        return;
+
+    }
+
+    secondCard = { card, picture };
+
+    moves++;
+
+    movesDisplay.textContent = moves;
+
+    checkMatch();
+
+}
+
+
+/* CHECK MATCH */
+
+function checkMatch() {
+
+    if (firstCard.picture.name === secondCard.picture.name) {
+
+        firstCard.card.classList.add("matched");
+        secondCard.card.classList.add("matched");
+
+        firstCard.card.disabled = true;
+        secondCard.card.disabled = true;
+
+        matchedPairs++;
+
+        matchedDisplay.textContent = matchedPairs + "/" + totalPairs;
+
+        message.textContent = "Amazing! You found a matching pair! 🌟";
+
+        resetTurn();
+
+        if (matchedPairs === totalPairs) {
+
+            finishGame();
+
+        }
+
+    } else {
+
+        lockBoard = true;
+
+        message.textContent = "Not a match. Try another pair!";
+
+        setTimeout(() => {
+
+            firstCard.card.classList.remove("flipped");
+            secondCard.card.classList.remove("flipped");
+
+            firstCard.card.setAttribute("aria-label", "Hidden memory card");
+            secondCard.card.setAttribute("aria-label", "Hidden memory card");
+
+            resetTurn();
+
+        }, 900);
+
+    }
+
+}
+
+
+/* RESET TURN */
+
+function resetTurn() {
+
+    firstCard = null;
+    secondCard = null;
+    lockBoard = false;
+
+}
+
+
+/* FINISH GAME */
+
+function finishGame() {
+
+    gameFinished = true;
+
+    clearInterval(timerInterval);
+
+    let stars = 1;
+
+    if (moves <= totalPairs * 2 + 2) {
+        stars = 3;
+    } else if (moves <= totalPairs * 3) {
+        stars = 2;
+    }
+
+    document.getElementById("winStars").textContent =
+        "⭐".repeat(stars);
+
+    document.getElementById("winMessage").textContent =
+        "You matched all " + totalPairs +
+        " pairs in " + moves + " moves and " +
+        timerDisplay.textContent + "! Great work!";
+
+    document.getElementById("winScreen").style.display = "flex";
+
+    message.textContent = "You are a Memory Master! 🏆";
+
+}
+
+
+/* DIFFICULTY BUTTONS */
+
+document.querySelectorAll(".level-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".level-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        currentLevel = button.dataset.level;
+
+        startGame();
+
+    });
+
+});
+
+
+/* RESTART */
+
+document.getElementById("restartBtn").addEventListener("click", startGame);
+
+document.getElementById("playAgain").addEventListener("click", startGame);
+
+document.getElementById("closeWin").addEventListener("click", () => {
+
+    document.getElementById("winScreen").style.display = "none";
+
+});
+
+
+/* START */
+
+startGame();
+
+</script>
+
+</body>
+</html>
