@@ -432,86 +432,94 @@ footer span {
 
 <script>
 
-/* ORIGINAL ROCKET ARTWORK */
 
-const rocketArtwork = `
-<svg xmlns="http://www.w3.org/2000/svg"
-viewBox="0 0 500 500">
+/* ORIGINAL RANDOM PUZZLE ARTWORKS */
 
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0%" stop-color="#4435A2"/>
-<stop offset="100%" stop-color="#171344"/>
-</linearGradient>
+const puzzleImages = [
 
-<linearGradient id="rocket" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0%" stop-color="#FFB5C7"/>
-<stop offset="100%" stop-color="#FF668E"/>
-</linearGradient>
-</defs>
+{
+    name: "Space Rocket",
+    artwork: `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <defs>
+    <linearGradient id="sky1" x2="1" y2="1">
+    <stop stop-color="#4435A2"/>
+    <stop offset="1" stop-color="#171344"/>
+    </linearGradient>
+    </defs>
+    <rect width="500" height="500" fill="url(#sky1)"/>
+    <circle cx="80" cy="90" r="5" fill="white"/>
+    <circle cx="400" cy="110" r="5" fill="white"/>
+    <circle cx="110" cy="300" r="5" fill="#FFD166"/>
+    <circle cx="410" cy="180" r="42" fill="#62DCC5"/>
+    <path d="M180 360 Q150 405 170 455 Q210 425 225 385Z" fill="#FFD166"/>
+    <path d="M320 360 Q350 405 330 455 Q290 425 275 385Z" fill="#FFD166"/>
+    <path d="M250 55 Q350 150 325 340 L250 405 L175 340 Q150 150 250 55Z" fill="#FF83A5" stroke="white" stroke-width="9"/>
+    <circle cx="250" cy="220" r="55" fill="#B7EDFF" stroke="white" stroke-width="13"/>
+    <text x="250" y="475" text-anchor="middle" font-size="24" fill="white">SPACE EXPLORER</text>
+    </svg>`
+},
 
-<rect width="500" height="500" fill="url(#sky)"/>
+{
+    name: "Cute Animals",
+    artwork: `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <rect width="500" height="500" fill="#FFE6A7"/>
+    <circle cx="250" cy="250" r="190" fill="#A7E8C8"/>
+    <circle cx="250" cy="230" r="105" fill="#D99A60"/>
+    <circle cx="165" cy="160" r="48" fill="#A66B43"/>
+    <circle cx="335" cy="160" r="48" fill="#A66B43"/>
+    <circle cx="210" cy="225" r="12" fill="#302044"/>
+    <circle cx="290" cy="225" r="12" fill="#302044"/>
+    <ellipse cx="250" cy="275" rx="45" ry="30" fill="#FFF0D0"/>
+    <ellipse cx="250" cy="265" rx="13" ry="10" fill="#302044"/>
+    <path d="M230 290 Q250 310 270 290" fill="none" stroke="#302044" stroke-width="7" stroke-linecap="round"/>
+    <text x="250" y="430" text-anchor="middle" font-size="30" font-weight="bold" fill="#493B69">HAPPY ANIMALS</text>
+    </svg>`
+},
 
-<circle cx="80" cy="90" r="4" fill="white"/>
-<circle cx="400" cy="110" r="5" fill="white"/>
-<circle cx="110" cy="300" r="5" fill="#FFD166"/>
-<circle cx="420" cy="340" r="4" fill="white"/>
-<circle cx="250" cy="65" r="3" fill="white"/>
+{
+    name: "Underwater World",
+    artwork: `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <rect width="500" height="500" fill="#48B9D5"/>
+    <path d="M0 390 Q120 330 250 390 T500 390 V500 H0Z" fill="#E9D28D"/>
+    <circle cx="80" cy="90" r="15" fill="#B8F4FF"/>
+    <circle cx="420" cy="120" r="10" fill="#B8F4FF"/>
+    <path d="M120 230 Q210 130 310 230 Q210 330 120 230Z" fill="#FF9D53" stroke="white" stroke-width="5"/>
+    <path d="M310 230 L390 160 L390 300Z" fill="#FFD166"/>
+    <circle cx="180" cy="215" r="10" fill="#302044"/>
+    <path d="M200 255 Q220 270 240 255" fill="none" stroke="#302044" stroke-width="5"/>
+    <path d="M70 390 Q50 300 100 270 Q130 350 110 390Z" fill="#42B878"/>
+    <path d="M400 390 Q380 310 430 280 Q460 350 440 390Z" fill="#42B878"/>
+    <text x="250" y="455" text-anchor="middle" font-size="30" font-weight="bold" fill="#FFFFFF">OCEAN WORLD</text>
+    </svg>`
+},
 
-<circle cx="410" cy="180" r="42" fill="#62DCC5"/>
-<circle cx="390" cy="165" r="10" fill="#FFFFFF" opacity=".35"/>
+{
+    name: "Magical Castle",
+    artwork: `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <rect width="500" height="500" fill="#9C8AEF"/>
+    <circle cx="390" cy="100" r="50" fill="#FFD166"/>
+    <path d="M70 390 L70 190 L150 190 L150 130 L210 130 L210 190 L290 190 L290 130 L350 130 L350 190 L430 190 L430 390Z" fill="#F5B6CE" stroke="white" stroke-width="6"/>
+    <path d="M70 190 L110 100 L150 190Z" fill="#FF806E"/>
+    <path d="M210 190 L240 90 L290 190Z" fill="#62DCC5"/>
+    <path d="M350 190 L390 100 L430 190Z" fill="#FF806E"/>
+    <rect x="205" y="290" width="90" height="100" rx="45" fill="#8067E8"/>
+    <rect x="110" y="230" width="45" height="55" rx="20" fill="#B7EDFF"/>
+    <rect x="345" y="230" width="45" height="55" rx="20" fill="#B7EDFF"/>
+    <text x="250" y="455" text-anchor="middle" font-size="30" font-weight="bold" fill="white">MAGIC CASTLE</text>
+    </svg>`
+}
 
-<path d="M180 360 Q150 405 170 455 Q210 425 225 385Z"
-fill="#FFD166"/>
-
-<path d="M320 360 Q350 405 330 455 Q290 425 275 385Z"
-fill="#FFD166"/>
-
-<path d="M250 55
-Q350 150 325 340
-L250 405
-L175 340
-Q150 150 250 55Z"
-fill="url(#rocket)"
-stroke="#FFFFFF"
-stroke-width="9"/>
-
-<path d="M205 350 Q250 390 295 350"
-fill="#62DCC5"/>
-
-<circle cx="250" cy="220" r="55"
-fill="#B7EDFF"
-stroke="#FFFFFF"
-stroke-width="13"/>
-
-<circle cx="235" cy="205" r="13"
-fill="#FFFFFF" opacity=".6"/>
-
-<path d="M228 275 Q250 292 272 275"
-fill="none"
-stroke="#7C345D"
-stroke-width="8"
-stroke-linecap="round"/>
-
-<path d="M230 400 Q250 460 270 400"
-fill="#FFB347"/>
-
-<path d="M238 405 Q250 440 262 405"
-fill="#FFD166"/>
-
-<text x="250" y="475"
-text-anchor="middle"
-font-size="24"
-font-weight="bold"
-fill="white">SPACE EXPLORER</text>
-
-</svg>`;
+];
 
 
 /* IMAGE DATA */
 
-const imageURL = "data:image/svg+xml;charset=utf-8," +
-    encodeURIComponent(rocketArtwork);
+imageURL = "data:image/svg+xml;charset=utf-8," +
+    encodeURIComponent(randomPicture.artwork);
 
 document.getElementById("previewImage").src = imageURL;
 
@@ -597,6 +605,20 @@ function startGame() {
     message.textContent = "Let's solve the puzzle!";
 
     const total = size * size;
+    // Select a random picture for every new game
+
+const randomPicture =
+    puzzleImages[Math.floor(Math.random() * puzzleImages.length)];
+
+imageURL = "data:image/svg+xml;charset=utf-8," +
+    encodeURIComponent(randomPicture.artwork);
+
+// Update picture preview
+
+document.getElementById("previewImage").src = imageURL;
+
+document.getElementById("previewImage").alt =
+    randomPicture.name + " puzzle preview";
 
     /* Create a shuffled order with no pieces initially
        in their correct positions. */
