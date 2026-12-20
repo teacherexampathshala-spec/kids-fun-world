@@ -1,13 +1,17 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17143F">
-<title>Jigsaw Puzzle | Kids Fun World</title><style>
+<title>Jigsaw Puzzle | Kids Fun World</title>
+
+<style>
 :root {
     --purple:#8067E8;
     --mint:#62DCC5;
     --yellow:#FFD166;
+    --pink:#FF7B9C;
     --dark:#17143F;
 }
 
@@ -42,32 +46,52 @@ header {
 
 .logo span {color:var(--yellow);}
 
-.home-btn {
+.header-actions {
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.home-btn, .sound-btn {
     color:white;
     text-decoration:none;
     background:rgba(255,255,255,.13);
-    padding:11px 17px;
+    border:1px solid rgba(255,255,255,.18);
+    padding:10px 15px;
     border-radius:25px;
     font-weight:bold;
+    font-size:14px;
     white-space:nowrap;
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease;
+}
+
+.sound-btn.muted {
+    opacity:.65;
+    background:rgba(255,123,156,.2);
+}
+
+.home-btn:hover, .sound-btn:hover {
+    background:rgba(255,255,255,.22);
+    transform:translateY(-1px);
 }
 
 .container {
-    width:min(100% - 30px,750px);
+    width:min(100% - 30px,780px);
     margin:auto;
     padding-bottom:30px;
 }
 
 .hero {
     text-align:center;
-    padding:20px 10px;
+    padding:18px 10px;
 }
 
-.hero-icon {font-size:55px;}
+.hero-icon {font-size:52px;}
 
 h1 {
     font-size:clamp(30px,5vw,45px);
-    margin:10px 0;
+    margin:8px 0;
 }
 
 h1 span {color:var(--yellow);}
@@ -79,41 +103,59 @@ h1 span {color:var(--yellow);}
 }
 
 .panel {
-    margin:18px 0;
-    padding:18px;
+    margin:16px 0;
+    padding:16px;
     border-radius:20px;
     background:rgba(255,255,255,.09);
     border:1px solid rgba(255,255,255,.12);
     text-align:center;
 }
 
-.panel h3 {margin-bottom:13px;}
+.panel h3 {
+    margin-bottom:12px;
+    font-size:16px;
+    color:#EFEBFD;
+}
 
-.levels {
+.levels, .scenes {
     display:flex;
     justify-content:center;
     flex-wrap:wrap;
-    gap:10px;
+    gap:9px;
 }
 
 button {
     font-family:inherit;
 }
 
-.level-btn {
+.level-btn, .scene-btn {
     border:1px solid rgba(255,255,255,.2);
     background:rgba(255,255,255,.1);
     color:white;
-    padding:11px 18px;
+    padding:10px 15px;
     border-radius:25px;
     font-weight:bold;
+    font-size:14px;
     cursor:pointer;
-    min-height:44px;
+    min-height:42px;
+    transition:transform .15s ease, background .2s ease;
+}
+
+.level-btn:hover, .scene-btn:hover {
+    transform:translateY(-1px);
+    background:rgba(255,255,255,.18);
 }
 
 .level-btn.active {
     background:var(--mint);
     color:var(--dark);
+    border-color:var(--mint);
+}
+
+.scene-btn.active {
+    background:var(--yellow);
+    color:var(--dark);
+    border-color:var(--yellow);
 }
 
 .toolbar {
@@ -121,7 +163,7 @@ button {
     justify-content:center;
     gap:10px;
     flex-wrap:wrap;
-    margin:15px 0;
+    margin:14px 0;
 }
 
 .tool-btn {
@@ -133,13 +175,19 @@ button {
     cursor:pointer;
     min-height:42px;
     font-weight:bold;
+    transition:transform .15s ease, background .2s ease;
+}
+
+.tool-btn:hover {
+    background:rgba(255,255,255,.2);
+    transform:translateY(-1px);
 }
 
 .stats {
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:10px;
-    margin:18px 0;
+    margin:16px 0;
 }
 
 .stat {
@@ -153,6 +201,7 @@ button {
     font-size:11px;
     color:#D4CFF0;
     margin-bottom:6px;
+    letter-spacing:.5px;
 }
 
 .stat-value {
@@ -166,7 +215,7 @@ button {
     color:#E2DDF8;
     font-size:14px;
     line-height:1.6;
-    margin:15px 0;
+    margin:14px 0;
 }
 
 .puzzle-wrap {
@@ -193,7 +242,7 @@ button {
     min-width:0;
     min-height:0;
     position:relative;
-    border:2px solid rgba(255,255,255,.6);
+    border:2px solid rgba(255,255,255,.65);
     border-radius:5px;
     cursor:grab;
     background-repeat:no-repeat;
@@ -201,7 +250,7 @@ button {
     touch-action:none;
     user-select:none;
     -webkit-user-select:none;
-    transition:filter .15s;
+    transition:filter .15s, transform .15s;
 }
 
 .tile:active {cursor:grabbing;}
@@ -210,15 +259,33 @@ button {
     outline:4px solid var(--yellow);
     outline-offset:-4px;
     z-index:2;
-    filter:brightness(1.2);
+    filter:brightness(1.18);
 }
 
 .tile.correct {
     border-color:var(--mint);
 }
 
-.tile.dragging {
-    opacity:.4;
+.tile.just-matched {
+    animation:snapPop .35s ease-out;
+}
+
+.tile.hint-pulse {
+    outline:4px dashed var(--yellow);
+    outline-offset:-4px;
+    z-index:3;
+    animation:hintGlow 1s ease-in-out infinite;
+}
+
+@keyframes snapPop {
+    0% { transform:scale(.92); filter:brightness(1.25); }
+    60% { transform:scale(1.04); }
+    100% { transform:scale(1); filter:brightness(1); }
+}
+
+@keyframes hintGlow {
+    0%, 100% { filter:brightness(1.15); }
+    50% { filter:brightness(1.45); }
 }
 
 .message {
@@ -227,6 +294,7 @@ button {
     color:var(--mint);
     font-weight:bold;
     margin:15px 0;
+    font-size:16px;
 }
 
 .progress-track {
@@ -254,8 +322,8 @@ button {
 
 .preview img {
     display:block;
-    width:110px;
-    height:110px;
+    width:120px;
+    height:120px;
     object-fit:cover;
     margin:10px auto;
     border-radius:12px;
@@ -266,18 +334,28 @@ button {
     border:none;
     background:var(--yellow);
     color:#30224E;
-    padding:13px 24px;
+    padding:12px 22px;
     border-radius:25px;
     font-size:14px;
     font-weight:900;
     cursor:pointer;
     margin:5px;
     min-height:46px;
+    transition:transform .15s ease;
+}
+
+.action-btn:hover {
+    transform:translateY(-2px);
 }
 
 .action-btn.secondary {background:var(--mint);}
 
-.actions {text-align:center;margin:20px 0;}
+.action-btn.ghost {
+    background:rgba(255,255,255,.15);
+    color:white;
+}
+
+.actions {text-align:center;margin:18px 0;}
 
 .win-screen {
     display:none;
@@ -291,12 +369,13 @@ button {
 }
 
 .win-box {
-    width:min(100%,390px);
-    padding:30px 20px;
+    width:min(100%,400px);
+    padding:30px 22px;
     border-radius:25px;
     text-align:center;
     background:linear-gradient(145deg,#493B9B,#24184F);
     border:2px solid rgba(255,255,255,.2);
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
     animation:pop .35s ease;
 }
 
@@ -330,11 +409,11 @@ footer {
 
 footer span {color:var(--mint);}
 
-@media(max-width:400px) {
+@media(max-width:420px) {
     .puzzle-wrap {padding:6px;}
     .puzzle-board {gap:2px;}
     .tile {border-width:1px;}
-    .level-btn {padding:10px 12px;}
+    .level-btn, .scene-btn {padding:9px 12px; font-size:13px;}
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -343,27 +422,50 @@ footer span {color:var(--mint);}
         transition-duration:.01ms!important;
     }
 }
-</style></head><body><header>
+</style>
+</head>
+
+<body>
+
+<header>
     <div class="logo">KIDS <span>FUN</span> WORLD</div>
-    <a href="brain-galaxy.html" class="home-btn">← Brain Galaxy</a>
-</header><main class="container"><section class="hero">
+    <div class="header-actions">
+        <button class="sound-btn" id="soundBtn" aria-label="Toggle sound effects">🔊 Sound On</button>
+        <a href="brain-galaxy.html" class="home-btn">← Brain Galaxy</a>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
     <div class="hero-icon">🧩</div>
     <h1>Jigsaw <span>Puzzle</span></h1>
     <p class="subtitle">
         Little explorer, put the magical pieces together
         and complete the picture!
     </p>
-</section><section class="panel">
-    <h3>Choose Your Challenge</h3>
+</section>
+
+<section class="panel">
+    <h3>1. Pick a Picture</h3>
+    <div class="scenes" id="sceneSelector"></div>
+</section>
+
+<section class="panel">
+    <h3>2. Choose Your Challenge</h3>
     <div class="levels">
-        <button class="level-btn active" data-level="3">⭐ Easy</button>
-        <button class="level-btn" data-level="4">⭐⭐ Medium</button>
-        <button class="level-btn" data-level="5">⭐⭐⭐ Advanced</button>
+        <button class="level-btn active" data-level="3">⭐ Easy (3×3)</button>
+        <button class="level-btn" data-level="4">⭐⭐ Medium (4×4)</button>
+        <button class="level-btn" data-level="5">⭐⭐⭐ Advanced (5×5)</button>
     </div>
-</section><div class="toolbar">
-    <button class="tool-btn" id="soundBtn">🔊 Sound ON</button>
-    <button class="tool-btn" id="previewBtn">👁 Show Picture</button>
-</div><section class="stats">
+</section>
+
+<div class="toolbar">
+    <button class="tool-btn" id="hintBtn">💡 Hint</button>
+    <button class="tool-btn" id="previewBtn">👁 Hide Picture</button>
+</div>
+
+<section class="stats">
     <div class="stat">
         <div class="stat-label">MOVES</div>
         <div class="stat-value" id="moves">0</div>
@@ -376,269 +478,409 @@ footer span {color:var(--mint);}
         <div class="stat-label">TIME</div>
         <div class="stat-value" id="timer">00:00</div>
     </div>
-</section><div class="progress-track">
+</section>
+
+<div class="progress-track">
     <div class="progress-fill" id="progress"></div>
-</div><p class="instructions">
+</div>
+
+<p class="instructions">
     👆 Tap two pieces to swap them, or drag a piece
     to another position. Complete the picture to win!
-</p><div class="puzzle-wrap">
+</p>
+
+<div class="puzzle-wrap">
     <div class="puzzle-board" id="puzzleBoard"></div>
-</div><div class="message" id="message">
+</div>
+
+<div class="message" id="message">
     Let's solve the puzzle! 🌟
-</div><div class="preview" id="preview">
+</div>
+
+<div class="preview" id="preview">
     Picture to complete:
     <img id="previewImage" alt="Puzzle preview">
-</div><div class="actions">
-    <button class="action-btn" id="restartBtn">
-        🔄 Restart Puzzle
-    </button>
-</div></main><footer>
+</div>
+
+<div class="actions">
+    <button class="action-btn" id="restartBtn">🔄 Shuffle Again</button>
+</div>
+
+</main>
+
+<footer>
     <span>KIDS FUN WORLD</span> — Every Play Opens a New World.
-</footer><div class="win-screen" id="winScreen">
+</footer>
+
+<div class="win-screen" id="winScreen">
     <div class="win-box">
         <div class="win-emoji">🏆</div>
         <h2>Amazing Explorer!</h2>
         <div class="win-stars" id="winStars">⭐⭐⭐</div>
         <p id="winMessage"></p>
-        <button class="action-btn" id="playAgain">Play Again 🚀</button>
+        <button class="action-btn" id="nextPictureBtn">Next Picture ➡️</button>
+        <button class="action-btn secondary" id="playAgain">Play Again 🔄</button>
         <br>
-        <button class="action-btn secondary" id="closeWin">Close</button>
+        <button class="action-btn ghost" id="closeWin">Close</button>
     </div>
-</div><script>
+</div>
+
+<script>
+/* =====================================
+   WEB AUDIO SOUND EFFECTS ENGINE
+===================================== */
+const SoundFX = (() => {
+    let ctx = null;
+    let enabled = true;
+
+    function getCtx() {
+        if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") {
+            ctx.resume();
+        }
+        return ctx;
+    }
+
+    function playTone(freq, duration, type = "sine", startTime = 0, volume = 0.16, slideTo = null) {
+        if (!enabled) return;
+        const audio = getCtx();
+        if (!audio) return;
+
+        const now = audio.currentTime + startTime;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+        }
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audio.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+    }
+
+    return {
+        toggle() {
+            enabled = !enabled;
+            if (enabled) this.playClick();
+            return enabled;
+        },
+        playClick() {
+            playTone(520, 0.07, "triangle", 0, 0.12, 680);
+        },
+        playSelect() {
+            playTone(440, 0.08, "sine", 0, 0.14, 540);
+        },
+        playSwap() {
+            playTone(360, 0.08, "triangle", 0, 0.12, 480);
+            playTone(480, 0.09, "triangle", 0.06, 0.12, 560);
+        },
+        playMatch() {
+            playTone(587.33, 0.11, "sine", 0, 0.16);      // D5
+            playTone(880.00, 0.20, "triangle", 0.09, 0.18); // A5
+        },
+        playHint() {
+            playTone(740, 0.1, "sine", 0, 0.12);
+            playTone(987.77, 0.18, "sine", 0.1, 0.14);
+        },
+        playWin() {
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((n, i) => {
+                playTone(n, i === 3 ? 0.45 : 0.15, "triangle", i * 0.11, 0.2);
+            });
+        }
+    };
+})();
+
 
 /* =====================================
-   ORIGINAL PUZZLE ARTWORKS
+   8 ORIGINAL PUZZLE ARTWORKS
 ===================================== */
-
 const artworks = [
-
 {
-name:"Space Rocket",
-svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
-<defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#4435A2"/><stop offset="1" stop-color="#171344"/></linearGradient></defs>
-<rect width="500" height="500" fill="url(#a)"/>
-<g fill="white"><circle cx="80" cy="90" r="6"/><circle cx="400" cy="110" r="5"/><circle cx="110" cy="300" r="5"/></g>
-<circle cx="410" cy="180" r="42" fill="#62DCC5"/>
-<path d="M180 360Q150 405 170 455Q210 425 225 385Z" fill="#FFD166"/>
-<path d="M320 360Q350 405 330 455Q290 425 275 385Z" fill="#FFD166"/>
-<path d="M250 55Q350 150 325 340L250 405L175 340Q150 150 250 55Z" fill="#FF83A5" stroke="white" stroke-width="9"/>
-<circle cx="250" cy="220" r="55" fill="#B7EDFF" stroke="white" stroke-width="13"/>
-<text x="250" y="475" text-anchor="middle" font-size="24" fill="white">SPACE EXPLORER</text>
-</svg>`
+    id:"rocket",
+    label:"🚀 Space Rocket",
+    name:"Space Rocket",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#4435A2"/><stop offset="1" stop-color="#171344"/></linearGradient></defs>
+    <rect width="500" height="500" fill="url(#a)"/>
+    <g fill="white"><circle cx="80" cy="90" r="6"/><circle cx="400" cy="110" r="5"/><circle cx="110" cy="300" r="5"/><circle cx="380" cy="340" r="4"/></g>
+    <circle cx="410" cy="180" r="42" fill="#62DCC5"/>
+    <path d="M180 360Q150 405 170 455Q210 425 225 385Z" fill="#FFD166"/>
+    <path d="M320 360Q350 405 330 455Q290 425 275 385Z" fill="#FFD166"/>
+    <path d="M250 55Q350 150 325 340L250 405L175 340Q150 150 250 55Z" fill="#FF83A5" stroke="white" stroke-width="9"/>
+    <circle cx="250" cy="220" r="55" fill="#B7EDFF" stroke="white" stroke-width="13"/>
+    <text x="250" y="475" text-anchor="middle" font-size="24" font-weight="bold" fill="white">SPACE EXPLORER</text>
+    </svg>`
 },
-
 {
-name:"Cute Animals",
-svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
-<rect width="500" height="500" fill="#FFE6A7"/>
-<circle cx="250" cy="250" r="190" fill="#A7E8C8"/>
-<circle cx="250" cy="230" r="105" fill="#D99A60"/>
-<circle cx="165" cy="160" r="48" fill="#A66B43"/>
-<circle cx="335" cy="160" r="48" fill="#A66B43"/>
-<circle cx="210" cy="225" r="12" fill="#302044"/>
-<circle cx="290" cy="225" r="12" fill="#302044"/>
-<ellipse cx="250" cy="275" rx="45" ry="30" fill="#FFF0D0"/>
-<ellipse cx="250" cy="265" rx="13" ry="10" fill="#302044"/>
-<path d="M230 290Q250 310 270 290" fill="none" stroke="#302044" stroke-width="7" stroke-linecap="round"/>
-<text x="250" y="430" text-anchor="middle" font-size="30" font-weight="bold" fill="#493B69">HAPPY ANIMALS</text>
-</svg>`
+    id:"bear",
+    label:"🐻 Cute Bear",
+    name:"Cute Bear",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <rect width="500" height="500" fill="#FFE6A7"/>
+    <circle cx="250" cy="250" r="190" fill="#A7E8C8"/>
+    <circle cx="165" cy="160" r="48" fill="#A66B43"/>
+    <circle cx="335" cy="160" r="48" fill="#A66B43"/>
+    <circle cx="250" cy="230" r="105" fill="#D99A60"/>
+    <circle cx="210" cy="225" r="12" fill="#302044"/>
+    <circle cx="290" cy="225" r="12" fill="#302044"/>
+    <ellipse cx="250" cy="275" rx="45" ry="30" fill="#FFF0D0"/>
+    <ellipse cx="250" cy="265" rx="13" ry="10" fill="#302044"/>
+    <path d="M230 290Q250 310 270 290" fill="none" stroke="#302044" stroke-width="7" stroke-linecap="round"/>
+    <text x="250" y="445" text-anchor="middle" font-size="30" font-weight="bold" fill="#493B69">HAPPY BEAR</text>
+    </svg>`
 },
-
 {
-name:"Underwater World",
-svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
-<rect width="500" height="500" fill="#48B9D5"/>
-<path d="M0 390Q120 330 250 390T500 390V500H0Z" fill="#E9D28D"/>
-<circle cx="80" cy="90" r="15" fill="#B8F4FF"/>
-<circle cx="420" cy="120" r="10" fill="#B8F4FF"/>
-<path d="M120 230Q210 130 310 230Q210 330 120 230Z" fill="#FF9D53" stroke="white" stroke-width="5"/>
-<path d="M310 230L390 160L390 300Z" fill="#FFD166"/>
-<circle cx="180" cy="215" r="10" fill="#302044"/>
-<path d="M200 255Q220 270 240 255" fill="none" stroke="#302044" stroke-width="5"/>
-<path d="M70 390Q50 300 100 270Q130 350 110 390Z" fill="#42B878"/>
-<path d="M400 390Q380 310 430 280Q460 350 440 390Z" fill="#42B878"/>
-<text x="250" y="455" text-anchor="middle" font-size="30" font-weight="bold" fill="white">OCEAN WORLD</text>
-</svg>`
+    id:"ocean",
+    label:"🐠 Ocean World",
+    name:"Ocean World",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <rect width="500" height="500" fill="#48B9D5"/>
+    <path d="M0 390Q120 330 250 390T500 390V500H0Z" fill="#E9D28D"/>
+    <circle cx="80" cy="90" r="15" fill="#B8F4FF"/>
+    <circle cx="420" cy="120" r="10" fill="#B8F4FF"/>
+    <path d="M120 230Q210 130 310 230Q210 330 120 230Z" fill="#FF9D53" stroke="white" stroke-width="5"/>
+    <path d="M310 230L390 160L390 300Z" fill="#FFD166"/>
+    <circle cx="180" cy="215" r="10" fill="#302044"/>
+    <path d="M200 255Q220 270 240 255" fill="none" stroke="#302044" stroke-width="5"/>
+    <path d="M70 390Q50 300 100 270Q130 350 110 390Z" fill="#42B878"/>
+    <path d="M400 390Q380 310 430 280Q460 350 440 390Z" fill="#42B878"/>
+    <text x="250" y="455" text-anchor="middle" font-size="30" font-weight="bold" fill="white">OCEAN WORLD</text>
+    </svg>`
 },
-
 {
-name:"Magical Castle",
-svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
-<rect width="500" height="500" fill="#9C8AEF"/>
-<circle cx="390" cy="100" r="50" fill="#FFD166"/>
-<path d="M70 390V190H150V130H210V190H290V130H350V190H430V390Z" fill="#F5B6CE" stroke="white" stroke-width="6"/>
-<path d="M70 190L110 100L150 190Z" fill="#FF806E"/>
-<path d="M210 190L240 90L290 190Z" fill="#62DCC5"/>
-<path d="M350 190L390 100L430 190Z" fill="#FF806E"/>
-<rect x="205" y="290" width="90" height="100" rx="45" fill="#8067E8"/>
-<rect x="110" y="230" width="45" height="55" rx="20" fill="#B7EDFF"/>
-<rect x="345" y="230" width="45" height="55" rx="20" fill="#B7EDFF"/>
-<text x="250" y="455" text-anchor="middle" font-size="30" font-weight="bold" fill="white">MAGIC CASTLE</text>
-</svg>`
+    id:"castle",
+    label:"🏰 Magic Castle",
+    name:"Magic Castle",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <rect width="500" height="500" fill="#9C8AEF"/>
+    <circle cx="390" cy="100" r="50" fill="#FFD166"/>
+    <path d="M70 390V190H150V130H210V190H290V130H350V190H430V390Z" fill="#F5B6CE" stroke="white" stroke-width="6"/>
+    <path d="M70 190L110 100L150 190Z" fill="#FF806E"/>
+    <path d="M210 190L240 90L290 190Z" fill="#62DCC5"/>
+    <path d="M350 190L390 100L430 190Z" fill="#FF806E"/>
+    <rect x="205" y="290" width="90" height="100" rx="45" fill="#8067E8"/>
+    <rect x="110" y="230" width="45" height="55" rx="20" fill="#B7EDFF"/>
+    <rect x="345" y="230" width="45" height="55" rx="20" fill="#B7EDFF"/>
+    <text x="250" y="455" text-anchor="middle" font-size="30" font-weight="bold" fill="white">MAGIC CASTLE</text>
+    </svg>`
+},
+{
+    id:"dino",
+    label:"🦕 Happy Dino",
+    name:"Happy Dino",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <rect width="500" height="500" fill="#B6ECFF"/>
+    <circle cx="410" cy="90" r="46" fill="#FFD166"/>
+    <path d="M0 355 Q130 315 260 355 T500 345 V500 H0 Z" fill="#7ED957"/>
+    <!-- Volcano -->
+    <polygon points="45,355 125,180 205,355" fill="#8D6E63"/>
+    <path d="M105 225 Q125 245 145 225 L125 180 Z" fill="#FF7043"/>
+    <!-- Dino -->
+    <path d="M170 350 Q120 350 110 315 Q160 315 190 295 Z" fill="#43A86B"/>
+    <ellipse cx="265" cy="300" rx="85" ry="62" fill="#43A86B"/>
+    <rect x="205" y="340" width="32" height="60" rx="14" fill="#358C56"/>
+    <rect x="295" y="340" width="32" height="60" rx="14" fill="#358C56"/>
+    <path d="M310 270 Q345 170 355 135 Q395 130 400 165 Q380 235 340 290 Z" fill="#43A86B"/>
+    <circle cx="372" cy="145" r="34" fill="#43A86B"/>
+    <circle cx="382" cy="138" r="7" fill="#17143F"/>
+    <circle cx="384" cy="136" r="2.5" fill="white"/>
+    <path d="M375 162 Q392 170 403 158" fill="none" stroke="#17143F" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="240" cy="285" r="14" fill="#FFD166"/>
+    <circle cx="282" cy="272" r="10" fill="#FFD166"/>
+    <circle cx="275" cy="312" r="12" fill="#FFD166"/>
+    <text x="250" y="465" text-anchor="middle" font-size="30" font-weight="bold" fill="#23572E">HAPPY DINO</text>
+    </svg>`
+},
+{
+    id:"robot",
+    label:"🤖 Friendly Robot",
+    name:"Friendly Robot",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <rect width="500" height="500" fill="#261C58"/>
+    <circle cx="95" cy="110" r="65" fill="#3D2C8D" opacity=".6"/>
+    <circle cx="415" cy="360" r="80" fill="#3D2C8D" opacity=".6"/>
+    <!-- Antenna -->
+    <line x1="250" y1="65" x2="250" y2="115" stroke="#FFD166" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="250" cy="58" r="16" fill="#FF5D73"/>
+    <!-- Head -->
+    <rect x="165" y="110" width="170" height="115" rx="28" fill="#62DCC5" stroke="white" stroke-width="7"/>
+    <circle cx="215" cy="162" r="20" fill="#17143F"/>
+    <circle cx="285" cy="162" r="20" fill="#17143F"/>
+    <circle cx="220" cy="157" r="7" fill="#FFD166"/>
+    <circle cx="290" cy="157" r="7" fill="#FFD166"/>
+    <rect x="210" y="195" width="80" height="12" rx="6" fill="#17143F"/>
+    <!-- Body -->
+    <rect x="145" y="240" width="210" height="150" rx="28" fill="#8067E8" stroke="white" stroke-width="7"/>
+    <rect x="185" y="275" width="130" height="65" rx="14" fill="#17143F"/>
+    <circle cx="215" cy="308" r="13" fill="#FF5D73"/>
+    <circle cx="250" cy="308" r="13" fill="#FFD166"/>
+    <circle cx="285" cy="308" r="13" fill="#62DCC5"/>
+    <!-- Arms -->
+    <rect x="85" y="260" width="52" height="24" rx="12" fill="#FFD166"/>
+    <rect x="363" y="260" width="52" height="24" rx="12" fill="#FFD166"/>
+    <text x="250" y="455" text-anchor="middle" font-size="30" font-weight="bold" fill="#FFD166">SUPER ROBOT</text>
+    </svg>`
+},
+{
+    id:"beach",
+    label:"🏖️ Sunny Beach",
+    name:"Sunny Beach",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <rect width="500" height="260" fill="#8ED8FF"/>
+    <rect y="220" width="500" height="110" fill="#2FA4FF"/>
+    <path d="M0 310 Q250 280 500 315 V500 H0 Z" fill="#FFE08A"/>
+    <circle cx="100" cy="95" r="46" fill="#FFD166"/>
+    <!-- Sailboat -->
+    <polygon points="360,130 360,225 415,225" fill="#FFFFFF"/>
+    <polygon points="354,150 354,225 315,225" fill="#FFD166"/>
+    <path d="M310 230 H420 L402 252 H328 Z" fill="#FF5D73"/>
+    <!-- Umbrella -->
+    <line x1="155" y1="275" x2="155" y2="415" stroke="#8D5524" stroke-width="10"/>
+    <path d="M65 300 Q155 205 245 300 Z" fill="#FF5D73"/>
+    <path d="M115 300 Q155 212 195 300 Z" fill="#FFFFFF"/>
+    <!-- Beach Ball -->
+    <circle cx="290" cy="395" r="36" fill="#FF5D73"/>
+    <path d="M290 359 A36 36 0 0 1 290 431 Z" fill="#FFD166"/>
+    <path d="M254 395 A36 36 0 0 1 326 395 Z" fill="#2FA4FF" opacity=".85"/>
+    <circle cx="290" cy="395" r="8" fill="white"/>
+    <text x="250" y="472" text-anchor="middle" font-size="30" font-weight="bold" fill="#235789">SUNNY BEACH</text>
+    </svg>`
+},
+{
+    id:"butterfly",
+    label:"🦋 Rainbow Butterfly",
+    name:"Rainbow Butterfly",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+    <rect width="500" height="500" fill="#FFF1F5"/>
+    <circle cx="250" cy="240" r="195" fill="#E4F9F5"/>
+    <!-- Wings -->
+    <ellipse cx="165" cy="195" rx="85" ry="70" fill="#FF7B9C" transform="rotate(-18 165 195)"/>
+    <ellipse cx="335" cy="195" rx="85" ry="70" fill="#FF7B9C" transform="rotate(18 335 195)"/>
+    <ellipse cx="180" cy="300" rx="68" ry="58" fill="#8067E8" transform="rotate(15 180 300)"/>
+    <ellipse cx="320" cy="300" rx="68" ry="58" fill="#8067E8" transform="rotate(-15 320 300)"/>
+    <!-- Wing Spots -->
+    <circle cx="155" cy="190" r="28" fill="#FFD166"/>
+    <circle cx="345" cy="190" r="28" fill="#FFD166"/>
+    <circle cx="178" cy="300" r="22" fill="#62DCC5"/>
+    <circle cx="322" cy="300" r="22" fill="#62DCC5"/>
+    <!-- Body -->
+    <rect x="234" y="145" width="32" height="190" rx="16" fill="#302044"/>
+    <circle cx="250" cy="135" r="22" fill="#302044"/>
+    <path d="M240 118 Q215 80 198 92" fill="none" stroke="#302044" stroke-width="6" stroke-linecap="round"/>
+    <path d="M260 118 Q285 80 302 92" fill="none" stroke="#302044" stroke-width="6" stroke-linecap="round"/>
+    <text x="250" y="455" text-anchor="middle" font-size="30" font-weight="bold" fill="#493B69">BUTTERFLY</text>
+    </svg>`
 }
-
 ];
 
 
 /* =====================================
    GAME STATE
 ===================================== */
-
-let size=3;
-let tiles=[];
-let selected=null;
-let moves=0;
-let seconds=0;
-let started=false;
-let finished=false;
-let timerInterval=null;
-let soundOn=true;
-let currentArtwork=null;
-let imageURL="";
-let audioContext=null;
+let currentArtworkIndex = 0;
+let size = 3;
+let tiles = [];
+let selected = null;
+let hintPositions = [];
+let lastMatchedPositions = [];
+let moves = 0;
+let seconds = 0;
+let started = false;
+let finished = false;
+let timerInterval = null;
+let imageURL = "";
+let suppressNextClick = false;
 
 
 /* =====================================
    ELEMENTS
 ===================================== */
-
-const board=document.getElementById("puzzleBoard");
-const movesEl=document.getElementById("moves");
-const piecesEl=document.getElementById("pieces");
-const timerEl=document.getElementById("timer");
-const message=document.getElementById("message");
-const previewImage=document.getElementById("previewImage");
-const progress=document.getElementById("progress");
-const winScreen=document.getElementById("winScreen");
+const board = document.getElementById("puzzleBoard");
+const movesEl = document.getElementById("moves");
+const piecesEl = document.getElementById("pieces");
+const timerEl = document.getElementById("timer");
+const message = document.getElementById("message");
+const previewImage = document.getElementById("previewImage");
+const progress = document.getElementById("progress");
+const winScreen = document.getElementById("winScreen");
+const sceneSelector = document.getElementById("sceneSelector");
+const soundBtn = document.getElementById("soundBtn");
+const previewBtn = document.getElementById("previewBtn");
 
 
 /* =====================================
-   SOUND EFFECTS
+   BUILD PICTURE SELECTOR
 ===================================== */
-
-function playSound(type){
-
-    if(!soundOn) return;
-
-    try{
-
-        const AudioCtx=window.AudioContext || window.webkitAudioContext;
-
-        if(!AudioCtx) return;
-
-        if(!audioContext) audioContext=new AudioCtx();
-
-        if(audioContext.state==="suspended"){
-            audioContext.resume();
-        }
-
-        const notes={
-            select:[420],
-            move:[520,680],
-            win:[523,659,784,1047]
-        };
-
-        const frequencies=notes[type] || [440];
-
-        frequencies.forEach((frequency,index)=>{
-
-            const oscillator=audioContext.createOscillator();
-            const gain=audioContext.createGain();
-
-            oscillator.type="sine";
-            oscillator.frequency.value=frequency;
-
-            gain.gain.setValueAtTime(.001,audioContext.currentTime+index*.12);
-            gain.gain.exponentialRampToValueAtTime(.12,audioContext.currentTime+index*.12+.02);
-            gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+index*.12+.18);
-
-            oscillator.connect(gain);
-            gain.connect(audioContext.destination);
-
-            oscillator.start(audioContext.currentTime+index*.12);
-            oscillator.stop(audioContext.currentTime+index*.12+.2);
-
+function buildSceneSelector() {
+    sceneSelector.innerHTML = "";
+    artworks.forEach((art, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "scene-btn" + (idx === currentArtworkIndex ? " active" : "");
+        btn.textContent = art.label;
+        btn.addEventListener("click", () => {
+            SoundFX.playClick();
+            selectArtwork(idx);
         });
+        sceneSelector.appendChild(btn);
+    });
+}
 
-    }catch(error){
-        console.log("Audio unavailable",error);
-    }
+function selectArtwork(index) {
+    currentArtworkIndex = index;
+    document.querySelectorAll(".scene-btn").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+    });
+    startGame();
 }
 
 
 /* =====================================
-   SHUFFLE
+   HELPERS
 ===================================== */
-
-function shuffle(array){
-
-    const result=[...array];
-
-    for(let i=result.length-1;i>0;i--){
-
-        const j=Math.floor(Math.random()*(i+1));
-
-        [result[i],result[j]]=[result[j],result[i]];
-
+function shuffle(array) {
+    const result = [...array];
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
     }
-
     return result;
 }
 
-
-/* =====================================
-   TIMER
-===================================== */
-
-function startTimer(){
-
-    if(started || finished) return;
-
-    started=true;
-
-    timerInterval=setInterval(()=>{
-
+function startTimer() {
+    if (started || finished) return;
+    started = true;
+    timerInterval = setInterval(() => {
         seconds++;
-
-        const min=String(Math.floor(seconds/60)).padStart(2,"0");
-        const sec=String(seconds%60).padStart(2,"0");
-
-        timerEl.textContent=min+":"+sec;
-
-    },1000);
+        const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+        const sec = String(seconds % 60).padStart(2, "0");
+        timerEl.textContent = min + ":" + sec;
+    }, 1000);
 }
 
-
-/* =====================================
-   IMAGE GENERATION
-===================================== */
-
-function getImageURL(artwork){
-
-    const blob=new Blob([artwork.svg],{
-        type:"image/svg+xml"
-    });
-
+function getImageURL(artwork) {
+    const blob = new Blob([artwork.svg], { type: "image/svg+xml" });
     return URL.createObjectURL(blob);
 }
 
-
-/* =====================================
-   UPDATE PROGRESS
-===================================== */
-
-function updateProgress(){
-
-    const correct=tiles.filter(
-        (piece,index)=>piece===index
-    ).length;
-
-    const total=size*size;
-
-    piecesEl.textContent=`${correct}/${total}`;
-
-    progress.style.width=(correct/total*100)+"%";
-
+function updateProgress() {
+    const correct = tiles.filter((piece, index) => piece === index).length;
+    const total = size * size;
+    piecesEl.textContent = `${correct}/${total}`;
+    progress.style.width = (correct / total * 100) + "%";
     return correct;
 }
 
@@ -646,57 +888,42 @@ function updateProgress(){
 /* =====================================
    START GAME
 ===================================== */
-
-function startGame(){
-
+function startGame() {
     clearInterval(timerInterval);
 
-    selected=null;
-    moves=0;
-    seconds=0;
-    started=false;
-    finished=false;
+    selected = null;
+    hintPositions = [];
+    lastMatchedPositions = [];
+    moves = 0;
+    seconds = 0;
+    started = false;
+    finished = false;
 
-    winScreen.style.display="none";
+    winScreen.style.display = "none";
 
-    movesEl.textContent="0";
-    piecesEl.textContent=`0/${size*size}`;
-    timerEl.textContent="00:00";
+    movesEl.textContent = "0";
+    piecesEl.textContent = `0/${size * size}`;
+    timerEl.textContent = "00:00";
+    progress.style.width = "0%";
 
-    progress.style.width="0%";
+    const currentArtwork = artworks[currentArtworkIndex];
+    message.textContent = `Let's solve ${currentArtwork.name}! 🌟`;
 
-    message.textContent="Let's solve the puzzle! 🌟";
+    const oldURL = imageURL;
+    imageURL = getImageURL(currentArtwork);
+    previewImage.src = imageURL;
+    previewImage.alt = currentArtwork.name;
 
-    currentArtwork=artworks[
-        Math.floor(Math.random()*artworks.length)
-    ];
+    if (oldURL) URL.revokeObjectURL(oldURL);
 
-    const oldURL=imageURL;
+    const total = size * size;
+    do {
+        tiles = shuffle(Array.from({ length: total }, (_, i) => i));
+    } while (tiles.every((value, index) => value === index));
 
-    imageURL=getImageURL(currentArtwork);
-
-    previewImage.src=imageURL;
-    previewImage.alt=currentArtwork.name;
-
-    if(oldURL){
-        URL.revokeObjectURL(oldURL);
-    }
-
-    const total=size*size;
-
-    do{
-
-        tiles=shuffle(
-            Array.from({length:total},(_,i)=>i)
-        );
-
-    }while(tiles.every((value,index)=>value===index));
-
-    board.style.gridTemplateColumns=
-        `repeat(${size},minmax(0,1fr))`;
+    board.style.gridTemplateColumns = `repeat(${size},minmax(0,1fr))`;
 
     renderBoard();
-
     updateProgress();
 }
 
@@ -704,303 +931,229 @@ function startGame(){
 /* =====================================
    RENDER PUZZLE
 ===================================== */
+function renderBoard() {
+    board.innerHTML = "";
 
-function renderBoard(){
+    tiles.forEach((piece, position) => {
+        const row = Math.floor(piece / size);
+        const col = piece % size;
 
-    board.innerHTML="";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "tile";
+        button.setAttribute("aria-label", `Piece ${piece + 1}, position ${position + 1}`);
 
-    tiles.forEach((piece,position)=>{
+        button.style.backgroundImage = `url("${imageURL}")`;
+        button.style.backgroundSize = `${size * 100}% ${size * 100}%`;
+        button.style.backgroundPosition = `${col / (size - 1) * 100}% ${row / (size - 1) * 100}%`;
 
-        const row=Math.floor(piece/size);
-        const col=piece%size;
+        if (piece === position) button.classList.add("correct");
+        if (selected === position) button.classList.add("selected");
+        if (hintPositions.includes(position)) button.classList.add("hint-pulse");
+        if (lastMatchedPositions.includes(position)) button.classList.add("just-matched");
 
-        const button=document.createElement("button");
-
-        button.type="button";
-        button.className="tile";
-
-        button.setAttribute(
-            "aria-label",
-            `Piece ${piece+1}, position ${position+1}`
-        );
-
-        /*
-        Background image is divided into equal sections.
-        Every tile shows its original artwork position.
-        */
-
-        button.style.backgroundImage=`url("${imageURL}")`;
-
-        button.style.backgroundSize=`${size*100}% ${size*100}%`;
-
-        button.style.backgroundPosition=
-            `${col/(size-1)*100}% ${row/(size-1)*100}%`;
-
-        if(piece===position){
-            button.classList.add("correct");
-        }
-
-        if(selected===position){
-            button.classList.add("selected");
-        }
-
-        button.addEventListener("click",()=>{
+        button.addEventListener("click", () => {
+            if (suppressNextClick) {
+                suppressNextClick = false;
+                return;
+            }
             selectTile(position);
         });
 
         /* Drag and drop */
-
-        button.addEventListener("pointerdown",(event)=>{
-
-            if(finished) return;
-
-            button.dataset.dragging="false";
-
+        button.addEventListener("pointerdown", (event) => {
+            if (finished) return;
             button.setPointerCapture(event.pointerId);
-
-            button.dataset.startX=event.clientX;
-            button.dataset.startY=event.clientY;
-
+            button.dataset.startX = event.clientX;
+            button.dataset.startY = event.clientY;
         });
 
-        button.addEventListener("pointerup",(event)=>{
+        button.addEventListener("pointerup", (event) => {
+            if (finished) return;
+            const startX = Number(button.dataset.startX);
+            const startY = Number(button.dataset.startY);
+            const distance = Math.hypot(event.clientX - startX, event.clientY - startY);
 
-            if(finished) return;
+            if (distance > 14) {
+                suppressNextClick = true;
+                const target = document.elementFromPoint(event.clientX, event.clientY);
+                const targetTile = target?.closest(".tile");
 
-            const startX=Number(button.dataset.startX);
-            const startY=Number(button.dataset.startY);
-
-            const distance=Math.hypot(
-                event.clientX-startX,
-                event.clientY-startY
-            );
-
-            if(distance>12){
-
-                const target=document.elementFromPoint(
-                    event.clientX,
-                    event.clientY
-                );
-
-                const targetTile=target?.closest(".tile");
-
-                if(targetTile && targetTile!==button){
-
-                    const targetPosition=[
-                        ...board.children
-                    ].indexOf(targetTile);
-
-                    if(targetPosition>=0){
-
-                        swapTiles(position,targetPosition);
-
+                if (targetTile && targetTile !== button) {
+                    const targetPosition = [...board.children].indexOf(targetTile);
+                    if (targetPosition >= 0) {
+                        swapTiles(position, targetPosition);
                     }
-
                 }
-
             }
-
         });
 
         board.appendChild(button);
-
     });
 
+    lastMatchedPositions = [];
 }
 
 
 /* =====================================
-   TAP TO SELECT
+   TAP TO SELECT & SWAP
 ===================================== */
-
-function selectTile(position){
-
-    if(finished) return;
-
+function selectTile(position) {
+    if (finished) return;
     startTimer();
 
-    if(selected===null){
-
-        selected=position;
-
-        playSound("select");
-
-        message.textContent="Select another piece! 👆";
-
+    if (selected === null) {
+        selected = position;
+        SoundFX.playSelect();
+        message.textContent = "Now tap another piece to swap! 👆";
         renderBoard();
-
         return;
     }
 
-    if(selected===position){
-
-        selected=null;
-
-        message.textContent="Choose a piece!";
-
+    if (selected === position) {
+        selected = null;
+        SoundFX.playClick();
+        message.textContent = "Choose a piece!";
         renderBoard();
-
         return;
     }
 
-    swapTiles(selected,position);
+    swapTiles(selected, position);
 }
 
-
-/* =====================================
-   SWAP PIECES
-===================================== */
-
-function swapTiles(first,second){
-
-    if(finished || first===second) return;
-
+function swapTiles(first, second) {
+    if (finished || first === second) return;
     startTimer();
 
-    [tiles[first],tiles[second]]=[
-        tiles[second],
-        tiles[first]
-    ];
-
-    selected=null;
-
+    [tiles[first], tiles[second]] = [tiles[second], tiles[first]];
+    selected = null;
+    hintPositions = [];
     moves++;
+    movesEl.textContent = moves;
 
-    movesEl.textContent=moves;
+    lastMatchedPositions = [];
+    if (tiles[first] === first) lastMatchedPositions.push(first);
+    if (tiles[second] === second) lastMatchedPositions.push(second);
 
-    playSound("move");
+    const correct = updateProgress();
+
+    if (correct === size * size) {
+        renderBoard();
+        finishGame();
+        return;
+    }
+
+    if (lastMatchedPositions.length > 0) {
+        SoundFX.playMatch();
+        message.textContent = "Awesome! Piece snapped into place! ✨";
+    } else {
+        SoundFX.playSwap();
+        message.textContent = "Nice move! Keep going! 🌟";
+    }
 
     renderBoard();
-
-    const correct=updateProgress();
-
-    if(correct===size*size){
-
-        finishGame();
-
-    }else{
-
-        message.textContent="Great! Keep going! 🌟";
-
-    }
 }
+
+
+/* =====================================
+   HINT BUTTON
+===================================== */
+document.getElementById("hintBtn").addEventListener("click", () => {
+    if (finished) return;
+    startTimer();
+
+    const wrongPos = tiles.findIndex((piece, idx) => piece !== idx);
+    if (wrongPos === -1) return;
+
+    const targetPos = tiles[wrongPos];
+    hintPositions = [wrongPos, targetPos];
+    selected = null;
+
+    SoundFX.playHint();
+    message.textContent = "Hint: Swap the two glowing pieces! 💡";
+    renderBoard();
+});
 
 
 /* =====================================
    WIN CONDITION
 ===================================== */
-
-function finishGame(){
-
-    finished=true;
-
+function finishGame() {
+    finished = true;
     clearInterval(timerInterval);
 
-    const total=size*size;
+    const total = size * size;
+    let stars = 1;
+    if (moves <= total * 2) stars = 3;
+    else if (moves <= total * 4) stars = 2;
 
-    let stars=1;
+    const currentArtwork = artworks[currentArtworkIndex];
 
-    if(moves<=total*2){
-        stars=3;
-    }else if(moves<=total*4){
-        stars=2;
-    }
-
-    document.getElementById("winStars").textContent=
-        "⭐".repeat(stars);
-
-    document.getElementById("winMessage").textContent=
+    document.getElementById("winStars").textContent = "⭐".repeat(stars);
+    document.getElementById("winMessage").textContent =
         `You completed ${currentArtwork.name} in ${moves} moves and ${timerEl.textContent}!`;
 
-    winScreen.style.display="flex";
-
-    message.textContent="Amazing! You did it! 🎉";
-
-    playSound("win");
-
+    winScreen.style.display = "flex";
+    message.textContent = "Amazing! You did it! 🎉";
+    SoundFX.playWin();
 }
 
 
 /* =====================================
-   DIFFICULTY
+   CONTROLS
 ===================================== */
-
-document.querySelectorAll(".level-btn").forEach(button=>{
-
-    button.addEventListener("click",()=>{
-
-        document.querySelectorAll(".level-btn").forEach(btn=>{
-            btn.classList.remove("active");
-        });
-
+document.querySelectorAll(".level-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        SoundFX.playClick();
+        document.querySelectorAll(".level-btn").forEach(btn => btn.classList.remove("active"));
         button.classList.add("active");
-
-        size=Number(button.dataset.level);
-
+        size = Number(button.dataset.level);
         startGame();
-
     });
-
 });
 
-
-/* =====================================
-   SOUND CONTROL
-===================================== */
-
-document.getElementById("soundBtn")
-.addEventListener("click",()=>{
-
-    soundOn=!soundOn;
-
-    document.getElementById("soundBtn").textContent=
-        soundOn?"🔊 Sound ON":"🔇 Sound OFF";
-
-    if(soundOn){
-        playSound("select");
-    }
-
+soundBtn.addEventListener("click", () => {
+    const isOn = SoundFX.toggle();
+    soundBtn.textContent = isOn ? "🔊 Sound On" : "🔇 Sound Off";
+    soundBtn.classList.toggle("muted", !isOn);
 });
 
-
-/* =====================================
-   PREVIEW CONTROL
-===================================== */
-
-document.getElementById("previewBtn")
-.addEventListener("click",()=>{
-
-    const preview=document.getElementById("preview");
-
-    preview.style.display=
-        preview.style.display==="none"?"block":"none";
-
+previewBtn.addEventListener("click", () => {
+    SoundFX.playClick();
+    const preview = document.getElementById("preview");
+    const isHidden = preview.style.display === "none";
+    preview.style.display = isHidden ? "block" : "none";
+    previewBtn.textContent = isHidden ? "👁 Hide Picture" : "👁 Show Picture";
 });
 
+document.getElementById("restartBtn").addEventListener("click", () => {
+    SoundFX.playClick();
+    startGame();
+});
 
-/* =====================================
-   BUTTONS
-===================================== */
+document.getElementById("playAgain").addEventListener("click", () => {
+    SoundFX.playClick();
+    startGame();
+});
 
-document.getElementById("restartBtn")
-.addEventListener("click",startGame);
+document.getElementById("nextPictureBtn").addEventListener("click", () => {
+    SoundFX.playClick();
+    const nextIdx = (currentArtworkIndex + 1) % artworks.length;
+    selectArtwork(nextIdx);
+});
 
-document.getElementById("playAgain")
-.addEventListener("click",startGame);
-
-document.getElementById("closeWin")
-.addEventListener("click",()=>{
-
-    winScreen.style.display="none";
-
+document.getElementById("closeWin").addEventListener("click", () => {
+    SoundFX.playClick();
+    winScreen.style.display = "none";
 });
 
 
 /* =====================================
    INITIALIZE
 ===================================== */
-
+buildSceneSelector();
 startGame();
+</script>
 
-</script></body>
+</body>
 </html>
