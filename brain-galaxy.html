@@ -1,667 +1,680 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Brain Galaxy | Kids Fun World</title>
-
-<style>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Brain Galaxy | Kids Fun World</title><style>
 :root {
-    --purple: #8067E8;
-    --dark: #17143F;
-    --mint: #62DCC5;
-    --pink: #FF83B5;
-    --yellow: #FFD166;
-    --white: #FFFFFF;
+    --purple:#8067E8;
+    --dark:#17143F;
+    --mint:#62DCC5;
+    --pink:#FF83B5;
+    --yellow:#FFD166;
+    --white:#FFFFFF;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
 }
 
 body {
-    font-family: 'Trebuchet MS', Arial, sans-serif;
-    background: #100D32;
-    color: white;
-    min-height: 100vh;
-    overflow-x: hidden;
+    font-family:'Trebuchet MS',Arial,sans-serif;
+    background:#100D32;
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
 }
 
 /* BACKGROUND */
 
 .galaxy-background {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
+    position:fixed;
+    inset:0;
+    z-index:-2;
     background:
-        radial-gradient(circle at 20% 20%, #493B9B 0%, transparent 35%),
-        radial-gradient(circle at 80% 70%, #542B85 0%, transparent 35%),
-        linear-gradient(145deg, #100D32, #21144E, #10102E);
+        radial-gradient(circle at 20% 20%,#493B9B 0%,transparent 35%),
+        radial-gradient(circle at 80% 70%,#542B85 0%,transparent 35%),
+        linear-gradient(145deg,#100D32,#21144E,#10102E);
 }
 
 .stars {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    overflow: hidden;
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    overflow:hidden;
 }
 
 .star {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: white;
-    border-radius: 50%;
-    animation: twinkle 3s infinite ease-in-out;
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite ease-in-out;
 }
 
 @keyframes twinkle {
-    0%, 100% {
-        opacity: 0.25;
-        transform: scale(0.7);
+    0%,100% {
+        opacity:.25;
+        transform:scale(.7);
     }
     50% {
-        opacity: 1;
-        transform: scale(1.5);
+        opacity:1;
+        transform:scale(1.5);
     }
 }
 
 /* HEADER */
 
 header {
-    width: 100%;
-    padding: 18px clamp(16px, 5vw, 65px);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
+    width:100%;
+    padding:18px clamp(16px,5vw,65px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
 }
 
 .logo {
-    font-size: clamp(17px, 3vw, 25px);
-    font-weight: 900;
-    letter-spacing: 1px;
-    color: white;
+    font-size:clamp(17px,3vw,25px);
+    font-weight:900;
+    letter-spacing:1px;
+    color:white;
 }
 
 .logo span {
-    color: var(--yellow);
+    color:var(--yellow);
 }
 
 .home-btn {
-    text-decoration: none;
-    color: white;
-    background: rgba(255,255,255,0.13);
-    border: 1px solid rgba(255,255,255,0.25);
-    padding: 11px 19px;
-    border-radius: 30px;
-    font-weight: bold;
-    transition: 0.3s;
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.25);
+    padding:11px 19px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+    white-space:nowrap;
 }
 
 .home-btn:hover {
-    background: var(--mint);
-    color: var(--dark);
-    transform: translateY(-2px);
+    background:var(--mint);
+    color:var(--dark);
 }
 
 /* HERO */
 
 .hero {
-    max-width: 1100px;
-    margin: 25px auto 45px;
-    padding: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 35px;
-    text-align: left;
+    width:min(100% - 32px,1100px);
+    margin:25px auto 45px;
+    padding:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:35px;
+    text-align:left;
 }
 
 .hero-content {
-    max-width: 550px;
+    max-width:550px;
 }
 
 .hero-tag {
-    display: inline-block;
-    padding: 8px 15px;
-    border-radius: 30px;
-    background: rgba(98,220,197,0.15);
-    color: var(--mint);
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 15px;
+    display:inline-block;
+    padding:8px 15px;
+    border-radius:30px;
+    background:rgba(98,220,197,.15);
+    color:var(--mint);
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:15px;
 }
 
 .hero h1 {
-    font-size: clamp(35px, 6vw, 65px);
-    line-height: 1.1;
-    margin-bottom: 15px;
+    font-size:clamp(35px,6vw,65px);
+    line-height:1.1;
+    margin-bottom:15px;
 }
 
 .hero h1 span {
-    color: var(--yellow);
+    color:var(--yellow);
 }
 
 .hero p {
-    color: #D6D1F5;
-    line-height: 1.7;
-    font-size: clamp(15px, 2vw, 18px);
+    color:#D6D1F5;
+    line-height:1.7;
+    font-size:clamp(15px,2vw,18px);
 }
 
 /* ZUNO MASCOT */
 
 .mascot-area {
-    width: clamp(150px, 25vw, 240px);
-    flex-shrink: 0;
-    animation: float 4s ease-in-out infinite;
+    width:clamp(150px,25vw,240px);
+    flex-shrink:0;
+    animation:float 4s ease-in-out infinite;
 }
 
 .mascot-area svg {
-    width: 100%;
-    height: auto;
-    overflow: visible;
+    width:100%;
+    height:auto;
+    overflow:visible;
 }
 
 @keyframes float {
-    0%, 100% {
-        transform: translateY(0);
+    0%,100% {
+        transform:translateY(0);
     }
     50% {
-        transform: translateY(-14px);
+        transform:translateY(-14px);
     }
 }
 
-/* SECTION */
+/* GAME SECTION */
 
 .section {
-    max-width: 1200px;
-    margin: auto;
-    padding: 15px clamp(16px, 4vw, 35px) 55px;
+    width:min(100% - 32px,1200px);
+    margin:auto;
+    padding:15px 0 55px;
 }
 
 .section-heading {
-    text-align: center;
-    margin-bottom: 30px;
+    text-align:center;
+    margin-bottom:30px;
 }
 
 .section-heading h2 {
-    font-size: clamp(25px, 4vw, 36px);
-    margin-bottom: 10px;
+    font-size:clamp(25px,4vw,36px);
+    margin-bottom:10px;
 }
 
 .section-heading p {
-    color: #C6C1E9;
-    font-size: 15px;
+    color:#C6C1E9;
+    font-size:15px;
+    line-height:1.6;
 }
 
 /* GAME GRID */
 
 .game-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:20px;
+    align-items:stretch;
 }
 
 .game-card {
-    position: relative;
-    overflow: hidden;
-    background: rgba(255,255,255,0.09);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 24px;
-    padding: 24px 17px;
-    text-align: center;
-    transition: 0.3s ease;
+    position:relative;
+    overflow:hidden;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:24px;
+
+    padding:24px 17px;
+    text-align:center;
+
+    transition:transform .3s ease,
+               background .3s ease,
+               border-color .3s ease;
 }
 
 .game-card:hover {
-    transform: translateY(-8px);
-    background: rgba(255,255,255,0.15);
-    border-color: var(--mint);
+    transform:translateY(-6px);
+    background:rgba(255,255,255,.15);
+    border-color:var(--mint);
 }
 
 .game-icon {
-    width: 95px;
-    height: 95px;
-    margin: 0 auto 17px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 52px;
-    border-radius: 27px;
+    width:95px;
+    height:95px;
+    flex-shrink:0;
+    margin:0 auto 17px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:52px;
+    border-radius:27px;
 }
 
 .memory .game-icon {
-    background: linear-gradient(135deg, #8067E8, #B18AFF);
+    background:linear-gradient(135deg,#8067E8,#B18AFF);
 }
 
 .puzzle .game-icon {
-    background: linear-gradient(135deg, #FF83B5, #FFB1C9);
+    background:linear-gradient(135deg,#FF83B5,#FFB1C9);
 }
 
 .difference .game-icon {
-    background: linear-gradient(135deg, #62DCC5, #A1F2DC);
+    background:linear-gradient(135deg,#62DCC5,#A1F2DC);
 }
 
 .pattern .game-icon {
-    background: linear-gradient(135deg, #FFD166, #FF9F68);
+    background:linear-gradient(135deg,#FFD166,#FF9F68);
 }
 
 .game-card h3 {
-    font-size: 19px;
-    margin-bottom: 10px;
+    font-size:19px;
+    margin-bottom:10px;
 }
 
 .game-card p {
-    color: #D0CBEB;
-    font-size: 13px;
-    line-height: 1.5;
-    min-height: 40px;
-    margin-bottom: 17px;
+    color:#D0CBEB;
+    font-size:13px;
+    line-height:1.5;
+    min-height:40px;
+    margin-bottom:17px;
 }
 
 .difficulty {
-    display: inline-block;
-    padding: 6px 12px;
-    border-radius: 20px;
-    background: rgba(255,255,255,0.12);
-    font-size: 11px;
-    font-weight: bold;
-    margin-bottom: 17px;
+    display:inline-block;
+    align-self:center;
+    padding:7px 13px;
+    border-radius:20px;
+    background:rgba(255,255,255,.12);
+    font-size:11px;
+    font-weight:bold;
+    margin-top:auto;
+    margin-bottom:17px;
 }
+
+/* PLAY BUTTON */
 
 .play-btn {
-    display: block;
-    width: 100%;
-    border: none;
-    padding: 12px;
-    border-radius: 25px;
-    background: rgba(255,255,255,0.13);
-    color: white;
-    font-weight: bold;
-    font-size: 13px;
-    cursor: not-allowed;
+    display:flex;
+    width:100%;
+    min-height:44px;
+    align-items:center;
+    justify-content:center;
+
+    border:none;
+    padding:12px;
+    border-radius:25px;
+
+    background:rgba(98,220,197,.18);
+    border:1px solid rgba(98,220,197,.35);
+
+    color:white;
+    font-weight:bold;
+    font-size:13px;
+    text-decoration:none;
+
+    cursor:pointer;
+    transition:.25s;
 }
 
-.coming-label {
-    position: absolute;
-    top: 13px;
-    right: -30px;
-    transform: rotate(35deg);
-    background: var(--yellow);
-    color: #292044;
-    font-size: 10px;
-    font-weight: 900;
-    padding: 6px 32px;
+.play-btn:hover {
+    background:var(--mint);
+    color:var(--dark);
+    transform:scale(1.03);
+}
+
+.play-btn:active {
+    transform:scale(.97);
 }
 
 /* FOOTER */
 
 footer {
-    text-align: center;
-    padding: 25px 15px;
-    border-top: 1px solid rgba(255,255,255,0.12);
-    color: #C6C1E9;
-    font-size: 13px;
+    text-align:center;
+    padding:25px 15px;
+    border-top:1px solid rgba(255,255,255,.12);
+    color:#C6C1E9;
+    font-size:13px;
+    line-height:1.6;
 }
 
 footer span {
-    color: var(--mint);
-    font-weight: bold;
+    color:var(--mint);
+    font-weight:bold;
 }
 
-/* RESPONSIVE */
+/* TABLET */
 
-@media (max-width: 900px) {
+@media(max-width:1000px) {
 
     .game-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-}
-
-@media (max-width: 600px) {
-
-    header {
-        padding: 15px;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:16px;
     }
 
     .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-        gap: 15px;
-        margin-top: 15px;
-    }
-
-    .mascot-area {
-        width: 145px;
-    }
-
-    .game-grid {
-        gap: 12px;
-    }
-
-    .game-card {
-        padding: 20px 12px;
-        border-radius: 19px;
-    }
-
-    .game-icon {
-        width: 75px;
-        height: 75px;
-        font-size: 42px;
-    }
-
-    .game-card h3 {
-        font-size: 16px;
-    }
-
-    .game-card p {
-        font-size: 12px;
+        max-width:850px;
     }
 
 }
 
-@media (max-width: 350px) {
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    header {
+        padding:15px;
+    }
+
+    .hero {
+        flex-direction:column-reverse;
+        text-align:center;
+        gap:15px;
+        margin-top:15px;
+        margin-bottom:30px;
+        padding:10px;
+    }
+
+    .mascot-area {
+        width:145px;
+    }
+
+    .hero-content {
+        width:100%;
+    }
 
     .game-grid {
-        grid-template-columns: 1fr;
+        gap:12px;
+    }
+
+    .game-card {
+        padding:20px 12px;
+        border-radius:19px;
+    }
+
+    .game-icon {
+        width:75px;
+        height:75px;
+        font-size:42px;
+        border-radius:22px;
+    }
+
+    .game-card h3 {
+        font-size:16px;
+    }
+
+    .game-card p {
+        font-size:12px;
+        min-height:48px;
+    }
+
+    .difficulty {
+        font-size:10px;
+    }
+
+    .play-btn {
+        font-size:12px;
+    }
+
+}
+
+/* VERY SMALL PHONES */
+
+@media(max-width:350px) {
+
+    .game-grid {
+        grid-template-columns:1fr;
+    }
+
+    .game-card {
+        padding:22px 18px;
+    }
+
+    .game-card p {
+        min-height:auto;
+    }
+
+}
+
+/* LANDSCAPE MOBILE */
+
+@media(max-height:500px) and (orientation:landscape) {
+
+    .hero {
+        margin-top:10px;
+        margin-bottom:20px;
+    }
+
+    .mascot-area {
+        width:125px;
     }
 
 }
 
 /* REDUCED MOTION */
 
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce) {
+
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+        scroll-behavior:auto!important;
     }
+
 }
 
-</style>
-</head>
+</style></head><body><div class="galaxy-background"></div>
+<div class="stars" id="stars"></div><!-- HEADER --><header><div class="logo">
+    KIDS <span>FUN</span> WORLD
+</div>
 
-<body>
-
-<div class="galaxy-background"></div>
-<div class="stars" id="stars"></div>
-
-<!-- HEADER -->
-
-<header>
-
-    <div class="logo">
-        KIDS <span>FUN</span> WORLD
-    </div>
-
-    <a href="index.html" class="home-btn">
-        🏠 Home
-    </a>
-
-</header>
-
-
-<!-- HERO SECTION -->
-
-<section class="hero">
-
-    <div class="hero-content">
-
-        <div class="hero-tag">
-            🚀 WONDERVERSE WORLD 01
-        </div>
-
-        <h1>
-            Welcome to <span>Brain Galaxy!</span>
-        </h1>
-
-        <p>
-            Get ready, little explorer! Discover a universe
-            full of exciting puzzles, magical patterns and
-            brain-boosting challenges.
-            Let's make learning an adventure!
-        </p>
-
-    </div>
-
-
-    <!-- ORIGINAL ZUNO MASCOT -->
-
-    <div class="mascot-area">
-
-        <svg viewBox="0 0 240 240"
-             xmlns="http://www.w3.org/2000/svg">
-
-            <!-- Glow -->
-            <circle cx="120" cy="120" r="105"
-                    fill="#8067E8" opacity="0.25"/>
-
-            <!-- Body -->
-            <path d="
-                M120 28
-                C65 28 42 75 47 130
-                C50 180 80 205 120 205
-                C160 205 190 180 193 130
-                C198 75 175 28 120 28Z"
-                fill="#A98BFF"
-                stroke="#FFFFFF"
-                stroke-width="5"/>
-
-            <!-- Left antenna -->
-            <path d="M83 43 L70 18"
-                  stroke="white"
-                  stroke-width="7"
-                  stroke-linecap="round"/>
-
-            <circle cx="68" cy="15" r="9"
-                    fill="#FFD166"/>
-
-            <!-- Right antenna -->
-            <path d="M157 43 L170 18"
-                  stroke="white"
-                  stroke-width="7"
-                  stroke-linecap="round"/>
-
-            <circle cx="172" cy="15" r="9"
-                    fill="#62DCC5"/>
-
-            <!-- Eyes -->
-            <ellipse cx="91" cy="110"
-                     rx="13" ry="17"
-                     fill="#25204C"/>
-
-            <ellipse cx="149" cy="110"
-                     rx="13" ry="17"
-                     fill="#25204C"/>
-
-            <circle cx="95" cy="104" r="5"
-                    fill="white"/>
-
-            <circle cx="153" cy="104" r="5"
-                    fill="white"/>
-
-            <!-- Smile -->
-            <path d="M95 142 Q120 165 145 142"
-                  fill="none"
-                  stroke="#25204C"
-                  stroke-width="6"
-                  stroke-linecap="round"/>
-
-            <!-- Cheeks -->
-            <ellipse cx="72" cy="137" rx="12" ry="7"
-                     fill="#FF83B5" opacity="0.8"/>
-
-            <ellipse cx="168" cy="137" rx="12" ry="7"
-                     fill="#FF83B5" opacity="0.8"/>
-
-            <!-- Star badge -->
-            <path d="M120 172 L126 184 L139 186
-                     L129 195 L131 208 L120 202
-                     L109 208 L111 195 L101 186
-                     L114 184Z"
-                  fill="#FFD166"/>
-
-        </svg>
-
-    </div>
-
-</section>
-
-
-<!-- GAMES SECTION -->
-
-<section class="section">
-
-    <div class="section-heading">
-
-        <h2>🪐 Explore Brain Games</h2>
-
-        <p>
-            Choose your favourite adventure and train your brain!
-        </p>
-
-    </div>
-
-
-    <div class="game-grid">
-
-
-        <!-- MEMORY MASTER -->
-
-        <div class="game-card memory">
-
-        
-
-            <div class="game-icon">
-                🧠
-            </div>
-
-            <h3>Memory Master</h3>
-
-            <p>
-                Remember pictures and match the hidden pairs.
-            </p>
-
-            <div class="difficulty">
-                ⭐ Easy
-            </div>
-
-            <a href="memory-master.html"
-   class="play-btn"
-   style="display:block;text-decoration:none;cursor:pointer;">
-    ▶ Play Now
+<a href="index.html" class="home-btn">
+    🏠 Home
 </a>
 
+</header><!-- HERO SECTION --><section class="hero"><div class="hero-content">
+
+    <div class="hero-tag">
+        🚀 WONDERVERSE WORLD 01
+    </div>
+
+    <h1>
+        Welcome to <span>Brain Galaxy!</span>
+    </h1>
+
+    <p>
+        Get ready, little explorer! Discover a universe
+        full of exciting puzzles, magical patterns and
+        brain-boosting challenges.
+        Let's make learning an adventure!
+    </p>
+
+</div>
+
+<!-- ORIGINAL ZUNO MASCOT -->
+
+<div class="mascot-area">
+
+    <svg viewBox="0 0 240 240"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <circle cx="120" cy="120" r="105"
+                fill="#8067E8" opacity="0.25"/>
+
+        <path d="
+            M120 28
+            C65 28 42 75 47 130
+            C50 180 80 205 120 205
+            C160 205 190 180 193 130
+            C198 75 175 28 120 28Z"
+            fill="#A98BFF"
+            stroke="#FFFFFF"
+            stroke-width="5"/>
+
+        <path d="M83 43 L70 18"
+              stroke="white"
+              stroke-width="7"
+              stroke-linecap="round"/>
+
+        <circle cx="68" cy="15" r="9"
+                fill="#FFD166"/>
+
+        <path d="M157 43 L170 18"
+              stroke="white"
+              stroke-width="7"
+              stroke-linecap="round"/>
+
+        <circle cx="172" cy="15" r="9"
+                fill="#62DCC5"/>
+
+        <ellipse cx="91" cy="110"
+                 rx="13" ry="17"
+                 fill="#25204C"/>
+
+        <ellipse cx="149" cy="110"
+                 rx="13" ry="17"
+                 fill="#25204C"/>
+
+        <circle cx="95" cy="104" r="5"
+                fill="white"/>
+
+        <circle cx="153" cy="104" r="5"
+                fill="white"/>
+
+        <path d="M95 142 Q120 165 145 142"
+              fill="none"
+              stroke="#25204C"
+              stroke-width="6"
+              stroke-linecap="round"/>
+
+        <ellipse cx="72" cy="137" rx="12" ry="7"
+                 fill="#FF83B5" opacity="0.8"/>
+
+        <ellipse cx="168" cy="137" rx="12" ry="7"
+                 fill="#FF83B5" opacity="0.8"/>
+
+        <path d="M120 172 L126 184 L139 186
+                 L129 195 L131 208 L120 202
+                 L109 208 L111 195 L101 186
+                 L114 184Z"
+              fill="#FFD166"/>
+
+    </svg>
+
+</div>
+
+</section><!-- GAMES SECTION --><section class="section"><div class="section-heading">
+
+    <h2>🪐 Explore Brain Games</h2>
+
+    <p>
+        Choose your favourite adventure and train your brain!
+    </p>
+
+</div>
+
+
+<div class="game-grid">
+
+    <!-- MEMORY MASTER -->
+
+    <div class="game-card memory">
+
+        <div class="game-icon">🧠</div>
+
+        <h3>Memory Master</h3>
+
+        <p>
+            Remember pictures and match the hidden pairs.
+        </p>
+
+        <div class="difficulty">
+            ⭐ Easy
         </div>
 
-
-        <!-- JIGSAW PUZZLE -->
-
-        <div class="game-card puzzle">
-     
-            <div class="game-icon">
-                🧩
-            </div>
-
-            <h3>Jigsaw Puzzle</h3>
-
-            <p>
-                Put the pieces together and complete the picture.
-            </p>
-
-            <div class="difficulty">
-                ⭐⭐ Medium
-
-   <a href="jigsaw-puzzle.html"
-   class="play-btn"
-   style="display:block;text-decoration:none;cursor:pointer;">
-    ▶ Play Now
-    </a>        
-            </div>
-
-
-        <!-- FIND THE DIFFERENCE -->
-
-        <div class="game-card difference">
-
-            <div class="game-icon">
-                🔍
-            </div>
-
-            <h3>Find the Difference</h3>
-
-            <p>
-                Look carefully and discover what's different.
-            </p>
-
-            <div class="difficulty">
-                ⭐⭐ Medium
-            </div>
-
-            <a href="find-the-difference.html"
-   class="play-btn"
-   style="display:block;text-decoration:none;cursor:pointer;">
-   ▶ Play Now
-            </a>
-
-        </div>
-        </div>
-
-        <!-- PATTERN DETECTIVE -->
-
-        <div class="game-card pattern">
-
-            <div class="game-icon">
-                🪄
-            </div>
-
-            <h3>Pattern Detective</h3>
-
-            <p>
-                Solve magical patterns and find what comes next.
-            </p>
-
-            <div class="difficulty">
-                ⭐⭐⭐ Advanced
-            </div>
-
-            <a href="pattern-detective.html"
-   class="play-btn"
-   style="display:block;text-decoration:none;cursor:pointer;">
-   ▶ Play Now
-            </a>
-
-        </div>
+        <a href="memory-master.html" class="play-btn">
+            ▶ Play Now
+        </a>
 
     </div>
 
-</section>
+
+    <!-- JIGSAW PUZZLE -->
+
+    <div class="game-card puzzle">
+
+        <div class="game-icon">🧩</div>
+
+        <h3>Jigsaw Puzzle</h3>
+
+        <p>
+            Put the pieces together and complete the picture.
+        </p>
+
+        <div class="difficulty">
+            ⭐⭐ Medium
+        </div>
+
+        <a href="jigsaw-puzzle.html" class="play-btn">
+            ▶ Play Now
+        </a>
+
+    </div>
 
 
-<!-- FOOTER -->
+    <!-- FIND THE DIFFERENCE -->
 
-<footer>
+    <div class="game-card difference">
 
-    <p>
-        <span>KIDS FUN WORLD</span>
-        — Every Play Opens a New World.
-    </p>
+        <div class="game-icon">🔍</div>
 
-</footer>
+        <h3>Find the Difference</h3>
+
+        <p>
+            Look carefully and discover what's different.
+        </p>
+
+        <div class="difficulty">
+            ⭐⭐ Medium
+        </div>
+
+        <a href="find-the-difference.html" class="play-btn">
+            ▶ Play Now
+        </a>
+
+    </div>
 
 
-<!-- STAR GENERATOR -->
+    <!-- PATTERN DETECTIVE -->
 
-<script>
+    <div class="game-card pattern">
+
+        <div class="game-icon">🪄</div>
+
+        <h3>Pattern Detective</h3>
+
+        <p>
+            Solve magical patterns and find what comes next.
+        </p>
+
+        <div class="difficulty">
+            ⭐⭐⭐ Advanced
+        </div>
+
+        <a href="pattern-detective.html" class="play-btn">
+            ▶ Play Now
+        </a>
+
+    </div>
+
+</div>
+
+</section><!-- FOOTER --><footer><p>
+    <span>KIDS FUN WORLD</span>
+    — Every Play Opens a New World.
+</p>
+
+</footer><!-- STAR GENERATOR --><script>
 
 const starContainer = document.getElementById("stars");
 
@@ -684,7 +697,5 @@ for (let i = 0; i < 65; i++) {
 
 }
 
-</script>
-
-</body>
+</script></body>
 </html>
