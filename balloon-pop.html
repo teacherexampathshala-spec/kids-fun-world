@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#29265B">
 
-<title>Balloon Pop | Wonderverse</title>
+<title>Balloon Pop Learning | Wonderverse</title>
 
 <style>
 * {
@@ -45,14 +45,14 @@ header {
 
 .small-btn {
   border: none;
-  padding: 10px 15px;
+  padding: 9px 14px;
   border-radius: 25px;
   background: #eeeaff;
   color: #29265b;
   font-weight: bold;
   cursor: pointer;
-  min-height: 44px;
-  font-size: 14px;
+  min-height: 42px;
+  font-size: 13px;
   transition: transform .15s ease, background .2s ease;
 }
 
@@ -67,23 +67,25 @@ header {
 
 .score-box {
   background: #fff1bd;
-  padding: 10px 15px;
+  padding: 9px 14px;
   border-radius: 25px;
   font-weight: bold;
+  font-size: 15px;
 }
 
 .game-heading {
-  padding: 12px 10px 4px;
+  padding: 10px 10px 4px;
 }
 
 .game-heading h1 {
-  font-size: clamp(26px, 5vw, 38px);
-  margin: 6px 0;
+  font-size: clamp(24px, 5vw, 36px);
+  margin: 4px 0;
 }
 
 .game-heading p {
-  margin: 6px;
+  margin: 4px;
   color: #4f4a85;
+  font-size: 14px;
 }
 
 /* SELECTOR PANELS */
@@ -91,22 +93,22 @@ header {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 8px auto;
+  gap: 7px;
+  margin: 7px auto;
   padding: 0 12px;
-  max-width: 960px;
+  max-width: 980px;
 }
 
 .pick-btn {
   border: 2px solid #dcd5ff;
   background: white;
   color: #29265b;
-  padding: 8px 14px;
+  padding: 7px 13px;
   border-radius: 22px;
   font-weight: bold;
   font-size: 13px;
   cursor: pointer;
-  min-height: 38px;
+  min-height: 36px;
   transition: transform .15s ease, background .2s ease;
 }
 
@@ -115,7 +117,13 @@ header {
   background: #f5f2ff;
 }
 
-.pick-btn.active {
+.pick-btn.mode-btn.active {
+  background: #2ec4b6;
+  color: white;
+  border-color: #2ec4b6;
+}
+
+.pick-btn.theme-btn.active {
   background: #7765e3;
   color: white;
   border-color: #7765e3;
@@ -127,19 +135,21 @@ header {
   border-color: #ffbd4a;
 }
 
+/* STATS & MISSION BANNER */
 .stats {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
   flex-wrap: wrap;
-  margin: 10px;
+  margin: 8px 10px;
 }
 
 .stat {
   background: white;
-  padding: 9px 16px;
+  padding: 8px 14px;
   border-radius: 20px;
   font-weight: bold;
+  font-size: 14px;
   box-shadow: 0 3px 10px #00000010;
 }
 
@@ -149,23 +159,77 @@ header {
   animation: pulseUrgent .6s infinite alternate;
 }
 
+.stat.streak-hot {
+  background: #ffe8cc;
+  color: #d9480f;
+}
+
 @keyframes pulseUrgent {
   from { transform: scale(1); }
   to { transform: scale(1.06); }
+}
+
+.mission-banner {
+  width: min(94%, 1000px);
+  margin: 8px auto 0;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: white;
+  border: 3px solid #7765e3;
+  font-size: clamp(16px, 3vw, 21px);
+  font-weight: 900;
+  color: #29265b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 14px #29265b18;
+}
+
+.mission-pill {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: #7765e3;
+  color: white;
 }
 
 /* GAME AREA + 4 THEMES */
 .game-area {
   position: relative;
   width: min(94%, 1000px);
-  height: min(54vh, 520px);
-  min-height: 270px;
+  height: min(52vh, 490px);
+  min-height: 260px;
   margin: 10px auto;
   overflow: hidden;
   border: 4px solid white;
   border-radius: 25px;
   box-shadow: 0 8px 25px #29265b20;
   transition: background .4s ease;
+}
+
+.game-area.paused .balloon {
+  animation-play-state: paused !important;
+  pointer-events: none;
+}
+
+.pause-banner {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 19, 51, 0.55);
+  color: white;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 8;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.game-area.paused .pause-banner {
+  display: flex;
 }
 
 .game-area.theme-sky {
@@ -220,8 +284,15 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 26px;
+  font-weight: 900;
   user-select: none;
+}
+
+.balloon .label-text {
+  color: white;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.45);
+  pointer-events: none;
 }
 
 .balloon::before {
@@ -263,45 +334,63 @@ header {
   to { bottom: 112%; }
 }
 
+/* EFFECTS */
 .pop-burst {
   position: absolute;
   pointer-events: none;
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 900;
   color: #29265b;
   text-shadow: 0 2px 6px white;
   transform: translate(-50%, -50%);
   animation: burstFly 800ms ease-out forwards;
-  z-index: 5;
+  z-index: 6;
+}
+
+.pop-burst.wrong {
+  color: #d62849;
 }
 
 @keyframes burstFly {
-  from {
-    transform: translate(-50%, -50%) scale(.6);
-    opacity: 1;
-  }
-  to {
-    transform: translate(-50%, -140%) scale(1.35);
-    opacity: 0;
-  }
+  from { transform: translate(-50%, -50%) scale(.6); opacity: 1; }
+  to { transform: translate(-50%, -140%) scale(1.3); opacity: 0; }
+}
+
+.confetti-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  animation: confettiFly 550ms ease-out forwards;
+}
+
+@keyframes confettiFly {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
 }
 
 .controls {
-  padding: 5px 10px 20px;
+  padding: 5px 10px 22px;
 }
 
 .main-btn {
   border: none;
   background: #7765e3;
   color: white;
-  padding: 13px 26px;
+  padding: 12px 24px;
   border-radius: 30px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
-  min-height: 48px;
+  min-height: 46px;
   cursor: pointer;
   margin: 5px;
   transition: transform .15s ease;
+}
+
+.main-btn.secondary {
+  background: #2ec4b6;
 }
 
 .main-btn:hover {
@@ -315,9 +404,10 @@ header {
 
 #message {
   font-weight: bold;
-  min-height: 25px;
-  margin: 8px;
+  min-height: 24px;
+  margin: 6px;
   font-size: 15px;
+  color: #29265b;
 }
 
 .overlay {
@@ -328,13 +418,13 @@ header {
   align-items: center;
   justify-content: center;
   padding: 15px;
-  z-index: 10;
+  z-index: 15;
 }
 
 .result-card {
   background: white;
-  width: min(100%, 400px);
-  padding: 28px 20px;
+  width: min(100%, 420px);
+  padding: 26px 20px;
   border-radius: 28px;
   box-shadow: 0 15px 40px #00000040;
   animation: cardPop .3s ease;
@@ -345,14 +435,45 @@ header {
   to { transform: scale(1); opacity: 1; }
 }
 
-.result-card h2 {
-  font-size: 30px;
-  margin: 10px;
+.result-stars {
+  font-size: 36px;
+  margin: 6px 0;
 }
 
-.result-card p {
-  font-size: 17px;
-  line-height: 1.6;
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.result-box {
+  background: #f4f1ff;
+  border-radius: 14px;
+  padding: 10px 6px;
+}
+
+.result-box small {
+  display: block;
+  font-size: 11px;
+  color: #6b649e;
+  margin-bottom: 4px;
+}
+
+.result-box strong {
+  font-size: 19px;
+  color: #29265b;
+}
+
+.record-badge {
+  display: none;
+  background: #fff1bd;
+  color: #b07300;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: 900;
+  font-size: 13px;
+  margin-bottom: 8px;
 }
 
 .home-link {
@@ -360,22 +481,22 @@ header {
   text-decoration: none;
   background: #fff1bd;
   color: #29265b;
-  padding: 13px 22px;
+  padding: 12px 22px;
   border-radius: 25px;
   font-weight: bold;
   margin: 8px;
-  min-height: 46px;
+  min-height: 44px;
 }
 
-@media(max-width: 360px) {
+@media(max-width: 380px) {
   header { padding: 10px 2%; }
-  .small-btn { padding: 9px 11px; }
-  .game-area { height: 50vh; }
+  .small-btn { padding: 8px 10px; font-size: 12px; }
+  .game-area { height: 48vh; }
 }
 
 @media(prefers-reduced-motion: reduce) {
   .balloon { animation-duration: 10s !important; }
-  .pop-burst { animation-duration: 1ms; }
+  .pop-burst, .confetti-dot { animation-duration: 1ms; }
 }
 </style>
 </head>
@@ -392,19 +513,27 @@ header {
 </header>
 
 <section class="game-heading">
-  <h1>🎈 Balloon Pop!</h1>
-  <p>Pop colourful balloons! Catch 🌟 Golden (+3) &amp; ⏱️ Clock (+5s) balloons!</p>
+  <h1>🎈 Balloon Pop Learning!</h1>
+  <p>Choose a learning mode, pick your world, and pop the right balloons!</p>
 </section>
 
-<!-- THEME PICKER -->
-<div class="picker-bar" id="themePicker">
-  <button class="pick-btn active" data-theme="sky">🌤️ Sunny Sky</button>
-  <button class="pick-btn" data-theme="space">🚀 Space Galaxy</button>
-  <button class="pick-btn" data-theme="ocean">🐠 Ocean Bubbles</button>
-  <button class="pick-btn" data-theme="candy">🍭 Candy Land</button>
+<!-- 1. LEARNING MODE PICKER -->
+<div class="picker-bar" id="modePicker">
+  <button class="pick-btn mode-btn active" data-mode="classic">🎈 Classic Fun</button>
+  <button class="pick-btn mode-btn" data-mode="colors">🎨 Color Match</button>
+  <button class="pick-btn mode-btn" data-mode="math">🔢 Math Pop</button>
+  <button class="pick-btn mode-btn" data-mode="abc">🔤 ABC Finder</button>
 </div>
 
-<!-- SPEED PICKER -->
+<!-- 2. THEME PICKER -->
+<div class="picker-bar" id="themePicker">
+  <button class="pick-btn theme-btn active" data-theme="sky">🌤️ Sunny Sky</button>
+  <button class="pick-btn theme-btn" data-theme="space">🚀 Space Galaxy</button>
+  <button class="pick-btn theme-btn" data-theme="ocean">🐠 Ocean Bubbles</button>
+  <button class="pick-btn theme-btn" data-theme="candy">🍭 Candy Land</button>
+</div>
+
+<!-- 3. SPEED PICKER -->
 <div class="picker-bar" id="speedPicker">
   <button class="pick-btn speed-btn active" data-speed="easy">⭐ Easy</button>
   <button class="pick-btn speed-btn" data-speed="medium">⭐⭐ Medium</button>
@@ -413,14 +542,26 @@ header {
 
 <div class="stats">
   <div class="stat" id="timeStat">⏱️ Time: <span id="time">45</span>s</div>
+  <div class="stat" id="streakStat">🔥 Streak: <span id="streak">0</span></div>
   <div class="stat">🏆 Best: <span id="best">0</span></div>
 </div>
 
-<div class="game-area theme-sky" id="gameArea"></div>
+<!-- DYNAMIC MISSION BANNER -->
+<div class="mission-banner" id="missionBanner">
+  🎯 Mission: <span class="mission-pill" id="missionText">Pop all balloons! Catch 🌟 &amp; ⏱️</span>
+</div>
+
+<div class="game-area theme-sky" id="gameArea">
+  <div class="pause-banner" id="pauseBanner">
+    <div>⏸️ Game Paused</div>
+    <button class="main-btn secondary" id="resumeBtn">▶ Resume</button>
+  </div>
+</div>
 
 <div class="controls">
-  <div id="message">Pick a world and press Start!</div>
+  <div id="message">Pick a mode and press Start!</div>
   <button class="main-btn" id="startBtn">▶ Start Game</button>
+  <button class="main-btn secondary" id="pauseBtn" style="display:none;">⏸️ Pause</button>
   <br>
   <a href="index.html" class="home-link">🏠 Home</a>
 </div>
@@ -428,10 +569,26 @@ header {
 <!-- GAME RESULT -->
 <div class="overlay" id="resultOverlay">
   <div class="result-card">
-    <h2>🎉 Amazing!</h2>
-    <p>You completed your balloon adventure!</p>
-    <h2>⭐ <span id="finalScore">0</span></h2>
+    <div class="record-badge" id="recordBadge">🎉 NEW HIGH SCORE!</div>
+    <h2>🏆 Great Job!</h2>
+    <div class="result-stars" id="resultStars">⭐⭐⭐</div>
     <p id="resultMessage"></p>
+
+    <div class="result-grid">
+      <div class="result-box">
+        <small>SCORE</small>
+        <strong id="finalScore">0</strong>
+      </div>
+      <div class="result-box">
+        <small>ACCURACY</small>
+        <strong id="finalAccuracy">100%</strong>
+      </div>
+      <div class="result-box">
+        <small>BEST STREAK</small>
+        <strong id="finalStreak">0</strong>
+      </div>
+    </div>
+
     <button class="main-btn" id="playAgainBtn">🔄 Play Again</button>
     <br>
     <a href="index.html" class="home-link">🏠 Home</a>
@@ -440,7 +597,7 @@ header {
 
 <script>
 /* =====================================
-   WEB AUDIO SOUND EFFECTS ENGINE
+   SOUND EFFECTS + VOICE HELPER
 ===================================== */
 const SoundFX = (() => {
   let ctx = null;
@@ -451,9 +608,7 @@ const SoundFX = (() => {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (AudioCtx) ctx = new AudioCtx();
     }
-    if (ctx && ctx.state === "suspended") {
-      ctx.resume();
-    }
+    if (ctx && ctx.state === "suspended") ctx.resume();
     return ctx;
   }
 
@@ -468,9 +623,7 @@ const SoundFX = (() => {
 
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
-    if (slideTo) {
-      osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
-    }
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
 
     gain.gain.setValueAtTime(0.001, now);
     gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
@@ -484,21 +637,39 @@ const SoundFX = (() => {
   }
 
   return {
+    isEnabled: () => enabled,
     toggle() {
       enabled = !enabled;
+      if (!enabled && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
       if (enabled) this.playClick();
       return enabled;
+    },
+    speak(text) {
+      if (!enabled || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 1.02;
+        utter.pitch = 1.15;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
     },
     playClick() {
       playTone(520, 0.07, "triangle", 0, 0.12, 680);
     },
-    playPop() {
-      playTone(680, 0.11, "sine", 0, 0.22, 180);
+    playPop(streak = 0) {
+      const boost = Math.min(streak * 35, 240);
+      playTone(620 + boost, 0.11, "sine", 0, 0.2, 180);
+    },
+    playWrong() {
+      playTone(220, 0.18, "sawtooth", 0, 0.08, 130);
     },
     playBonus() {
-      playTone(587.33, 0.1, "sine", 0, 0.18);       // D5
-      playTone(880.00, 0.12, "triangle", 0.08, 0.2); // A5
-      playTone(1174.66, 0.2, "triangle", 0.16, 0.2); // D6
+      playTone(587.33, 0.1, "sine", 0, 0.18);
+      playTone(880.00, 0.12, "triangle", 0.08, 0.2);
+      playTone(1174.66, 0.2, "triangle", 0.16, 0.2);
     },
     playTime() {
       playTone(523.25, 0.1, "sine", 0, 0.18);
@@ -518,53 +689,158 @@ const SoundFX = (() => {
 
 
 /* =====================================
-   GAME CONFIG & STATE
+   DATA & CONFIG
 ===================================== */
 const gameArea = document.getElementById("gameArea");
 const scoreDisplay = document.getElementById("score");
 const timeDisplay = document.getElementById("time");
 const timeStat = document.getElementById("timeStat");
+const streakDisplay = document.getElementById("streak");
+const streakStat = document.getElementById("streakStat");
 const bestDisplay = document.getElementById("best");
+const missionText = document.getElementById("missionText");
 const message = document.getElementById("message");
 const soundButton = document.getElementById("soundButton");
+const pauseBtn = document.getElementById("pauseBtn");
 
-const colours = [
-  "#ff5c8a", "#ffbd4a", "#5c9dff",
-  "#54d6a0", "#a879ff", "#ff795c", "#ff80c0"
+const COLOR_PALETTE = [
+  { name: "RED",    hex: "#ff4d6d", emoji: "🔴" },
+  { name: "BLUE",   hex: "#4392ff", emoji: "🔵" },
+  { name: "GREEN",  hex: "#2ec4b6", emoji: "🟢" },
+  { name: "YELLOW", hex: "#ffb703", emoji: "🟡" },
+  { name: "PURPLE", hex: "#9b5de5", emoji: "🟣" }
 ];
 
 const THEME_STICKERS = {
-  sky: ["😊", "🦋", "☁️", "🌈", "🐦", "🌻"],
+  sky:   ["😊", "🦋", "☁️", "🌈", "🐦", "🌻"],
   space: ["👽", "🚀", "🪐", "☄️", "🌙", "🤖"],
   ocean: ["🐠", "🐙", "🦀", "🐳", "🐢", "🐚"],
   candy: ["🍭", "🍩", "🧁", "🍓", "🍬", "🍦"]
 };
 
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
 const SPEED_CONFIG = {
-  easy:   { spawnMs: 850, minDur: 4.8, maxDur: 6.8 },
-  medium: { spawnMs: 650, minDur: 3.5, maxDur: 5.2 },
-  fast:   { spawnMs: 480, minDur: 2.5, maxDur: 3.9 }
+  easy:   { spawnMs: 900, minDur: 5.2, maxDur: 7.0 },
+  medium: { spawnMs: 700, minDur: 3.8, maxDur: 5.4 },
+  fast:   { spawnMs: 520, minDur: 2.8, maxDur: 4.2 }
 };
 
+/* GAME STATE */
+let currentMode = "classic";
 let currentTheme = "sky";
 let currentSpeed = "easy";
+
 let score = 0;
 let timeLeft = 45;
+let streak = 0;
+let bestStreak = 0;
+let correctPops = 0;
+let totalPops = 0;
+let colorHitsForCurrentTarget = 0;
+
 let gameRunning = false;
+let isPaused = false;
 let spawnTimer = null;
 let countdownTimer = null;
-let balloons = [];
 
-let bestScore = Number(localStorage.getItem("wonderverseBalloonBest") || 0);
-bestDisplay.textContent = bestScore;
+/* LEARNING TARGETS */
+let targetColor = COLOR_PALETTE[0];
+let targetMath = { q: "2 + 3", answer: 5 };
+let targetLetter = "A";
+
+function getBestKey() {
+  return `wonderverseBalloonBest_${currentMode}`;
+}
+
+function loadBestScore() {
+  const best = Number(localStorage.getItem(getBestKey()) || 0);
+  bestDisplay.textContent = best;
+  return best;
+}
+
+loadBestScore();
 
 
 /* =====================================
-   POP BURST ANIMATION
+   LEARNING MISSION GENERATORS
 ===================================== */
-function showBurst(x, y, text) {
+function pickNewColorMission(speak = true) {
+  const options = COLOR_PALETTE.filter(c => c.name !== targetColor.name);
+  targetColor = options[Math.floor(Math.random() * options.length)];
+  colorHitsForCurrentTarget = 0;
+  missionText.style.background = targetColor.hex;
+  missionText.textContent = `${targetColor.emoji} Pop ${targetColor.name} balloons!`;
+  if (speak) SoundFX.speak(`Pop the ${targetColor.name.toLowerCase()} balloons!`);
+}
+
+function pickNewMathMission(speak = true) {
+  let a, b, op = "+", ans;
+  if (currentSpeed === "easy") {
+    a = Math.floor(Math.random() * 6) + 1;
+    b = Math.floor(Math.random() * 5) + 1;
+    ans = a + b;
+  } else if (currentSpeed === "medium") {
+    if (Math.random() < 0.65) {
+      a = Math.floor(Math.random() * 10) + 2;
+      b = Math.floor(Math.random() * 10) + 1;
+      ans = a + b;
+    } else {
+      a = Math.floor(Math.random() * 10) + 6;
+      b = Math.floor(Math.random() * (a - 1)) + 1;
+      op = "−";
+      ans = a - b;
+    }
+  } else {
+    const r = Math.random();
+    if (r < 0.5) {
+      a = Math.floor(Math.random() * 15) + 5;
+      b = Math.floor(Math.random() * 15) + 2;
+      ans = a + b;
+    } else {
+      a = Math.floor(Math.random() * 6) + 2;
+      b = Math.floor(Math.random() * 6) + 2;
+      op = "×";
+      ans = a * b;
+    }
+  }
+  targetMath = { q: `${a} ${op} ${b}`, answer: ans };
+  missionText.style.background = "#7765e3";
+  missionText.textContent = `Solve: ${targetMath.q} = ?`;
+  if (speak) {
+    const spokenOp = op === "+" ? "plus" : op === "−" ? "minus" : "times";
+    SoundFX.speak(`What is ${a} ${spokenOp} ${b}?`);
+  }
+}
+
+function pickNewLetterMission(speak = true) {
+  const next = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+  targetLetter = next;
+  missionText.style.background = "#2ec4b6";
+  missionText.textContent = `Find the Letter: ${targetLetter}`;
+  if (speak) SoundFX.speak(`Find the letter ${targetLetter}`);
+}
+
+function updateIdleMissionBanner() {
+  missionText.style.background = "#7765e3";
+  if (currentMode === "classic") {
+    missionText.textContent = "Pop all balloons! Catch 🌟 (+3) & ⏱️ (+5s)";
+  } else if (currentMode === "colors") {
+    missionText.textContent = "🎨 Match the target color to score!";
+  } else if (currentMode === "math") {
+    missionText.textContent = "🔢 Pop the balloon with the right answer!";
+  } else if (currentMode === "abc") {
+    missionText.textContent = "🔤 Spot and pop the target letter!";
+  }
+}
+
+
+/* =====================================
+   VISUAL EFFECTS (BURST & CONFETTI)
+===================================== */
+function showBurst(x, y, text, isWrong = false) {
   const el = document.createElement("div");
-  el.className = "pop-burst";
+  el.className = "pop-burst" + (isWrong ? " wrong" : "");
   el.textContent = text;
   el.style.left = x + "px";
   el.style.top = y + "px";
@@ -572,23 +848,95 @@ function showBurst(x, y, text) {
   setTimeout(() => el.remove(), 820);
 }
 
+function spawnConfetti(x, y, color) {
+  for (let i = 0; i < 8; i++) {
+    const dot = document.createElement("div");
+    dot.className = "confetti-dot";
+    const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.4;
+    const dist = 28 + Math.random() * 34;
+    dot.style.left = x + "px";
+    dot.style.top = y + "px";
+    dot.style.background = i % 2 === 0 ? color : "#ffd166";
+    dot.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+    dot.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+    gameArea.appendChild(dot);
+    setTimeout(() => dot.remove(), 560);
+  }
+}
+
 
 /* =====================================
    CREATE BALLOON
 ===================================== */
 function createBalloon() {
-  if (!gameRunning) return;
+  if (!gameRunning || isPaused) return;
 
   const balloon = document.createElement("button");
   balloon.className = "balloon";
   balloon.type = "button";
 
-  const roll = Math.random();
   let type = "normal";
-  if (roll < 0.14) type = "golden";
-  else if (roll < 0.22) type = "time";
+  let isTarget = true;
+  let balloonColor = COLOR_PALETTE[Math.floor(Math.random() * COLOR_PALETTE.length)];
+  let label = "";
 
-  const size = type === "normal" ? (58 + Math.random() * 32) : 72;
+  if (currentMode === "classic") {
+    const roll = Math.random();
+    if (roll < 0.14) type = "golden";
+    else if (roll < 0.22) type = "time";
+    else {
+      const stickers = THEME_STICKERS[currentTheme];
+      label = stickers[Math.floor(Math.random() * stickers.length)];
+    }
+  } else if (currentMode === "colors") {
+    const roll = Math.random();
+    if (roll < 0.08) {
+      type = "time";
+    } else {
+      isTarget = Math.random() < 0.48;
+      if (isTarget) {
+        balloonColor = targetColor;
+      } else {
+        const others = COLOR_PALETTE.filter(c => c.name !== targetColor.name);
+        balloonColor = others[Math.floor(Math.random() * others.length)];
+      }
+      label = "";
+    }
+  } else if (currentMode === "math") {
+    const roll = Math.random();
+    if (roll < 0.08) {
+      type = "time";
+    } else {
+      isTarget = Math.random() < 0.42;
+      if (isTarget) {
+        label = String(targetMath.answer);
+      } else {
+        let wrong;
+        do {
+          wrong = targetMath.answer + (Math.floor(Math.random() * 9) - 4);
+        } while (wrong === targetMath.answer || wrong < 0);
+        label = String(wrong);
+      }
+    }
+  } else if (currentMode === "abc") {
+    const roll = Math.random();
+    if (roll < 0.08) {
+      type = "time";
+    } else {
+      isTarget = Math.random() < 0.42;
+      if (isTarget) {
+        label = targetLetter;
+      } else {
+        let wrong;
+        do {
+          wrong = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+        } while (wrong === targetLetter);
+        label = wrong;
+      }
+    }
+  }
+
+  const size = type === "normal" ? (64 + Math.random() * 24) : 72;
   balloon.style.width = size + "px";
   balloon.style.height = size * 1.22 + "px";
 
@@ -605,12 +953,15 @@ function createBalloon() {
     balloon.textContent = "⏱️";
     balloon.setAttribute("aria-label", "Pop extra time balloon");
   } else {
-    const colour = colours[Math.floor(Math.random() * colours.length)];
-    const stickers = THEME_STICKERS[currentTheme];
-    balloon.style.background = colour;
-    balloon.style.color = colour;
-    balloon.textContent = stickers[Math.floor(Math.random() * stickers.length)];
-    balloon.setAttribute("aria-label", "Pop balloon");
+    balloon.style.background = balloonColor.hex;
+    balloon.style.color = balloonColor.hex;
+    if (label) {
+      const span = document.createElement("span");
+      span.className = "label-text";
+      span.textContent = label;
+      balloon.appendChild(span);
+    }
+    balloon.setAttribute("aria-label", `Pop ${balloonColor.name} balloon ${label}`);
   }
 
   const maxLeft = Math.max(0, gameArea.clientWidth - size);
@@ -622,70 +973,101 @@ function createBalloon() {
 
   balloon.addEventListener("pointerdown", function(event) {
     event.preventDefault();
-    if (!gameRunning) return;
+    if (!gameRunning || isPaused) return;
 
     const rect = gameArea.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
 
+    totalPops++;
+
     if (type === "golden") {
+      correctPops++;
+      streak++;
       score += 3;
       SoundFX.playBonus();
+      spawnConfetti(x, y, "#ffd166");
       showBurst(x, y, "+3 🌟");
       message.textContent = "Golden Bonus! +3 Stars! 🌟";
     } else if (type === "time") {
+      correctPops++;
       timeLeft += 5;
       timeDisplay.textContent = timeLeft;
       timeStat.classList.remove("urgent");
       SoundFX.playTime();
+      spawnConfetti(x, y, "#2ec4b6");
       showBurst(x, y, "+5s ⏱️");
       message.textContent = "Awesome! +5 Extra Seconds! ⏱️";
     } else {
-      score += 1;
-      SoundFX.playPop();
-      showBurst(x, y, "+1 ⭐");
+      // Evaluate live target in case target changed while balloon was floating
+      let matched = true;
+      if (currentMode === "colors") matched = (balloonColor.name === targetColor.name);
+      else if (currentMode === "math") matched = (label === String(targetMath.answer));
+      else if (currentMode === "abc") matched = (label === targetLetter);
+
+      if (matched) {
+        correctPops++;
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
+
+        const basePts = currentMode === "math" ? 5 : currentMode === "classic" ? 1 : 3;
+        const bonus = streak >= 5 ? 2 : streak >= 3 ? 1 : 0;
+        const earned = basePts + bonus;
+        score += earned;
+
+        SoundFX.playPop(streak);
+        spawnConfetti(x, y, balloonColor.hex);
+        showBurst(x, y, bonus > 0 ? `+${earned} 🔥` : `+${earned} ⭐`);
+
+        if (currentMode === "colors") {
+          colorHitsForCurrentTarget++;
+          message.textContent = `Great! That's ${targetColor.name}! 🎨`;
+          if (colorHitsForCurrentTarget >= 4) pickNewColorMission(true);
+        } else if (currentMode === "math") {
+          message.textContent = `Correct! ${targetMath.q} = ${targetMath.answer}! 🎉`;
+          pickNewMathMission(true);
+        } else if (currentMode === "abc") {
+          message.textContent = `Awesome! You found ${targetLetter}! 🔤`;
+          pickNewLetterMission(true);
+        } else if (streak >= 3) {
+          message.textContent = `🔥 ${streak} Streak! Bonus points!`;
+        }
+      } else {
+        streak = 0;
+        SoundFX.playWrong();
+        showBurst(x, y, "Oops!", true);
+        message.textContent = "Oops! Check the mission banner above! 👀";
+      }
     }
 
-    scoreDisplay.textContent = score;
+    updateStatsUI();
     balloon.remove();
   });
 
-  gameArea.appendChild(balloon);
-  balloons.push(balloon);
+  // Cleanly remove balloon when it finishes floating off-screen (respects pause!)
+  balloon.addEventListener("animationend", () => balloon.remove());
 
-  setTimeout(() => {
-    balloon.remove();
-  }, duration * 1000);
+  gameArea.appendChild(balloon);
+}
+
+function updateStatsUI() {
+  scoreDisplay.textContent = score;
+  streakDisplay.textContent = streak;
+  streakStat.classList.toggle("streak-hot", streak >= 3);
 }
 
 
 /* =====================================
-   START & END GAME
+   GAME LIFECYCLE (START / PAUSE / END)
 ===================================== */
-function startGame() {
-  SoundFX.playClick();
+function startTimers() {
   clearInterval(spawnTimer);
   clearInterval(countdownTimer);
 
-  balloons.forEach(b => b.remove());
-  balloons = [];
-  gameArea.innerHTML = "";
-
-  document.getElementById("resultOverlay").style.display = "none";
-  timeStat.classList.remove("urgent");
-
-  score = 0;
-  timeLeft = 45;
-  scoreDisplay.textContent = score;
-  timeDisplay.textContent = timeLeft;
-
-  gameRunning = true;
-  message.textContent = "Pop the balloons! You can do it! ⭐";
-
-  createBalloon();
   spawnTimer = setInterval(createBalloon, SPEED_CONFIG[currentSpeed].spawnMs);
 
   countdownTimer = setInterval(() => {
+    if (isPaused) return;
     timeLeft--;
     timeDisplay.textContent = timeLeft;
 
@@ -696,36 +1078,98 @@ function startGame() {
       timeStat.classList.remove("urgent");
     }
 
-    if (timeLeft <= 0) {
-      endGame();
-    }
+    if (timeLeft <= 0) endGame();
   }, 1000);
+}
+
+function startGame() {
+  SoundFX.playClick();
+  clearInterval(spawnTimer);
+  clearInterval(countdownTimer);
+
+  gameArea.querySelectorAll(".balloon, .pop-burst, .confetti-dot").forEach(el => el.remove());
+  gameArea.classList.remove("paused");
+  document.getElementById("resultOverlay").style.display = "none";
+  timeStat.classList.remove("urgent");
+
+  score = 0;
+  timeLeft = 45;
+  streak = 0;
+  bestStreak = 0;
+  correctPops = 0;
+  totalPops = 0;
+  isPaused = false;
+  gameRunning = true;
+
+  updateStatsUI();
+  timeDisplay.textContent = timeLeft;
+  loadBestScore();
+
+  pauseBtn.style.display = "inline-block";
+  pauseBtn.textContent = "⏸️ Pause";
+  document.getElementById("startBtn").textContent = "🔄 Restart";
+
+  if (currentMode === "classic") {
+    updateIdleMissionBanner();
+    message.textContent = "Pop the balloons! Build a streak for bonus stars! ⭐";
+  } else if (currentMode === "colors") {
+    pickNewColorMission(true);
+    message.textContent = "Look at the mission and pop matching colors! 🎨";
+  } else if (currentMode === "math") {
+    pickNewMathMission(true);
+    message.textContent = "Solve the math problem and pop the answer! 🔢";
+  } else if (currentMode === "abc") {
+    pickNewLetterMission(true);
+    message.textContent = "Find and pop the matching letter! 🔤";
+  }
+
+  createBalloon();
+  startTimers();
+}
+
+function togglePause() {
+  if (!gameRunning) return;
+  SoundFX.playClick();
+  isPaused = !isPaused;
+  gameArea.classList.toggle("paused", isPaused);
+  pauseBtn.textContent = isPaused ? "▶ Resume" : "⏸️ Pause";
 }
 
 function endGame() {
   gameRunning = false;
+  isPaused = false;
   clearInterval(spawnTimer);
   clearInterval(countdownTimer);
   timeStat.classList.remove("urgent");
+  gameArea.classList.remove("paused");
+  pauseBtn.style.display = "none";
 
-  balloons.forEach(b => b.remove());
-  balloons = [];
+  gameArea.querySelectorAll(".balloon").forEach(b => b.remove());
 
-  if (score > bestScore) {
-    bestScore = score;
-    localStorage.setItem("wonderverseBalloonBest", bestScore);
-    bestDisplay.textContent = bestScore;
+  const prevBest = loadBestScore();
+  const isNewRecord = score > prevBest && score > 0;
+  if (isNewRecord) {
+    localStorage.setItem(getBestKey(), score);
+    bestDisplay.textContent = score;
   }
 
+  const accuracy = totalPops > 0 ? Math.round((correctPops / totalPops) * 100) : 100;
+  let stars = 1;
+  if (score >= 40 && accuracy >= 80) stars = 3;
+  else if (score >= 20 && accuracy >= 60) stars = 2;
+
+  document.getElementById("recordBadge").style.display = isNewRecord ? "inline-block" : "none";
+  document.getElementById("resultStars").textContent = "⭐".repeat(stars);
   document.getElementById("finalScore").textContent = score;
+  document.getElementById("finalAccuracy").textContent = accuracy + "%";
+  document.getElementById("finalStreak").textContent = bestStreak;
 
-  let result = "";
-  if (score >= 40) result = "🌟 Superstar! You are amazing!";
-  else if (score >= 20) result = "👏 Wonderful work, Little Explorer!";
-  else if (score > 0) result = "😊 Great effort! Let's play again!";
-  else result = "🎈 Ready to try again? You can do it!";
+  let summary = "";
+  if (stars === 3) summary = "🌟 Superstar Learner! Amazing speed and accuracy!";
+  else if (stars === 2) summary = "👏 Wonderful job, Little Explorer!";
+  else summary = "😊 Great practice! Ready to beat your score?";
 
-  document.getElementById("resultMessage").textContent = result;
+  document.getElementById("resultMessage").textContent = summary;
   document.getElementById("resultOverlay").style.display = "flex";
   message.textContent = "Adventure completed!";
   SoundFX.playWin();
@@ -735,20 +1179,32 @@ function endGame() {
 /* =====================================
    CONTROLS
 ===================================== */
-document.querySelectorAll("#themePicker .pick-btn").forEach(btn => {
+document.querySelectorAll("#modePicker .mode-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     SoundFX.playClick();
-    document.querySelectorAll("#themePicker .pick-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("#modePicker .mode-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    currentTheme = btn.dataset.theme;
-    gameArea.className = "game-area theme-" + currentTheme;
+    currentMode = btn.dataset.mode;
+    loadBestScore();
+    if (gameRunning) startGame();
+    else updateIdleMissionBanner();
   });
 });
 
-document.querySelectorAll("#speedPicker .pick-btn").forEach(btn => {
+document.querySelectorAll("#themePicker .theme-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     SoundFX.playClick();
-    document.querySelectorAll("#speedPicker .pick-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("#themePicker .theme-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentTheme = btn.dataset.theme;
+    gameArea.className = "game-area theme-" + currentTheme + (isPaused ? " paused" : "");
+  });
+});
+
+document.querySelectorAll("#speedPicker .speed-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    SoundFX.playClick();
+    document.querySelectorAll("#speedPicker .speed-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     currentSpeed = btn.dataset.speed;
     if (gameRunning) startGame();
@@ -763,6 +1219,10 @@ soundButton.addEventListener("click", () => {
 
 document.getElementById("startBtn").addEventListener("click", startGame);
 document.getElementById("playAgainBtn").addEventListener("click", startGame);
+pauseBtn.addEventListener("click", togglePause);
+document.getElementById("resumeBtn").addEventListener("click", togglePause);
+
+updateIdleMissionBanner();
 </script>
 
 </body>
