@@ -11,6 +11,7 @@
     --purple:#8067E8;
     --mint:#62DCC5;
     --yellow:#FFD166;
+    --pink:#FF7B9C;
     --dark:#17143F;
 }
 
@@ -47,13 +48,33 @@ header {
     color:var(--yellow);
 }
 
-.home-btn {
+.header-actions {
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.home-btn, .sound-btn {
     color:white;
     text-decoration:none;
     background:rgba(255,255,255,.13);
-    padding:11px 17px;
+    border:1px solid rgba(255,255,255,.18);
+    padding:10px 15px;
     border-radius:25px;
     font-weight:bold;
+    font-size:14px;
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease;
+}
+
+.sound-btn.muted {
+    opacity:.65;
+    background:rgba(255,123,156,.2);
+}
+
+.home-btn:hover, .sound-btn:hover {
+    background:rgba(255,255,255,.22);
+    transform:translateY(-1px);
 }
 
 .container {
@@ -64,16 +85,16 @@ header {
 
 .hero {
     text-align:center;
-    padding:22px 10px;
+    padding:18px 10px;
 }
 
 .hero-icon {
-    font-size:55px;
+    font-size:52px;
 }
 
 h1 {
     font-size:clamp(29px,5vw,44px);
-    margin:10px 0;
+    margin:8px 0;
 }
 
 h1 span {
@@ -87,8 +108,8 @@ h1 span {
 }
 
 .panel {
-    margin:20px 0;
-    padding:17px;
+    margin:16px 0;
+    padding:16px;
     border-radius:20px;
     background:rgba(255,255,255,.09);
     border:1px solid rgba(255,255,255,.12);
@@ -96,30 +117,46 @@ h1 span {
 }
 
 .panel h3 {
-    margin-bottom:13px;
+    margin-bottom:12px;
+    font-size:16px;
+    color:#EFEBFD;
 }
 
-.levels {
+.levels, .scenes {
     display:flex;
     justify-content:center;
     flex-wrap:wrap;
-    gap:10px;
+    gap:9px;
 }
 
-.level-btn {
+.level-btn, .scene-btn {
     border:1px solid rgba(255,255,255,.2);
     background:rgba(255,255,255,.1);
     color:white;
-    padding:11px 18px;
+    padding:10px 16px;
     border-radius:25px;
     font-weight:bold;
+    font-size:14px;
     cursor:pointer;
-    min-height:44px;
+    min-height:42px;
+    transition:transform .15s ease, background .2s ease;
+}
+
+.level-btn:hover, .scene-btn:hover {
+    transform:translateY(-1px);
+    background:rgba(255,255,255,.18);
 }
 
 .level-btn.active {
     background:var(--mint);
     color:var(--dark);
+    border-color:var(--mint);
+}
+
+.scene-btn.active {
+    background:var(--yellow);
+    color:var(--dark);
+    border-color:var(--yellow);
 }
 
 .stats {
@@ -140,6 +177,7 @@ h1 span {
     font-size:11px;
     color:#D4CFF0;
     margin-bottom:6px;
+    letter-spacing:.5px;
 }
 
 .stat-value {
@@ -153,7 +191,7 @@ h1 span {
     color:#E2DDF8;
     font-size:14px;
     line-height:1.6;
-    margin:15px 0;
+    margin:14px 0;
 }
 
 .picture-grid {
@@ -183,12 +221,15 @@ h1 span {
     overflow:hidden;
     border-radius:11px;
     background:#B8E7FF;
+    cursor:crosshair;
+    user-select:none;
 }
 
 .scene svg {
     display:block;
     width:100%;
     height:100%;
+    pointer-events:none;
 }
 
 .scene button {
@@ -201,6 +242,7 @@ h1 span {
     background:transparent;
     cursor:pointer;
     touch-action:manipulation;
+    z-index:2;
 }
 
 .scene button:focus-visible {
@@ -210,7 +252,42 @@ h1 span {
 .scene button.found {
     border:4px solid #20D8A4;
     background:rgba(32,216,164,.25);
-    box-shadow:0 0 12px #20D8A4;
+    box-shadow:0 0 14px #20D8A4;
+    animation:popFound .35s ease-out;
+}
+
+.scene button.hint-pulse {
+    border:4px dashed var(--yellow);
+    background:rgba(255,209,102,.28);
+    animation:hintPulse 1s ease-in-out infinite;
+}
+
+.wrong-mark {
+    position:absolute;
+    transform:translate(-50%,-50%);
+    font-size:22px;
+    font-weight:bold;
+    color:#FF5D73;
+    text-shadow:0 2px 6px rgba(0,0,0,.5);
+    pointer-events:none;
+    z-index:3;
+    animation:fadeWrong .65s ease-out forwards;
+}
+
+@keyframes popFound {
+    0% { transform:translate(-50%,-50%) scale(.5); }
+    65% { transform:translate(-50%,-50%) scale(1.2); }
+    100% { transform:translate(-50%,-50%) scale(1); }
+}
+
+@keyframes hintPulse {
+    0%, 100% { transform:translate(-50%,-50%) scale(1); opacity:.9; }
+    50% { transform:translate(-50%,-50%) scale(1.25); opacity:.4; }
+}
+
+@keyframes fadeWrong {
+    0% { transform:translate(-50%,-50%) scale(.7); opacity:1; }
+    100% { transform:translate(-50%,-75%) scale(1.2); opacity:0; }
 }
 
 .message {
@@ -219,28 +296,43 @@ h1 span {
     color:var(--mint);
     font-weight:bold;
     margin:18px 0;
+    font-size:16px;
+}
+
+.message.warn {
+    color:var(--pink);
 }
 
 .actions {
     text-align:center;
-    margin:20px 0;
+    margin:18px 0;
 }
 
 .action-btn {
     border:0;
     background:var(--yellow);
     color:#30224E;
-    padding:13px 24px;
+    padding:12px 22px;
     border-radius:25px;
     font-size:14px;
     font-weight:900;
     cursor:pointer;
     margin:5px;
     min-height:46px;
+    transition:transform .15s ease;
+}
+
+.action-btn:hover {
+    transform:translateY(-2px);
 }
 
 .action-btn.secondary {
     background:var(--mint);
+}
+
+.action-btn.ghost {
+    background:rgba(255,255,255,.15);
+    color:white;
 }
 
 .win-screen {
@@ -255,12 +347,13 @@ h1 span {
 }
 
 .win-box {
-    width:min(100%,390px);
-    padding:30px 20px;
+    width:min(100%,400px);
+    padding:30px 22px;
     border-radius:25px;
     text-align:center;
     background:linear-gradient(145deg,#493B9B,#24184F);
     border:2px solid rgba(255,255,255,.2);
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
 }
 
 .win-emoji {
@@ -278,8 +371,8 @@ h1 span {
 }
 
 .win-stars {
-    font-size:32px;
-    margin-bottom:15px;
+    font-size:34px;
+    margin-bottom:14px;
 }
 
 footer {
@@ -316,6 +409,7 @@ footer span {
     *,
     *::before,
     *::after {
+        animation-duration:.01ms!important;
         transition-duration:.01ms!important;
     }
 }
@@ -326,7 +420,10 @@ footer span {
 
 <header>
     <div class="logo">KIDS <span>FUN</span> WORLD</div>
-    <a href="brain-galaxy.html" class="home-btn">← Brain Galaxy</a>
+    <div class="header-actions">
+        <button class="sound-btn" id="soundToggle" aria-label="Toggle sound effects">🔊 Sound On</button>
+        <a href="brain-galaxy.html" class="home-btn">← Brain Galaxy</a>
+    </div>
 </header>
 
 <main class="container">
@@ -341,17 +438,25 @@ footer span {
 </section>
 
 <section class="panel">
-    <h3>Choose Your Challenge</h3>
+    <h3>1. Pick a Picture</h3>
+    <div class="scenes" id="sceneSelector">
+        <button class="scene-btn active" data-scene="garden">🌻 Happy Garden</button>
+        <button class="scene-btn" data-scene="space">🚀 Space Adventure</button>
+        <button class="scene-btn" data-scene="ocean">🐙 Ocean World</button>
+        <button class="scene-btn" data-scene="beach">🏖️ Sunny Beach</button>
+    </div>
+</section>
 
+<section class="panel">
+    <h3>2. Choose Your Challenge</h3>
     <div class="levels">
-        <button class="level-btn active" data-level="3">⭐ Easy</button>
-        <button class="level-btn" data-level="5">⭐⭐ Medium</button>
-        <button class="level-btn" data-level="7">⭐⭐⭐ Advanced</button>
+        <button class="level-btn active" data-level="3">⭐ Easy (3)</button>
+        <button class="level-btn" data-level="5">⭐⭐ Medium (5)</button>
+        <button class="level-btn" data-level="7">⭐⭐⭐ Advanced (7)</button>
     </div>
 </section>
 
 <section class="stats">
-
     <div class="stat">
         <div class="stat-label">FOUND</div>
         <div class="stat-value" id="found">0/3</div>
@@ -366,7 +471,6 @@ footer span {
         <div class="stat-label">TIME</div>
         <div class="stat-value" id="timer">00:00</div>
     </div>
-
 </section>
 
 <p class="instructions">
@@ -374,7 +478,6 @@ footer span {
 </p>
 
 <section class="picture-grid">
-
     <div class="picture-box">
         <h3>Picture A</h3>
         <div class="scene" id="pictureA"></div>
@@ -384,7 +487,6 @@ footer span {
         <h3>Picture B</h3>
         <div class="scene" id="pictureB"></div>
     </div>
-
 </section>
 
 <div class="message" id="message">
@@ -392,9 +494,8 @@ footer span {
 </div>
 
 <div class="actions">
-    <button class="action-btn" id="restartBtn">
-        🔄 New Game
-    </button>
+    <button class="action-btn secondary" id="hintBtn">💡 Hint</button>
+    <button class="action-btn" id="restartBtn">🔄 New Game</button>
 </div>
 
 </main>
@@ -404,157 +505,461 @@ footer span {
 </footer>
 
 <div class="win-screen" id="winScreen">
-
     <div class="win-box">
-
         <div class="win-emoji">🏆</div>
-
         <h2>Super Detective!</h2>
-
         <div class="win-stars" id="winStars">⭐⭐⭐</div>
-
         <p id="winMessage"></p>
-
-        <button class="action-btn" id="playAgain">
-            Play Again 🚀
-        </button>
-
+        <button class="action-btn" id="nextPictureBtn">Next Picture ➡️</button>
+        <button class="action-btn secondary" id="playAgain">Play Again 🔄</button>
         <br>
-
-        <button class="action-btn secondary" id="closeWin">
-            Close
-        </button>
-
+        <button class="action-btn ghost" id="closeWin">Close</button>
     </div>
-
 </div>
 
-
 <script>
+/* =========================================
+   WEB AUDIO SOUND EFFECTS ENGINE
+   ========================================= */
+const SoundFX = (() => {
+    let ctx = null;
+    let enabled = true;
 
-/* ORIGINAL GARDEN ILLUSTRATION */
+    function getCtx() {
+        if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") {
+            ctx.resume();
+        }
+        return ctx;
+    }
 
-function createGarden(differences) {
+    function playTone(freq, duration, type = "sine", startTime = 0, volume = 0.16, slideTo = null) {
+        if (!enabled) return;
+        const audio = getCtx();
+        if (!audio) return;
 
-    const flowerColor = differences.includes(0)
-        ? "#FF806E" : "#FFD166";
+        const now = audio.currentTime + startTime;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
 
-    const sunColor = differences.includes(1)
-        ? "#FF83B5" : "#FFD166";
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+        }
 
-    const birdVisible = !differences.includes(2);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
-    const treeColor = differences.includes(3)
-        ? "#62DCC5" : "#43A86B";
+        osc.connect(gain);
+        gain.connect(audio.destination);
 
-    const butterflyVisible = !differences.includes(4);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+    }
 
-    const fenceVisible = !differences.includes(5);
-
-    const cloudVisible = !differences.includes(6);
-
-    return `
-    <svg xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 400 400">
-
-        <rect width="400" height="400" fill="#A8E5FF"/>
-
-        ${cloudVisible ? `
-        <g fill="white">
-            <circle cx="80" cy="65" r="23"/>
-            <circle cx="108" cy="58" r="30"/>
-            <circle cx="135" cy="68" r="22"/>
-        </g>` : ""}
-
-        <circle cx="320" cy="75" r="37" fill="${sunColor}"/>
-
-        <path d="M0 280 Q100 220 200 280 T400 270 V400 H0Z"
-        fill="#79CD7C"/>
-
-        <path d="M0 325 Q100 290 200 330 T400 320 V400 H0Z"
-        fill="#4DAF68"/>
-
-        <rect x="65" y="155" width="25" height="150"
-        rx="8" fill="#9B603B"/>
-
-        <circle cx="78" cy="145" r="70"
-        fill="${treeColor}"/>
-
-        <circle cx="35" cy="175" r="40"
-        fill="${treeColor}"/>
-
-        <circle cx="125" cy="175" r="42"
-        fill="${treeColor}"/>
-
-        <rect x="285" y="220" width="12" height="65"
-        fill="#387F43"/>
-
-        <circle cx="291" cy="210" r="27"
-        fill="${flowerColor}"/>
-
-        <circle cx="291" cy="210" r="10"
-        fill="#A85D3C"/>
-
-        <g fill="#FF83B5">
-            <circle cx="170" cy="310" r="10"/>
-            <circle cx="190" cy="320" r="10"/>
-            <circle cx="180" cy="300" r="10"/>
-        </g>
-
-        <path d="M180 320 V350" stroke="#267C46"
-        stroke-width="5"/>
-
-        ${birdVisible ? `
-        <g fill="#493B9B">
-            <path d="M225 135 Q245 105 265 135
-            Q245 120 225 135Z"/>
-            <circle cx="247" cy="128" r="3" fill="white"/>
-        </g>` : ""}
-
-        ${butterflyVisible ? `
-        <g>
-            <ellipse cx="340" cy="160" rx="12" ry="17"
-            fill="#FF83B5"/>
-            <ellipse cx="360" cy="160" rx="12" ry="17"
-            fill="#8067E8"/>
-            <rect x="348" y="148" width="4" height="25"
-            fill="#493B9B"/>
-        </g>` : ""}
-
-        ${fenceVisible ? `
-        <g stroke="#FFFFFF" stroke-width="7">
-            <path d="M0 360 H400"/>
-            <path d="M25 340 V385 M75 340 V385
-            M125 340 V385 M175 340 V385
-            M225 340 V385 M275 340 V385
-            M325 340 V385 M375 340 V385"/>
-        </g>` : ""}
-
-        <text x="200" y="30"
-        text-anchor="middle"
-        font-size="17"
-        font-weight="bold"
-        fill="#315A80">HAPPY GARDEN</text>
-
-    </svg>`;
-}
+    return {
+        isEnabled: () => enabled,
+        toggle() {
+            enabled = !enabled;
+            if (enabled) this.playClick();
+            return enabled;
+        },
+        playClick() {
+            playTone(520, 0.07, "triangle", 0, 0.12, 680);
+        },
+        playFound() {
+            playTone(523.25, 0.12, "sine", 0, 0.18);     // C5
+            playTone(659.25, 0.12, "sine", 0.09, 0.18);  // E5
+            playTone(783.99, 0.22, "triangle", 0.18, 0.2); // G5
+        },
+        playWrong() {
+            playTone(230, 0.18, "sawtooth", 0, 0.08, 140);
+        },
+        playHint() {
+            playTone(740, 0.1, "sine", 0, 0.12);
+            playTone(987.77, 0.18, "sine", 0.1, 0.14);
+        },
+        playWin() {
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((n, i) => {
+                playTone(n, i === 3 ? 0.45 : 0.15, "triangle", i * 0.11, 0.2);
+            });
+        }
+    };
+})();
 
 
-/* DIFFERENCE POSITIONS */
+/* =========================================
+   PICTURE SCENES (4 THEMES, 7 DIFFERENCES EACH)
+   ========================================= */
+const SCENES = {
+    garden: {
+        title: "Happy Garden",
+        differences: [
+            { x: 73, y: 52, name: "Flower" },
+            { x: 80, y: 19, name: "Sun" },
+            { x: 61, y: 32, name: "Bird" },
+            { x: 20, y: 36, name: "Tree" },
+            { x: 88, y: 40, name: "Butterfly" },
+            { x: 50, y: 91, name: "Fence" },
+            { x: 27, y: 16, name: "Cloud" }
+        ],
+        render(diff) {
+            const flowerColor = diff.includes(0) ? "#FF806E" : "#FFD166";
+            const sunColor = diff.includes(1) ? "#FF83B5" : "#FFD166";
+            const birdVisible = !diff.includes(2);
+            const treeColor = diff.includes(3) ? "#62DCC5" : "#43A86B";
+            const butterflyVisible = !diff.includes(4);
+            const fenceVisible = !diff.includes(5);
+            const cloudVisible = !diff.includes(6);
 
-const differencePositions = [
+            return `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+                <rect width="400" height="400" fill="#A8E5FF"/>
+                ${cloudVisible ? `
+                <g fill="white">
+                    <circle cx="80" cy="65" r="23"/>
+                    <circle cx="108" cy="58" r="30"/>
+                    <circle cx="135" cy="68" r="22"/>
+                </g>` : ""}
 
-    {x:73, y:52, name:"Flower"},
-    {x:80, y:19, name:"Sun"},
-    {x:61, y:34, name:"Bird"},
-    {x:19, y:43, name:"Tree"},
-    {x:88, y:40, name:"Butterfly"},
-    {x:50, y:90, name:"Fence"},
-    {x:27, y:16, name:"Cloud"}
+                <circle cx="320" cy="75" r="37" fill="${sunColor}"/>
 
-];
+                <path d="M0 280 Q100 220 200 280 T400 270 V400 H0Z" fill="#79CD7C"/>
+                <path d="M0 325 Q100 290 200 330 T400 320 V400 H0Z" fill="#4DAF68"/>
+
+                <rect x="65" y="155" width="25" height="150" rx="8" fill="#9B603B"/>
+                <circle cx="78" cy="145" r="70" fill="${treeColor}"/>
+                <circle cx="35" cy="175" r="40" fill="${treeColor}"/>
+                <circle cx="125" cy="175" r="42" fill="${treeColor}"/>
+
+                <rect x="285" y="220" width="12" height="65" fill="#387F43"/>
+                <circle cx="291" cy="210" r="27" fill="${flowerColor}"/>
+                <circle cx="291" cy="210" r="10" fill="#A85D3C"/>
+
+                <g fill="#FF83B5">
+                    <circle cx="170" cy="310" r="10"/>
+                    <circle cx="190" cy="320" r="10"/>
+                    <circle cx="180" cy="300" r="10"/>
+                </g>
+                <path d="M180 320 V350" stroke="#267C46" stroke-width="5"/>
+
+                ${birdVisible ? `
+                <g fill="#493B9B">
+                    <path d="M225 135 Q245 105 265 135 Q245 120 225 135Z"/>
+                    <circle cx="247" cy="128" r="3" fill="white"/>
+                </g>` : ""}
+
+                ${butterflyVisible ? `
+                <g>
+                    <ellipse cx="340" cy="160" rx="12" ry="17" fill="#FF83B5"/>
+                    <ellipse cx="360" cy="160" rx="12" ry="17" fill="#8067E8"/>
+                    <rect x="348" y="148" width="4" height="25" fill="#493B9B"/>
+                </g>` : ""}
+
+                ${fenceVisible ? `
+                <g stroke="#FFFFFF" stroke-width="7">
+                    <path d="M0 360 H400"/>
+                    <path d="M25 340 V385 M75 340 V385 M125 340 V385 M175 340 V385
+                             M225 340 V385 M275 340 V385 M325 340 V385 M375 340 V385"/>
+                </g>` : ""}
+
+                <text x="200" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#315A80">HAPPY GARDEN</text>
+            </svg>`;
+        }
+    },
+
+    space: {
+        title: "Space Adventure",
+        differences: [
+            { x: 24, y: 29, name: "Planet Ring" },
+            { x: 50, y: 71, name: "Rocket Flame" },
+            { x: 50, y: 44, name: "Rocket Window" },
+            { x: 80, y: 21, name: "Moon" },
+            { x: 80, y: 54, name: "UFO" },
+            { x: 26, y: 64, name: "Shooting Star" },
+            { x: 29, y: 86, name: "Space Flag" }
+        ],
+        render(diff) {
+            const ringVisible = !diff.includes(0);
+            const flameColor = diff.includes(1) ? "#62DCC5" : "#FF9F1C";
+            const windowColor = diff.includes(2) ? "#FF6B9D" : "#62DCC5";
+            const moonColor = diff.includes(3) ? "#A8E5FF" : "#FFD166";
+            const ufoVisible = !diff.includes(4);
+            const starVisible = !diff.includes(5);
+            const flagVisible = !diff.includes(6);
+
+            return `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+                <rect width="400" height="400" fill="#14113A"/>
+
+                <!-- Twinkling background stars -->
+                <g fill="#FFFFFF" opacity=".85">
+                    <circle cx="40" cy="50" r="2.5"/>
+                    <circle cx="170" cy="60" r="2"/>
+                    <circle cx="255" cy="45" r="3"/>
+                    <circle cx="360" cy="145" r="2.5"/>
+                    <circle cx="55" cy="195" r="2"/>
+                    <circle cx="275" cy="295" r="2.5"/>
+                    <circle cx="350" cy="310" r="2"/>
+                    <circle cx="155" cy="295" r="2"/>
+                </g>
+
+                <!-- Ringed Planet -->
+                <circle cx="95" cy="115" r="36" fill="#FF7B9C"/>
+                <circle cx="82" cy="105" r="7" fill="#E05A7E"/>
+                ${ringVisible ? `
+                <ellipse cx="95" cy="118" rx="60" ry="14" fill="none" stroke="#FFD166" stroke-width="7" transform="rotate(-18 95 118)"/>
+                ` : ""}
+
+                <!-- Moon -->
+                <circle cx="320" cy="85" r="34" fill="${moonColor}"/>
+                <circle cx="310" cy="76" r="6" fill="rgba(0,0,0,0.12)"/>
+                <circle cx="332" cy="95" r="9" fill="rgba(0,0,0,0.12)"/>
+
+                <!-- Rocket -->
+                <path d="M168 230 L148 258 L175 248 Z" fill="#FF5D73"/>
+                <path d="M232 230 L252 258 L225 248 Z" fill="#FF5D73"/>
+                <path d="M200 105 C235 145 235 210 228 245 H172 C165 210 165 145 200 105 Z" fill="#F4F4FA"/>
+                <path d="M200 105 C215 122 223 138 227 150 H173 C177 138 185 122 200 105 Z" fill="#FF5D73"/>
+                <circle cx="200" cy="176" r="18" fill="${windowColor}" stroke="#493B9B" stroke-width="5"/>
+
+                <!-- Rocket Flame -->
+                <path d="M182 248 Q200 315 218 248 Z" fill="${flameColor}"/>
+                <path d="M190 248 Q200 288 210 248 Z" fill="#FFF3B0"/>
+
+                <!-- UFO -->
+                ${ufoVisible ? `
+                <g>
+                    <ellipse cx="320" cy="218" rx="34" ry="12" fill="#9B5DE5"/>
+                    <path d="M300 215 C300 194 340 194 340 215 Z" fill="#62DCC5"/>
+                    <circle cx="302" cy="218" r="3" fill="#FFD166"/>
+                    <circle cx="320" cy="221" r="3" fill="#FFD166"/>
+                    <circle cx="338" cy="218" r="3" fill="#FFD166"/>
+                </g>` : ""}
+
+                <!-- Shooting Star -->
+                ${starVisible ? `
+                <g>
+                    <line x1="65" y1="275" x2="105" y2="255" stroke="#FFD166" stroke-width="4" stroke-linecap="round"/>
+                    <polygon points="112,244 116,253 126,254 118,260 120,270 112,265 104,270 106,260 98,254 108,253" fill="#FFD166"/>
+                </g>` : ""}
+
+                <!-- Moon Surface -->
+                <path d="M0 345 Q200 310 400 350 V400 H0 Z" fill="#5E548E"/>
+                <ellipse cx="260" cy="365" rx="28" ry="10" fill="#463E70"/>
+                <ellipse cx="80" cy="375" rx="20" ry="8" fill="#463E70"/>
+
+                <!-- Space Flag -->
+                ${flagVisible ? `
+                <g>
+                    <line x1="110" y1="315" x2="110" y2="365" stroke="#FFFFFF" stroke-width="4"/>
+                    <polygon points="110,317 148,327 110,338" fill="#62DCC5"/>
+                </g>` : ""}
+
+                <text x="200" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#FFD166">SPACE ADVENTURE</text>
+            </svg>`;
+        }
+    },
+
+    ocean: {
+        title: "Ocean World",
+        differences: [
+            { x: 25, y: 71, name: "Octopus" },
+            { x: 71, y: 33, name: "Yellow Fish" },
+            { x: 36, y: 31, name: "Submarine Window" },
+            { x: 51, y: 20, name: "Bubbles" },
+            { x: 74, y: 89, name: "Starfish" },
+            { x: 89, y: 70, name: "Seaweed" },
+            { x: 53, y: 84, name: "Crab" }
+        ],
+        render(diff) {
+            const octoColor = diff.includes(0) ? "#9B5DE5" : "#FF6B9D";
+            const fishVisible = !diff.includes(1);
+            const subWindow = diff.includes(2) ? "#FFD166" : "#A8E5FF";
+            const bubblesVisible = !diff.includes(3);
+            const starfishVisible = !diff.includes(4);
+            const seaweedColor = diff.includes(5) ? "#FF9F1C" : "#2A9D8F";
+            const crabVisible = !diff.includes(6);
+
+            return `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+                <defs>
+                    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#3CD0C5"/>
+                        <stop offset="100%" stop-color="#145374"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="400" fill="url(#seaGrad)"/>
+
+                <!-- Sandy Floor -->
+                <path d="M0 330 Q120 305 240 332 T400 320 V400 H0 Z" fill="#F4D35E"/>
+
+                <!-- Left Seaweed -->
+                <path d="M35 350 Q20 310 40 275 Q55 245 35 215" fill="none" stroke="#2A9D8F" stroke-width="11" stroke-linecap="round"/>
+
+                <!-- Right Seaweed -->
+                <path d="M355 345 Q340 300 360 265 Q372 240 352 215" fill="none" stroke="${seaweedColor}" stroke-width="12" stroke-linecap="round"/>
+                <path d="M375 345 Q390 310 372 280" fill="none" stroke="${seaweedColor}" stroke-width="10" stroke-linecap="round"/>
+
+                <!-- Submarine -->
+                <rect x="135" y="88" width="12" height="25" rx="4" fill="#FF9F1C"/>
+                <rect x="135" y="84" width="24" height="10" rx="4" fill="#FF9F1C"/>
+                <ellipse cx="145" cy="126" rx="52" ry="26" fill="#FFBF69"/>
+                <rect x="85" y="118" width="14" height="16" rx="4" fill="#FF5D73"/>
+                <circle cx="145" cy="126" r="14" fill="${subWindow}" stroke="#145374" stroke-width="4"/>
+                <circle cx="172" cy="126" r="7" fill="${subWindow}" stroke="#145374" stroke-width="3"/>
+
+                <!-- Bubbles -->
+                ${bubblesVisible ? `
+                <g fill="rgba(255,255,255,0.55)" stroke="white" stroke-width="2">
+                    <circle cx="205" cy="95" r="8"/>
+                    <circle cx="218" cy="75" r="11"/>
+                    <circle cx="195" cy="65" r="6"/>
+                </g>` : ""}
+
+                <!-- Yellow Fish -->
+                ${fishVisible ? `
+                <g>
+                    <polygon points="315,130 338,112 338,148" fill="#FF9F1C"/>
+                    <ellipse cx="285" cy="130" rx="34" ry="20" fill="#FFD166"/>
+                    <circle cx="270" cy="126" r="4" fill="#17143F"/>
+                    <path d="M295 114 Q288 130 295 146" fill="none" stroke="#FF9F1C" stroke-width="5"/>
+                </g>` : ""}
+
+                <!-- Octopus -->
+                <g fill="${octoColor}">
+                    <circle cx="100" cy="272" r="28"/>
+                    <path d="M76 292 Q62 320 74 335" fill="none" stroke="${octoColor}" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M90 295 Q85 322 92 338" fill="none" stroke="${octoColor}" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M110 295 Q115 322 108 338" fill="none" stroke="${octoColor}" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M124 292 Q138 320 126 335" fill="none" stroke="${octoColor}" stroke-width="9" stroke-linecap="round"/>
+                    <circle cx="91" cy="270" r="4.5" fill="white"/>
+                    <circle cx="109" cy="270" r="4.5" fill="white"/>
+                    <circle cx="91" cy="270" r="2" fill="#17143F"/>
+                    <circle cx="109" cy="270" r="2" fill="#17143F"/>
+                </g>
+
+                <!-- Crab -->
+                ${crabVisible ? `
+                <g>
+                    <ellipse cx="212" cy="336" rx="22" ry="14" fill="#FF5D73"/>
+                    <circle cx="195" cy="318" r="7" fill="#FF5D73"/>
+                    <circle cx="229" cy="318" r="7" fill="#FF5D73"/>
+                    <circle cx="205" cy="333" r="3" fill="white"/>
+                    <circle cx="219" cy="333" r="3" fill="white"/>
+                    <circle cx="205" cy="333" r="1.5" fill="#17143F"/>
+                    <circle cx="219" cy="333" r="1.5" fill="#17143F"/>
+                </g>` : ""}
+
+                <!-- Starfish -->
+                ${starfishVisible ? `
+                <polygon points="295,332 302,348 319,350 306,360 310,377 295,368 280,377 284,360 271,350 288,348" fill="#FF7B54"/>
+                ` : ""}
+
+                <text x="200" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#FFFFFF">OCEAN WORLD</text>
+            </svg>`;
+        }
+    },
+
+    beach: {
+        title: "Sunny Beach",
+        differences: [
+            { x: 29, y: 59, name: "Umbrella" },
+            { x: 74, y: 44, name: "Sailboat" },
+            { x: 74, y: 69, name: "Sandcastle Flag" },
+            { x: 49, y: 84, name: "Beach Ball" },
+            { x: 19, y: 19, name: "Sun" },
+            { x: 55, y: 21, name: "Seagull" },
+            { x: 88, y: 54, name: "Coconuts" }
+        ],
+        render(diff) {
+            const umbrellaColor = diff.includes(0) ? "#9B5DE5" : "#FF5D73";
+            const boatVisible = !diff.includes(1);
+            const flagVisible = !diff.includes(2);
+            const ballVisible = !diff.includes(3);
+            const sunColor = diff.includes(4) ? "#FF8E53" : "#FFD166";
+            const gullVisible = !diff.includes(5);
+            const coconutVisible = !diff.includes(6);
+
+            return `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+                <!-- Sky -->
+                <rect width="400" height="205" fill="#8ED8FF"/>
+                <!-- Ocean -->
+                <rect y="175" width="400" height="85" fill="#2FA4FF"/>
+                <!-- Sand -->
+                <path d="M0 245 Q200 220 400 250 V400 H0 Z" fill="#FFE08A"/>
+
+                <!-- Sun -->
+                <circle cx="75" cy="75" r="34" fill="${sunColor}"/>
+
+                <!-- Seagull -->
+                ${gullVisible ? `
+                <path d="M198 85 Q210 70 220 84 Q230 70 242 85" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+                ` : ""}
+
+                <!-- Sailboat -->
+                ${boatVisible ? `
+                <g>
+                    <polygon points="295,125 295,180 330,180" fill="#FFFFFF"/>
+                    <polygon points="291,138 291,180 264,180" fill="#FFD166"/>
+                    <path d="M260 184 H332 L320 200 H272 Z" fill="#FF5D73"/>
+                </g>` : ""}
+
+                <!-- Beach Umbrella -->
+                <line x1="115" y1="230" x2="115" y2="330" stroke="#8D5524" stroke-width="7"/>
+                <path d="M55 245 Q115 178 175 245 Z" fill="${umbrellaColor}"/>
+                <path d="M88 245 Q115 182 142 245 Z" fill="#FFFFFF"/>
+
+                <!-- Beach Ball -->
+                ${ballVisible ? `
+                <g>
+                    <circle cx="195" cy="336" r="24" fill="#FF5D73"/>
+                    <path d="M195 312 A24 24 0 0 1 195 360 Z" fill="#FFD166"/>
+                    <path d="M171 336 A24 24 0 0 1 219 336 Z" fill="#2FA4FF" opacity=".85"/>
+                    <circle cx="195" cy="336" r="5" fill="white"/>
+                </g>` : ""}
+
+                <!-- Sandcastle -->
+                <rect x="262" y="295" width="66" height="52" rx="4" fill="#E6B85C"/>
+                <rect x="278" y="275" width="34" height="26" fill="#E6B85C"/>
+                <rect x="286" y="320" width="18" height="27" rx="9" fill="#8D5524"/>
+                ${flagVisible ? `
+                <g>
+                    <line x1="295" y1="248" x2="295" y2="277" stroke="#8D5524" stroke-width="3"/>
+                    <polygon points="295,249 322,257 295,266" fill="#FF5D73"/>
+                </g>` : ""}
+
+                <!-- Palm Tree -->
+                <path d="M375 355 Q360 285 352 215" fill="none" stroke="#9B603B" stroke-width="18" stroke-linecap="round"/>
+                <path d="M352 212 Q315 190 295 215" fill="none" stroke="#43A86B" stroke-width="14" stroke-linecap="round"/>
+                <path d="M352 212 Q335 170 315 180" fill="none" stroke="#43A86B" stroke-width="14" stroke-linecap="round"/>
+                <path d="M352 212 Q382 182 398 202" fill="none" stroke="#43A86B" stroke-width="14" stroke-linecap="round"/>
+                ${coconutVisible ? `
+                <g fill="#5C3A21">
+                    <circle cx="344" cy="218" r="8"/>
+                    <circle cx="358" cy="221" r="8"/>
+                </g>` : ""}
+
+                <text x="200" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#235789">SUNNY BEACH</text>
+            </svg>`;
+        }
+    }
+};
+
+const SCENE_KEYS = Object.keys(SCENES);
 
 
+/* =========================================
+   GAME STATE
+   ========================================= */
+let currentSceneKey = "garden";
 let level = 3;
 let found = [];
 let activeDifferences = [];
@@ -564,63 +969,39 @@ let started = false;
 let finished = false;
 let wrongTaps = 0;
 
-
 /* ELEMENTS */
-
 const pictureA = document.getElementById("pictureA");
 const pictureB = document.getElementById("pictureB");
-
 const foundDisplay = document.getElementById("found");
 const leftDisplay = document.getElementById("left");
 const timerDisplay = document.getElementById("timer");
 const message = document.getElementById("message");
-
+const soundToggle = document.getElementById("soundToggle");
 
 /* SHUFFLE */
-
 function shuffle(array) {
-
     const result = [...array];
-
     for (let i = result.length - 1; i > 0; i--) {
-
         const j = Math.floor(Math.random() * (i + 1));
-
         [result[i], result[j]] = [result[j], result[i]];
-
     }
-
     return result;
-
 }
-
 
 /* TIMER */
-
 function startTimer() {
-
     if (started) return;
-
     started = true;
-
     timerInterval = setInterval(() => {
-
         seconds++;
-
-        const min = String(Math.floor(seconds / 60)).padStart(2,"0");
-        const sec = String(seconds % 60).padStart(2,"0");
-
+        const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+        const sec = String(seconds % 60).padStart(2, "0");
         timerDisplay.textContent = min + ":" + sec;
-
-    },1000);
-
+    }, 1000);
 }
 
-
-/* CREATE GAME */
-
+/* START / RESET GAME */
 function startGame() {
-
     clearInterval(timerInterval);
 
     found = [];
@@ -631,163 +1012,200 @@ function startGame() {
 
     document.getElementById("winScreen").style.display = "none";
 
-    activeDifferences = shuffle(
-        [0,1,2,3,4,5,6]
-    ).slice(0,level);
+    const sceneData = SCENES[currentSceneKey];
+    const allIndices = sceneData.differences.map((_, idx) => idx);
+    activeDifferences = shuffle(allIndices).slice(0, level);
 
     foundDisplay.textContent = "0/" + level;
     leftDisplay.textContent = level;
     timerDisplay.textContent = "00:00";
 
-    message.textContent = "Find the hidden differences!";
+    message.classList.remove("warn");
+    message.textContent = `Find ${level} hidden differences in ${sceneData.title}!`;
 
-    pictureA.innerHTML = createGarden([]);
-
-    pictureB.innerHTML = createGarden(activeDifferences);
+    pictureA.innerHTML = sceneData.render([]);
+    pictureB.innerHTML = sceneData.render(activeDifferences);
 
     addHotspots();
-
 }
 
-
 /* ADD TOUCH HOTSPOTS */
-
 function addHotspots() {
+    const sceneData = SCENES[currentSceneKey];
 
-    [pictureA,pictureB].forEach((scene,side) => {
-
+    [pictureA, pictureB].forEach(scene => {
         activeDifferences.forEach(index => {
-
-            const position = differencePositions[index];
-
+            const position = sceneData.differences[index];
             const button = document.createElement("button");
 
             button.type = "button";
-
+            button.dataset.diffIndex = index;
             button.style.left = position.x + "%";
             button.style.top = position.y + "%";
+            button.setAttribute("aria-label", "Find a difference near " + position.name);
 
-            button.setAttribute(
-                "aria-label",
-                "Find a difference near " + position.name
-            );
-
-            button.addEventListener("click",() => {
-                findDifference(index,button);
+            button.addEventListener("click", (e) => {
+                e.stopPropagation();
+                findDifference(index);
             });
 
             scene.appendChild(button);
-
         });
-
     });
-
 }
 
+/* HANDLE WRONG TAPS ON SCENE */
+function handleWrongTap(sceneEl, event) {
+    if (finished) return;
+    if (event.target.tagName === "BUTTON") return;
+
+    startTimer();
+    wrongTaps++;
+    SoundFX.playWrong();
+
+    const rect = sceneEl.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+    const mark = document.createElement("span");
+    mark.className = "wrong-mark";
+    mark.textContent = "✖";
+    mark.style.left = x + "%";
+    mark.style.top = y + "%";
+    sceneEl.appendChild(mark);
+
+    setTimeout(() => mark.remove(), 650);
+
+    message.classList.add("warn");
+    message.textContent = "Oops! Look closely and try again! 👀";
+}
+
+pictureA.addEventListener("click", (e) => handleWrongTap(pictureA, e));
+pictureB.addEventListener("click", (e) => handleWrongTap(pictureB, e));
 
 /* FIND DIFFERENCE */
-
-function findDifference(index,button) {
-
+function findDifference(index) {
     if (finished || found.includes(index)) return;
 
     startTimer();
-
     found.push(index);
+    SoundFX.playFound();
 
-    document.querySelectorAll(
-        `.scene button[aria-label="Find a difference near ${differencePositions[index].name}"]`
-    ).forEach(btn => {
+    const diffName = SCENES[currentSceneKey].differences[index].name;
+
+    document.querySelectorAll(`.scene button[data-diff-index="${index}"]`).forEach(btn => {
+        btn.classList.remove("hint-pulse");
         btn.classList.add("found");
         btn.disabled = true;
     });
 
     foundDisplay.textContent = found.length + "/" + level;
-
     leftDisplay.textContent = level - found.length;
 
-    message.textContent =
-        "Brilliant! You found the " +
-        differencePositions[index].name + "! 🌟";
+    message.classList.remove("warn");
+    message.textContent = `Brilliant! You found the ${diffName}! 🌟`;
 
     if (found.length === level) {
-
         finishGame();
-
     }
-
 }
 
+/* HINT BUTTON */
+document.getElementById("hintBtn").addEventListener("click", () => {
+    if (finished) return;
+    const remaining = activeDifferences.filter(idx => !found.includes(idx));
+    if (remaining.length === 0) return;
 
-/* FINISH */
+    startTimer();
+    SoundFX.playHint();
 
+    const hintIdx = remaining[0];
+    const diffName = SCENES[currentSceneKey].differences[hintIdx].name;
+
+    document.querySelectorAll(`.scene button[data-diff-index="${hintIdx}"]`).forEach(btn => {
+        btn.classList.add("hint-pulse");
+    });
+
+    message.classList.remove("warn");
+    message.textContent = `Hint: Look closely around the ${diffName}! 💡`;
+});
+
+/* FINISH GAME */
 function finishGame() {
-
     finished = true;
-
     clearInterval(timerInterval);
+    SoundFX.playWin();
 
     let stars = 1;
-
     if (wrongTaps <= 2) stars = 3;
     else if (wrongTaps <= 5) stars = 2;
 
-    document.getElementById("winStars").textContent =
-        "⭐".repeat(stars);
-
+    document.getElementById("winStars").textContent = "⭐".repeat(stars);
     document.getElementById("winMessage").textContent =
-        "You found all " + level +
-        " differences in " + timerDisplay.textContent +
-        "! Amazing observation skills!";
+        `You found all ${level} differences in ${SCENES[currentSceneKey].title} in ${timerDisplay.textContent}! Amazing observation skills!`;
 
     document.getElementById("winScreen").style.display = "flex";
-
     message.textContent = "You are a Super Detective! 🏆";
-
 }
 
+/* SCENE SELECTOR */
+function selectScene(sceneKey) {
+    currentSceneKey = sceneKey;
+    document.querySelectorAll(".scene-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.scene === sceneKey);
+    });
+    startGame();
+}
+
+document.querySelectorAll(".scene-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        SoundFX.playClick();
+        selectScene(button.dataset.scene);
+    });
+});
 
 /* LEVEL BUTTONS */
-
 document.querySelectorAll(".level-btn").forEach(button => {
-
-    button.addEventListener("click",() => {
-
-        document.querySelectorAll(".level-btn").forEach(btn => {
-            btn.classList.remove("active");
-        });
-
+    button.addEventListener("click", () => {
+        SoundFX.playClick();
+        document.querySelectorAll(".level-btn").forEach(btn => btn.classList.remove("active"));
         button.classList.add("active");
-
         level = Number(button.dataset.level);
-
         startGame();
-
     });
-
 });
 
+/* SOUND TOGGLE */
+soundToggle.addEventListener("click", () => {
+    const isOn = SoundFX.toggle();
+    soundToggle.textContent = isOn ? "🔊 Sound On" : "🔇 Sound Off";
+    soundToggle.classList.toggle("muted", !isOn);
+});
 
-/* RESTART */
+/* ACTION BUTTONS */
+document.getElementById("restartBtn").addEventListener("click", () => {
+    SoundFX.playClick();
+    startGame();
+});
 
-document.getElementById("restartBtn")
-.addEventListener("click",startGame);
+document.getElementById("playAgain").addEventListener("click", () => {
+    SoundFX.playClick();
+    startGame();
+});
 
-document.getElementById("playAgain")
-.addEventListener("click",startGame);
+document.getElementById("nextPictureBtn").addEventListener("click", () => {
+    SoundFX.playClick();
+    const nextIdx = (SCENE_KEYS.indexOf(currentSceneKey) + 1) % SCENE_KEYS.length;
+    selectScene(SCENE_KEYS[nextIdx]);
+});
 
-document.getElementById("closeWin")
-.addEventListener("click",() => {
-
+document.getElementById("closeWin").addEventListener("click", () => {
+    SoundFX.playClick();
     document.getElementById("winScreen").style.display = "none";
-
 });
 
-
-/* START */
-
+/* INIT */
 startGame();
-
 </script>
 
 </body>
