@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17143F">
 
 <title>Pattern Detective | Kids Fun World</title>
 
@@ -12,7 +13,7 @@
     --mint:#62DCC5;
     --yellow:#FFD166;
     --dark:#17143F;
-    --pink:#FF83B5;
+    --pink:#FF7B9C;
 }
 
 * {
@@ -48,33 +49,54 @@ header {
     color:var(--yellow);
 }
 
-.home-btn {
+.header-actions {
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.home-btn, .sound-btn {
     color:white;
     text-decoration:none;
     background:rgba(255,255,255,.13);
-    padding:11px 17px;
+    border:1px solid rgba(255,255,255,.18);
+    padding:10px 15px;
     border-radius:25px;
     font-weight:bold;
+    font-size:14px;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease;
+}
+
+.sound-btn.muted {
+    opacity:.65;
+    background:rgba(255,123,156,.2);
+}
+
+.home-btn:hover, .sound-btn:hover {
+    background:rgba(255,255,255,.22);
+    transform:translateY(-1px);
 }
 
 .container {
-    width:min(100% - 28px,800px);
+    width:min(100% - 28px,820px);
     margin:auto;
     padding-bottom:35px;
 }
 
 .hero {
     text-align:center;
-    padding:22px 10px;
+    padding:18px 10px;
 }
 
 .hero-icon {
-    font-size:55px;
+    font-size:52px;
 }
 
 h1 {
     font-size:clamp(29px,5vw,44px);
-    margin:10px 0;
+    margin:8px 0;
 }
 
 h1 span {
@@ -88,8 +110,8 @@ h1 span {
 }
 
 .panel {
-    margin:20px 0;
-    padding:17px;
+    margin:16px 0;
+    padding:16px;
     border-radius:20px;
     background:rgba(255,255,255,.09);
     border:1px solid rgba(255,255,255,.12);
@@ -97,37 +119,57 @@ h1 span {
 }
 
 .panel h3 {
-    margin-bottom:13px;
+    margin-bottom:12px;
+    font-size:16px;
+    color:#EFEBFD;
 }
 
-.levels {
+.levels, .themes {
     display:flex;
     justify-content:center;
     flex-wrap:wrap;
-    gap:10px;
+    gap:9px;
 }
 
-.level-btn {
+button {
+    font-family:inherit;
+}
+
+.level-btn, .theme-btn {
     border:1px solid rgba(255,255,255,.2);
     background:rgba(255,255,255,.1);
     color:white;
-    padding:11px 18px;
+    padding:10px 16px;
     border-radius:25px;
     font-weight:bold;
+    font-size:14px;
     cursor:pointer;
-    min-height:44px;
+    min-height:42px;
+    transition:transform .15s ease, background .2s ease;
+}
+
+.level-btn:hover, .theme-btn:hover {
+    transform:translateY(-1px);
+    background:rgba(255,255,255,.18);
 }
 
 .level-btn.active {
     background:var(--mint);
     color:var(--dark);
+    border-color:var(--mint);
+}
+
+.theme-btn.active {
+    background:var(--yellow);
+    color:var(--dark);
+    border-color:var(--yellow);
 }
 
 .stats {
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:10px;
-    margin:18px 0;
+    margin:16px 0;
 }
 
 .stat {
@@ -141,6 +183,7 @@ h1 span {
     font-size:11px;
     color:#D4CFF0;
     margin-bottom:6px;
+    letter-spacing:.5px;
 }
 
 .stat-value {
@@ -149,24 +192,39 @@ h1 span {
     color:var(--yellow);
 }
 
+.progress-track {
+    height:9px;
+    background:rgba(255,255,255,.15);
+    border-radius:20px;
+    overflow:hidden;
+    margin:14px 0;
+}
+
+.progress-bar {
+    width:0%;
+    height:100%;
+    background:var(--mint);
+    transition:width .3s;
+}
+
 .question-box {
     background:rgba(255,255,255,.09);
     border:1px solid rgba(255,255,255,.14);
     border-radius:22px;
-    padding:20px 12px;
+    padding:20px 14px;
     text-align:center;
-    margin-top:20px;
+    margin-top:16px;
 }
 
 .question-box h2 {
     font-size:clamp(19px,4vw,25px);
-    margin-bottom:10px;
+    margin-bottom:8px;
 }
 
 .question-box p {
     color:#D7D0F5;
     font-size:14px;
-    margin-bottom:20px;
+    margin-bottom:18px;
 }
 
 .sequence {
@@ -175,19 +233,20 @@ h1 span {
     align-items:center;
     flex-wrap:wrap;
     gap:9px;
-    margin:15px auto 25px;
+    margin:14px auto 24px;
 }
 
 .sequence-item {
-    width:clamp(48px,10vw,75px);
-    height:clamp(48px,10vw,75px);
+    width:clamp(48px,10vw,74px);
+    height:clamp(48px,10vw,74px);
     border-radius:15px;
     background:white;
     display:flex;
     justify-content:center;
     align-items:center;
-    font-size:clamp(25px,5vw,39px);
-    box-shadow:0 4px 10px rgba(0,0,0,.15);
+    font-size:clamp(24px,4.5vw,38px);
+    box-shadow:0 4px 10px rgba(0,0,0,.18);
+    transition:transform .25s ease, background .25s ease;
 }
 
 .sequence-item.missing {
@@ -197,8 +256,21 @@ h1 span {
     font-weight:bold;
 }
 
+.sequence-item.revealed {
+    background:#D8FFF1;
+    border:3px solid var(--mint);
+    color:#17143F;
+    animation:popReveal .35s ease-out;
+}
+
+@keyframes popReveal {
+    0% { transform:scale(.7); }
+    65% { transform:scale(1.12); }
+    100% { transform:scale(1); }
+}
+
 .options-title {
-    margin:20px 0 12px;
+    margin:18px 0 12px;
     font-weight:bold;
 }
 
@@ -215,9 +287,15 @@ h1 span {
     border-radius:17px;
     background:rgba(255,255,255,.13);
     color:white;
-    font-size:clamp(25px,5vw,40px);
+    font-size:clamp(24px,4.5vw,38px);
     cursor:pointer;
     touch-action:manipulation;
+    transition:transform .15s ease, background .2s ease, opacity .2s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+    background:rgba(255,255,255,.22);
+    transform:translateY(-2px);
 }
 
 .option-btn:active {
@@ -226,17 +304,30 @@ h1 span {
 
 .option-btn:disabled {
     cursor:default;
-    opacity:.8;
+}
+
+.option-btn.eliminated {
+    opacity:.22;
+    transform:scale(.9);
+    pointer-events:none;
 }
 
 .option-btn.correct {
     background:#176C55;
     border-color:var(--mint);
+    box-shadow:0 0 14px rgba(98,220,197,.5);
 }
 
 .option-btn.wrong {
     background:#853B58;
     border-color:var(--pink);
+    animation:shake .35s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform:translateX(0); }
+    25% { transform:translateX(-5px); }
+    75% { transform:translateX(5px); }
 }
 
 .message {
@@ -244,8 +335,13 @@ h1 span {
     text-align:center;
     color:var(--mint);
     font-weight:bold;
-    margin:20px 0;
+    margin:18px 0 6px;
     line-height:1.5;
+    font-size:16px;
+}
+
+.message.warn {
+    color:var(--pink);
 }
 
 .actions {
@@ -257,32 +353,27 @@ h1 span {
     border:0;
     background:var(--yellow);
     color:#30224E;
-    padding:13px 24px;
+    padding:12px 22px;
     border-radius:25px;
     font-size:14px;
     font-weight:900;
     cursor:pointer;
     margin:5px;
     min-height:46px;
+    transition:transform .15s ease;
+}
+
+.action-btn:hover {
+    transform:translateY(-2px);
 }
 
 .action-btn.secondary {
     background:var(--mint);
 }
 
-.progress-track {
-    height:9px;
+.action-btn.ghost {
     background:rgba(255,255,255,.15);
-    border-radius:20px;
-    overflow:hidden;
-    margin:15px 0;
-}
-
-.progress-bar {
-    width:0%;
-    height:100%;
-    background:var(--mint);
-    transition:width .3s;
+    color:white;
 }
 
 .win-screen {
@@ -297,12 +388,19 @@ h1 span {
 }
 
 .win-box {
-    width:min(100%,390px);
-    padding:30px 20px;
+    width:min(100%,400px);
+    padding:30px 22px;
     border-radius:25px;
     text-align:center;
     background:linear-gradient(145deg,#493B9B,#24184F);
     border:2px solid rgba(255,255,255,.2);
+    box-shadow:0 20px 55px rgba(0,0,0,.45);
+    animation:pop .35s ease;
+}
+
+@keyframes pop {
+    from { transform:scale(.75); opacity:0; }
+    to { transform:scale(1); opacity:1; }
 }
 
 .win-emoji {
@@ -320,8 +418,8 @@ h1 span {
 }
 
 .win-stars {
-    font-size:32px;
-    margin-bottom:15px;
+    font-size:34px;
+    margin-bottom:14px;
 }
 
 footer {
@@ -337,7 +435,7 @@ footer span {
 
 @media(max-width:420px) {
     .question-box {
-        padding:17px 8px;
+        padding:16px 8px;
     }
 
     .sequence {
@@ -353,6 +451,7 @@ footer span {
     *,
     *::before,
     *::after {
+        animation-duration:.01ms!important;
         transition-duration:.01ms!important;
     }
 }
@@ -363,16 +462,17 @@ footer span {
 
 <header>
     <div class="logo">KIDS <span>FUN</span> WORLD</div>
-    <a href="brain-galaxy.html" class="home-btn">← Brain Galaxy</a>
+    <div class="header-actions">
+        <button class="sound-btn" id="soundBtn" aria-label="Toggle sound effects">🔊 Sound On</button>
+        <a href="brain-galaxy.html" class="home-btn">← Brain Galaxy</a>
+    </div>
 </header>
 
 <main class="container">
 
 <section class="hero">
     <div class="hero-icon">🔮</div>
-
     <h1>Pattern <span>Detective</span></h1>
-
     <p class="subtitle">
         Welcome, little detective! Observe the pictures,
         discover the hidden pattern and find what comes next!
@@ -380,27 +480,25 @@ footer span {
 </section>
 
 <section class="panel">
-
-    <h3>Choose Your Challenge</h3>
-
-    <div class="levels">
-        <button class="level-btn active" data-level="easy">
-            ⭐ Easy
-        </button>
-
-        <button class="level-btn" data-level="medium">
-            ⭐⭐ Medium
-        </button>
-
-        <button class="level-btn" data-level="advanced">
-            ⭐⭐⭐ Advanced
-        </button>
+    <h3>1. Pick a Theme</h3>
+    <div class="themes" id="themeSelector">
+        <button class="theme-btn active" data-theme="all">🎲 Mix All</button>
+        <button class="theme-btn" data-theme="animals">🐾 Animals</button>
+        <button class="theme-btn" data-theme="food">🍓 Yummy</button>
+        <button class="theme-btn" data-theme="adventure">🚀 Adventure &amp; Shapes</button>
     </div>
+</section>
 
+<section class="panel">
+    <h3>2. Choose Your Challenge</h3>
+    <div class="levels">
+        <button class="level-btn active" data-level="easy">⭐ Easy</button>
+        <button class="level-btn" data-level="medium">⭐⭐ Medium</button>
+        <button class="level-btn" data-level="advanced">⭐⭐⭐ Advanced</button>
+    </div>
 </section>
 
 <section class="stats">
-
     <div class="stat">
         <div class="stat-label">QUESTION</div>
         <div class="stat-value" id="questionNumber">1/10</div>
@@ -415,7 +513,6 @@ footer span {
         <div class="stat-label">TIME</div>
         <div class="stat-value" id="timer">00:00</div>
     </div>
-
 </section>
 
 <div class="progress-track">
@@ -423,31 +520,20 @@ footer span {
 </div>
 
 <section class="question-box">
-
     <h2>What Comes Next?</h2>
-
     <p>Look carefully at the sequence below.</p>
 
     <div class="sequence" id="sequence"></div>
 
-    <div class="options-title">
-        Choose the correct answer
-    </div>
-
+    <div class="options-title">Choose the correct answer</div>
     <div class="options" id="options"></div>
 
-    <div class="message" id="message">
-        You can do it, little detective!
-    </div>
-
+    <div class="message" id="message">You can do it, little detective!</div>
 </section>
 
 <div class="actions">
-
-    <button class="action-btn" id="restartBtn">
-        🔄 Restart Game
-    </button>
-
+    <button class="action-btn secondary" id="hintBtn">💡 Hint</button>
+    <button class="action-btn" id="restartBtn">🔄 Restart Game</button>
 </div>
 
 </main>
@@ -456,237 +542,176 @@ footer span {
     <span>KIDS FUN WORLD</span> — Every Play Opens a New World.
 </footer>
 
-
 <div class="win-screen" id="winScreen">
-
     <div class="win-box">
-
         <div class="win-emoji">🏆</div>
-
         <h2>Super Detective!</h2>
-
         <div class="win-stars" id="winStars">⭐⭐⭐</div>
-
         <p id="winMessage"></p>
-
-        <button class="action-btn" id="playAgain">
-            Play Again 🚀
-        </button>
-
+        <button class="action-btn" id="nextThemeBtn">Next Theme ➡️</button>
+        <button class="action-btn secondary" id="playAgain">Play Again 🔄</button>
         <br>
-
-        <button class="action-btn secondary" id="closeWin">
-            Close
-        </button>
-
+        <button class="action-btn ghost" id="closeWin">Close</button>
     </div>
-
 </div>
 
-
 <script>
+/* =====================================
+   WEB AUDIO SOUND EFFECTS ENGINE
+===================================== */
+const SoundFX = (() => {
+    let ctx = null;
+    let enabled = true;
 
-/* ORIGINAL GAME QUESTION BANK */
-
-const questionBank = {
-
-easy: [
-
-    {
-        sequence:["🔴","🔵","🔴","🔵","🔴"],
-        answer:"🔵",
-        choices:["🔵","🟢","🟡","🟣"]
-    },
-
-    {
-        sequence:["⭐","🌙","⭐","🌙","⭐"],
-        answer:"🌙",
-        choices:["☀️","🌙","⭐","❤️"]
-    },
-
-    {
-        sequence:["🍎","🍌","🍎","🍌","🍎"],
-        answer:"🍌",
-        choices:["🍇","🍎","🍌","🍊"]
-    },
-
-    {
-        sequence:["🐱","🐶","🐱","🐶","🐱"],
-        answer:"🐶",
-        choices:["🐰","🐱","🐶","🦁"]
-    },
-
-    {
-        sequence:["🟢","🟢","🟡","🟢","🟢"],
-        answer:"🟡",
-        choices:["🔴","🟡","🔵","🟢"]
-    },
-
-    {
-        sequence:["🚗","🚕","🚗","🚕","🚗"],
-        answer:"🚕",
-        choices:["🚕","🚲","🚀","🚌"]
-    },
-
-    {
-        sequence:["🌸","🌼","🌸","🌼","🌸"],
-        answer:"🌼",
-        choices:["🌷","🌸","🌼","🌻"]
-    },
-
-    {
-        sequence:["🐟","🐠","🐟","🐠","🐟"],
-        answer:"🐠",
-        choices:["🐬","🐟","🦀","🐠"]
-    },
-
-    {
-        sequence:["🍓","🍓","🍋","🍓","🍓"],
-        answer:"🍋",
-        choices:["🍊","🍓","🍉","🍋"]
-    },
-
-    {
-        sequence:["🔺","🔵","🔺","🔵","🔺"],
-        answer:"🔵",
-        choices:["🟩","🔺","🔵","⭐"]
+    function getCtx() {
+        if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") {
+            ctx.resume();
+        }
+        return ctx;
     }
 
+    function playTone(freq, duration, type = "sine", startTime = 0, volume = 0.16, slideTo = null) {
+        if (!enabled) return;
+        const audio = getCtx();
+        if (!audio) return;
+
+        const now = audio.currentTime + startTime;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+        }
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audio.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+    }
+
+    return {
+        toggle() {
+            enabled = !enabled;
+            if (enabled) this.playClick();
+            return enabled;
+        },
+        playClick() {
+            playTone(520, 0.07, "triangle", 0, 0.12, 680);
+        },
+        playCorrect() {
+            playTone(523.25, 0.11, "sine", 0, 0.17);
+            playTone(659.25, 0.11, "sine", 0.08, 0.17);
+            playTone(783.99, 0.22, "triangle", 0.16, 0.19);
+        },
+        playWrong() {
+            playTone(240, 0.18, "sawtooth", 0, 0.07, 150);
+        },
+        playHint() {
+            playTone(740, 0.1, "sine", 0, 0.12);
+            playTone(987.77, 0.18, "sine", 0.1, 0.14);
+        },
+        playWin() {
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((n, i) => {
+                playTone(n, i === 3 ? 0.45 : 0.15, "triangle", i * 0.11, 0.2);
+            });
+        }
+    };
+})();
+
+
+/* =====================================
+   EXPANDED QUESTION BANK (48 PATTERNS)
+===================================== */
+const questionBank = {
+easy: [
+    /* Animals */
+    { theme:"animals", sequence:["🐱","🐶","🐱","🐶","🐱"], answer:"🐶", choices:["🐰","🐱","🐶","🦁"] },
+    { theme:"animals", sequence:["🐟","🐠","🐟","🐠","🐟"], answer:"🐠", choices:["🐬","🐟","🦀","🐠"] },
+    { theme:"animals", sequence:["🐸","🐢","🐸","🐢","🐸"], answer:"🐢", choices:["🐢","🐊","🐸","🐳"] },
+    { theme:"animals", sequence:["🦋","🐝","🦋","🐝","🦋"], answer:"🐝", choices:["🐞","🐝","🦋","🐛"] },
+    { theme:"animals", sequence:["🐼","🐨","🐼","🐨","🐼"], answer:"🐨", choices:["🐻","🐨","🐼","🦊"] },
+    { theme:"animals", sequence:["🦕","🦖","🦕","🦖","🦕"], answer:"🦖", choices:["🦖","🦕","🐊","🐢"] },
+
+    /* Food */
+    { theme:"food", sequence:["🍎","🍌","🍎","🍌","🍎"], answer:"🍌", choices:["🍇","🍎","🍌","🍊"] },
+    { theme:"food", sequence:["🍓","🍓","🍋","🍓","🍓"], answer:"🍋", choices:["🍊","🍓","🍉","🍋"] },
+    { theme:"food", sequence:["🍕","🍔","🍕","🍔","🍕"], answer:"🍔", choices:["🍟","🍔","🍕","🌮"] },
+    { theme:"food", sequence:["🍩","🍪","🍩","🍪","🍩"], answer:"🍪", choices:["🧁","🍪","🍩","🍰"] },
+    { theme:"food", sequence:["🍦","🍭","🍦","🍭","🍦"], answer:"🍭", choices:["🍭","🍬","🍦","🍫"] },
+
+    /* Adventure & Shapes */
+    { theme:"adventure", sequence:["🔴","🔵","🔴","🔵","🔴"], answer:"🔵", choices:["🔵","🟢","🟡","🟣"] },
+    { theme:"adventure", sequence:["⭐","🌙","⭐","🌙","⭐"], answer:"🌙", choices:["☀️","🌙","⭐","❤️"] },
+    { theme:"adventure", sequence:["🟢","🟢","🟡","🟢","🟢"], answer:"🟡", choices:["🔴","🟡","🔵","🟢"] },
+    { theme:"adventure", sequence:["🚗","🚕","🚗","🚕","🚗"], answer:"🚕", choices:["🚕","🚲","🚀","🚌"] },
+    { theme:"adventure", sequence:["🌸","🌼","🌸","🌼","🌸"], answer:"🌼", choices:["🌷","🌸","🌼","🌻"] },
+    { theme:"adventure", sequence:["🔺","🔵","🔺","🔵","🔺"], answer:"🔵", choices:["🟩","🔺","🔵","⭐"] }
 ],
 
 medium: [
+    /* Animals */
+    { theme:"animals", sequence:["🐱","🐶","🐰","🐱","🐶"], answer:"🐰", choices:["🐱","🦁","🐶","🐰"] },
+    { theme:"animals", sequence:["🐙","🦀","🐳","🐙","🦀"], answer:"🐳", choices:["🐠","🐳","🦀","🐙"] },
+    { theme:"animals", sequence:["🦁","🦁","🐘","🦁","🦁"], answer:"🐘", choices:["🦒","🐘","🦁","🦓"] },
+    { theme:"animals", sequence:["🐧","🦉","🦜","🐧","🦉"], answer:"🦜", choices:["🦜","🦆","🐧","🦉"] },
+    { theme:"animals", sequence:["🐝","🦋","🐞","🐝","🦋"], answer:"🐞", choices:["🐛","🐞","🦋","🐝"] },
 
-    {
-        sequence:["🔴","🔵","🟢","🔴","🔵"],
-        answer:"🟢",
-        choices:["🟡","🔴","🟢","🔵"]
-    },
+    /* Food */
+    { theme:"food", sequence:["🍎","🍌","🍇","🍎","🍌"], answer:"🍇", choices:["🍊","🍇","🍌","🍎"] },
+    { theme:"food", sequence:["🍉","🍉","🍒","🍉","🍉"], answer:"🍒", choices:["🍓","🍒","🍉","🍍"] },
+    { theme:"food", sequence:["🧁","🍩","🍦","🧁","🍩"], answer:"🍦", choices:["🍪","🍦","🍩","🧁"] },
+    { theme:"food", sequence:["🍕","🍟","🍔","🍕","🍟"], answer:"🍔", choices:["🌮","🍔","🍟","🍕"] },
+    { theme:"food", sequence:["🥕","🥦","🌽","🥕","🥦"], answer:"🌽", choices:["🍅","🌽","🥦","🥕"] },
 
-    {
-        sequence:["⭐","⭐⭐","⭐⭐⭐","⭐⭐⭐⭐"],
-        answer:"⭐⭐⭐⭐⭐",
-        choices:["⭐","⭐⭐","⭐⭐⭐⭐⭐","⭐⭐⭐"]
-    },
-
-    {
-        sequence:["1️⃣","2️⃣","3️⃣","4️⃣"],
-        answer:"5️⃣",
-        choices:["6️⃣","5️⃣","3️⃣","7️⃣"]
-    },
-
-    {
-        sequence:["🐱","🐶","🐰","🐱","🐶"],
-        answer:"🐰",
-        choices:["🐱","🦁","🐶","🐰"]
-    },
-
-    {
-        sequence:["🔴","🔴","🔵","🔴","🔴"],
-        answer:"🔵",
-        choices:["🟢","🔵","🔴","🟡"]
-    },
-
-    {
-        sequence:["🌙","☀️","☀️","🌙","☀️","☀️"],
-        answer:"🌙",
-        choices:["⭐","☀️","🌙","🌍"]
-    },
-
-    {
-        sequence:["🍎","🍌","🍇","🍎","🍌"],
-        answer:"🍇",
-        choices:["🍊","🍇","🍌","🍎"]
-    },
-
-    {
-        sequence:["2️⃣","4️⃣","6️⃣","8️⃣"],
-        answer:"🔟",
-        choices:["9️⃣","🔟","1️⃣","7️⃣"]
-    },
-
-    {
-        sequence:["🔺","🔺","🔵","🔺","🔺"],
-        answer:"🔵",
-        choices:["🟡","🔵","🔺","🟢"]
-    },
-
-    {
-        sequence:["🚗","🚕","🚌","🚗","🚕"],
-        answer:"🚌",
-        choices:["🚲","🚗","🚕","🚌"]
-    }
-
+    /* Adventure & Shapes */
+    { theme:"adventure", sequence:["🔴","🔵","🟢","🔴","🔵"], answer:"🟢", choices:["🟡","🔴","🟢","🔵"] },
+    { theme:"adventure", sequence:["⭐","⭐⭐","⭐⭐⭐","⭐⭐⭐⭐"], answer:"⭐⭐⭐⭐⭐", choices:["⭐","⭐⭐","⭐⭐⭐⭐⭐","⭐⭐⭐"] },
+    { theme:"adventure", sequence:["1️⃣","2️⃣","3️⃣","4️⃣"], answer:"5️⃣", choices:["6️⃣","5️⃣","3️⃣","7️⃣"] },
+    { theme:"adventure", sequence:["🌙","☀️","☀️","🌙","☀️","☀️"], answer:"🌙", choices:["⭐","☀️","🌙","🌍"] },
+    { theme:"adventure", sequence:["2️⃣","4️⃣","6️⃣","8️⃣"], answer:"🔟", choices:["9️⃣","🔟","1️⃣","7️⃣"] },
+    { theme:"adventure", sequence:["🚗","🚕","🚌","🚗","🚕"], answer:"🚌", choices:["🚲","🚗","🚕","🚌"] }
 ],
 
 advanced: [
+    /* Animals */
+    { theme:"animals", sequence:["🐱","🐶","🐰","🦁","🐱","🐶"], answer:"🐰", choices:["🐱","🐰","🦁","🐶"] },
+    { theme:"animals", sequence:["🐠","🐠","🐙","🐙","🐠","🐠"], answer:"🐙", choices:["🐳","🐠","🐙","🦀"] },
+    { theme:"animals", sequence:["🦕","🦖","🦖","🦕","🦖","🦖"], answer:"🦕", choices:["🦖","🦕","🐢","🐊"] },
+    { theme:"animals", sequence:["🐼","🐨","🦊","🐻","🐼","🐨"], answer:"🦊", choices:["🦊","🐻","🐼","🐨"] },
+    { theme:"animals", sequence:["🦋","🐝","🐝","🦋","🐝","🐝"], answer:"🦋", choices:["🐞","🐝","🦋","🐛"] },
 
-    {
-        sequence:["1️⃣","2️⃣","4️⃣","8️⃣"],
-        answer:"1️⃣6️⃣",
-        choices:["1️⃣0️⃣","1️⃣2️⃣","1️⃣6️⃣","2️⃣0️⃣"]
-    },
+    /* Food */
+    { theme:"food", sequence:["🍎","🍌","🍇","🍊","🍎","🍌"], answer:"🍇", choices:["🍎","🍇","🍊","🍌"] },
+    { theme:"food", sequence:["🍩","🍩","🧁","🧁","🍩","🍩"], answer:"🧁", choices:["🍪","🍩","🧁","🍦"] },
+    { theme:"food", sequence:["🍓","🍒","🍒","🍓","🍒","🍒"], answer:"🍓", choices:["🍉","🍒","🍓","🍎"] },
+    { theme:"food", sequence:["🍕","🍔","🍟","🌮","🍕","🍔"], answer:"🍟", choices:["🍟","🌮","🍔","🍕"] },
+    { theme:"food", sequence:["🍦","🍭","🍬","🍪","🍦","🍭"], answer:"🍬", choices:["🍬","🍪","🍭","🍦"] },
 
-    {
-        sequence:["🔴","🟡","🟡","🔴","🟡","🟡"],
-        answer:"🔴",
-        choices:["🟢","🔵","🔴","🟡"]
-    },
-
-    {
-        sequence:["1️⃣","3️⃣","5️⃣","7️⃣"],
-        answer:"9️⃣",
-        choices:["8️⃣","9️⃣","🔟","6️⃣"]
-    },
-
-    {
-        sequence:["⭐","🌙","☀️","⭐","🌙"],
-        answer:"☀️",
-        choices:["🌙","⭐","☀️","🌍"]
-    },
-
-    {
-        sequence:["🔵","🔵","🔴","🔵","🔵","🔴"],
-        answer:"🔵",
-        choices:["🔴","🟢","🔵","🟡"]
-    },
-
-    {
-        sequence:["2️⃣","4️⃣","8️⃣","1️⃣6️⃣"],
-        answer:"3️⃣2️⃣",
-        choices:["2️⃣4️⃣","3️⃣2️⃣","1️⃣8️⃣","4️⃣0️⃣"]
-    },
-
-    {
-        sequence:["🐱","🐶","🐰","🦁","🐱","🐶"],
-        answer:"🐰",
-        choices:["🐱","🐰","🦁","🐶"]
-    },
-
-    {
-        sequence:["🔺","🔵","🟩","⭐","🔺","🔵"],
-        answer:"🟩",
-        choices:["⭐","🔺","🔵","🟩"]
-    },
-
-    {
-        sequence:["1️⃣","4️⃣","7️⃣","🔟"],
-        answer:"1️⃣3️⃣",
-        choices:["1️⃣2️⃣","1️⃣3️⃣","1️⃣4️⃣","1️⃣5️⃣"]
-    },
-
-    {
-        sequence:["🌸","🌸","🌼","🌼","🌸","🌸"],
-        answer:"🌼",
-        choices:["🌻","🌸","🌼","🌷"]
-    }
-
+    /* Adventure & Shapes */
+    { theme:"adventure", sequence:["1️⃣","2️⃣","4️⃣","8️⃣"], answer:"1️⃣6️⃣", choices:["1️⃣0️⃣","1️⃣2️⃣","1️⃣6️⃣","2️⃣0️⃣"] },
+    { theme:"adventure", sequence:["1️⃣","3️⃣","5️⃣","7️⃣"], answer:"9️⃣", choices:["8️⃣","9️⃣","🔟","6️⃣"] },
+    { theme:"adventure", sequence:["⭐","🌙","☀️","⭐","🌙"], answer:"☀️", choices:["🌙","⭐","☀️","🌍"] },
+    { theme:"adventure", sequence:["🔺","🔵","🟩","⭐","🔺","🔵"], answer:"🟩", choices:["⭐","🔺","🔵","🟩"] },
+    { theme:"adventure", sequence:["1️⃣","4️⃣","7️⃣","🔟"], answer:"1️⃣3️⃣", choices:["1️⃣2️⃣","1️⃣3️⃣","1️⃣4️⃣","1️⃣5️⃣"] }
 ]
-
 };
 
+const THEME_KEYS = ["all", "animals", "food", "adventure"];
 
 /* GAME VARIABLES */
-
+let currentTheme = "all";
 let currentLevel = "easy";
 let questions = [];
 let currentQuestion = 0;
@@ -695,59 +720,39 @@ let seconds = 0;
 let timerInterval = null;
 let started = false;
 let answered = false;
+let hintUsedOnQuestion = false;
 let gameFinished = false;
 
 const sequenceBox = document.getElementById("sequence");
 const optionsBox = document.getElementById("options");
 const message = document.getElementById("message");
+const soundBtn = document.getElementById("soundBtn");
 
 
 /* SHUFFLE */
-
 function shuffle(array) {
-
     const result = [...array];
-
     for (let i = result.length - 1; i > 0; i--) {
-
         const j = Math.floor(Math.random() * (i + 1));
-
-        [result[i],result[j]] = [result[j],result[i]];
-
+        [result[i], result[j]] = [result[j], result[i]];
     }
-
     return result;
-
 }
-
 
 /* TIMER */
-
 function startTimer() {
-
     if (started) return;
-
     started = true;
-
     timerInterval = setInterval(() => {
-
         seconds++;
-
-        const min = String(Math.floor(seconds / 60)).padStart(2,"0");
-        const sec = String(seconds % 60).padStart(2,"0");
-
-        document.getElementById("timer").textContent =
-            min + ":" + sec;
-
-    },1000);
-
+        const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+        const sec = String(seconds % 60).padStart(2, "0");
+        document.getElementById("timer").textContent = min + ":" + sec;
+    }, 1000);
 }
 
-
 /* START GAME */
-
 function startGame() {
-
     clearInterval(timerInterval);
 
     currentQuestion = 0;
@@ -755,215 +760,219 @@ function startGame() {
     seconds = 0;
     started = false;
     answered = false;
+    hintUsedOnQuestion = false;
     gameFinished = false;
 
     document.getElementById("winScreen").style.display = "none";
-
     document.getElementById("score").textContent = "0";
     document.getElementById("timer").textContent = "00:00";
 
-    questions = shuffle(questionBank[currentLevel]);
+    const levelPool = questionBank[currentLevel];
+    const filtered = currentTheme === "all"
+        ? levelPool
+        : levelPool.filter(q => q.theme === currentTheme);
 
+    questions = shuffle(filtered).slice(0, 10);
     showQuestion();
-
 }
 
-
 /* SHOW QUESTION */
-
 function showQuestion() {
-
     answered = false;
+    hintUsedOnQuestion = false;
 
     const question = questions[currentQuestion];
+    const total = questions.length;
 
     document.getElementById("questionNumber").textContent =
-        (currentQuestion + 1) + "/10";
+        (currentQuestion + 1) + "/" + total;
 
     document.getElementById("progressBar").style.width =
-        (currentQuestion / 10 * 100) + "%";
+        (currentQuestion / total * 100) + "%";
 
     sequenceBox.innerHTML = "";
 
     question.sequence.forEach(item => {
-
         const element = document.createElement("div");
-
         element.className = "sequence-item";
-
         element.textContent = item;
-
         sequenceBox.appendChild(element);
-
     });
 
     const missing = document.createElement("div");
-
     missing.className = "sequence-item missing";
-
+    missing.id = "missingSlot";
     missing.textContent = "?";
-
     sequenceBox.appendChild(missing);
 
     optionsBox.innerHTML = "";
 
     shuffle(question.choices).forEach(choice => {
-
         const button = document.createElement("button");
-
         button.className = "option-btn";
-
         button.type = "button";
-
         button.textContent = choice;
+        button.setAttribute("aria-label", "Answer " + choice);
 
-        button.setAttribute("aria-label","Answer " + choice);
-
-        button.addEventListener("click",() => {
-            checkAnswer(choice,button);
+        button.addEventListener("click", () => {
+            checkAnswer(choice, button);
         });
 
         optionsBox.appendChild(button);
-
     });
 
+    message.classList.remove("warn");
     message.textContent = "Which picture comes next?";
-
 }
 
-
 /* CHECK ANSWER */
-
-function checkAnswer(choice,button) {
-
+function checkAnswer(choice, button) {
     if (answered || gameFinished) return;
 
     startTimer();
-
     answered = true;
 
     const question = questions[currentQuestion];
-
     const buttons = optionsBox.querySelectorAll("button");
 
     buttons.forEach(btn => {
         btn.disabled = true;
-
         if (btn.textContent === question.answer) {
             btn.classList.add("correct");
         }
     });
 
+    const missingSlot = document.getElementById("missingSlot");
+    if (missingSlot) {
+        missingSlot.textContent = question.answer;
+        missingSlot.classList.remove("missing");
+        missingSlot.classList.add("revealed");
+    }
+
     if (choice === question.answer) {
-
         score += 10;
-
         document.getElementById("score").textContent = score;
-
+        message.classList.remove("warn");
         message.textContent = "Brilliant! You found the pattern! 🌟";
-
+        SoundFX.playCorrect();
     } else {
-
         button.classList.add("wrong");
-
-        message.textContent =
-            "Good try! The correct answer is " +
-            question.answer + ".";
-
+        message.classList.add("warn");
+        message.textContent = "Good try! The correct answer is " + question.answer + ".";
+        SoundFX.playWrong();
     }
 
     setTimeout(() => {
-
         currentQuestion++;
-
         if (currentQuestion < questions.length) {
-
             showQuestion();
-
         } else {
-
             finishGame();
-
         }
-
-    },1200);
-
+    }, 1200);
 }
 
+/* HINT BUTTON */
+document.getElementById("hintBtn").addEventListener("click", () => {
+    if (answered || gameFinished || hintUsedOnQuestion) return;
 
-/* FINISH GAME */
+    startTimer();
+    hintUsedOnQuestion = true;
+    SoundFX.playHint();
 
-function finishGame() {
+    const question = questions[currentQuestion];
+    const wrongBtns = [...optionsBox.querySelectorAll("button")]
+        .filter(btn => btn.textContent !== question.answer);
 
-    gameFinished = true;
-
-    clearInterval(timerInterval);
-
-    const correctAnswers = score / 10;
-
-    let stars = 1;
-
-    if (correctAnswers >= 9) stars = 3;
-    else if (correctAnswers >= 6) stars = 2;
-
-    document.getElementById("progressBar").style.width = "100%";
-
-    document.getElementById("winStars").textContent =
-        "⭐".repeat(stars);
-
-    document.getElementById("winMessage").textContent =
-        "You answered " + correctAnswers +
-        " out of 10 questions correctly! Your score is " +
-        score + " points. Time: " +
-        document.getElementById("timer").textContent +
-        ". Fantastic work!";
-
-    document.getElementById("winScreen").style.display = "flex";
-
-}
-
-
-/* DIFFICULTY */
-
-document.querySelectorAll(".level-btn").forEach(button => {
-
-    button.addEventListener("click",() => {
-
-        document.querySelectorAll(".level-btn").forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        currentLevel = button.dataset.level;
-
-        startGame();
-
+    shuffle(wrongBtns).slice(0, 2).forEach(btn => {
+        btn.classList.add("eliminated");
+        btn.disabled = true;
     });
 
+    message.classList.remove("warn");
+    message.textContent = "Hint: 2 wrong answers removed! 💡";
 });
 
+/* FINISH GAME */
+function finishGame() {
+    gameFinished = true;
+    clearInterval(timerInterval);
+    SoundFX.playWin();
 
-/* BUTTONS */
+    const total = questions.length;
+    const correctAnswers = score / 10;
+    const ratio = correctAnswers / total;
 
-document.getElementById("restartBtn")
-.addEventListener("click",startGame);
+    let stars = 1;
+    if (ratio >= 0.85) stars = 3;
+    else if (ratio >= 0.6) stars = 2;
 
-document.getElementById("playAgain")
-.addEventListener("click",startGame);
+    document.getElementById("progressBar").style.width = "100%";
+    document.getElementById("winStars").textContent = "⭐".repeat(stars);
+    document.getElementById("winMessage").textContent =
+        `You answered ${correctAnswers} out of ${total} questions correctly! Your score is ${score} points. Time: ${document.getElementById("timer").textContent}. Fantastic work!`;
 
-document.getElementById("closeWin")
-.addEventListener("click",() => {
+    document.getElementById("winScreen").style.display = "flex";
+}
 
+/* THEME SELECTOR */
+function selectTheme(themeKey) {
+    currentTheme = themeKey;
+    document.querySelectorAll(".theme-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.theme === themeKey);
+    });
+    startGame();
+}
+
+document.querySelectorAll(".theme-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        SoundFX.playClick();
+        selectTheme(button.dataset.theme);
+    });
+});
+
+/* DIFFICULTY */
+document.querySelectorAll(".level-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        SoundFX.playClick();
+        document.querySelectorAll(".level-btn").forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+        currentLevel = button.dataset.level;
+        startGame();
+    });
+});
+
+/* SOUND TOGGLE */
+soundBtn.addEventListener("click", () => {
+    const isOn = SoundFX.toggle();
+    soundBtn.textContent = isOn ? "🔊 Sound On" : "🔇 Sound Off";
+    soundBtn.classList.toggle("muted", !isOn);
+});
+
+/* ACTION BUTTONS */
+document.getElementById("restartBtn").addEventListener("click", () => {
+    SoundFX.playClick();
+    startGame();
+});
+
+document.getElementById("playAgain").addEventListener("click", () => {
+    SoundFX.playClick();
+    startGame();
+});
+
+document.getElementById("nextThemeBtn").addEventListener("click", () => {
+    SoundFX.playClick();
+    const nextIdx = (THEME_KEYS.indexOf(currentTheme) + 1) % THEME_KEYS.length;
+    selectTheme(THEME_KEYS[nextIdx]);
+});
+
+document.getElementById("closeWin").addEventListener("click", () => {
+    SoundFX.playClick();
     document.getElementById("winScreen").style.display = "none";
-
 });
-
 
 /* START */
-
 startGame();
-
 </script>
 
 </body>
