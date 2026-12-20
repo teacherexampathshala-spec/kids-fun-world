@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Find the Difference | Kids Fun World</title>
+
+<style>
+:root {
+    --purple:#8067E8;
+    --mint:#62DCC5;
+    --yellow:#FFD166;
+    --dark:#17143F;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    min-height:100vh;
+    font-family:'Trebuchet MS',Arial,sans-serif;
+    color:white;
+    background:
+        radial-gradient(circle at 10% 10%,#493B9B,transparent 35%),
+        radial-gradient(circle at 90% 80%,#542B85,transparent 35%),
+        linear-gradient(145deg,#100D32,#21144E,#10102E);
+}
+
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:17px clamp(15px,4vw,50px);
+}
+
+.logo {
+    font-size:clamp(17px,3vw,24px);
+    font-weight:900;
+}
+
+.logo span {
+    color:var(--yellow);
+}
+
+.home-btn {
+    color:white;
+    text-decoration:none;
+    background:rgba(255,255,255,.13);
+    padding:11px 17px;
+    border-radius:25px;
+    font-weight:bold;
+}
+
+.container {
+    width:min(100% - 28px,900px);
+    margin:auto;
+    padding-bottom:35px;
+}
+
+.hero {
+    text-align:center;
+    padding:22px 10px;
+}
+
+.hero-icon {
+    font-size:55px;
+}
+
+h1 {
+    font-size:clamp(29px,5vw,44px);
+    margin:10px 0;
+}
+
+h1 span {
+    color:var(--yellow);
+}
+
+.subtitle {
+    color:#D7D0F5;
+    line-height:1.6;
+    font-size:15px;
+}
+
+.panel {
+    margin:20px 0;
+    padding:17px;
+    border-radius:20px;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.12);
+    text-align:center;
+}
+
+.panel h3 {
+    margin-bottom:13px;
+}
+
+.levels {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.level-btn {
+    border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.1);
+    color:white;
+    padding:11px 18px;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+    min-height:44px;
+}
+
+.level-btn.active {
+    background:var(--mint);
+    color:var(--dark);
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin:18px 0;
+}
+
+.stat {
+    background:rgba(255,255,255,.1);
+    padding:13px 5px;
+    border-radius:16px;
+    text-align:center;
+}
+
+.stat-label {
+    font-size:11px;
+    color:#D4CFF0;
+    margin-bottom:6px;
+}
+
+.stat-value {
+    font-size:21px;
+    font-weight:bold;
+    color:var(--yellow);
+}
+
+.instructions {
+    text-align:center;
+    color:#E2DDF8;
+    font-size:14px;
+    line-height:1.6;
+    margin:15px 0;
+}
+
+.picture-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+}
+
+.picture-box {
+    min-width:0;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:16px;
+    padding:9px;
+    text-align:center;
+}
+
+.picture-box h3 {
+    font-size:15px;
+    margin:5px 0 10px;
+}
+
+.scene {
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    overflow:hidden;
+    border-radius:11px;
+    background:#B8E7FF;
+}
+
+.scene svg {
+    display:block;
+    width:100%;
+    height:100%;
+}
+
+.scene button {
+    position:absolute;
+    width:16%;
+    height:16%;
+    transform:translate(-50%,-50%);
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    cursor:pointer;
+    touch-action:manipulation;
+}
+
+.scene button:focus-visible {
+    outline:3px solid white;
+}
+
+.scene button.found {
+    border:4px solid #20D8A4;
+    background:rgba(32,216,164,.25);
+    box-shadow:0 0 12px #20D8A4;
+}
+
+.message {
+    min-height:28px;
+    text-align:center;
+    color:var(--mint);
+    font-weight:bold;
+    margin:18px 0;
+}
+
+.actions {
+    text-align:center;
+    margin:20px 0;
+}
+
+.action-btn {
+    border:0;
+    background:var(--yellow);
+    color:#30224E;
+    padding:13px 24px;
+    border-radius:25px;
+    font-size:14px;
+    font-weight:900;
+    cursor:pointer;
+    margin:5px;
+    min-height:46px;
+}
+
+.action-btn.secondary {
+    background:var(--mint);
+}
+
+.win-screen {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:10;
+    background:rgba(12,8,35,.9);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.win-box {
+    width:min(100%,390px);
+    padding:30px 20px;
+    border-radius:25px;
+    text-align:center;
+    background:linear-gradient(145deg,#493B9B,#24184F);
+    border:2px solid rgba(255,255,255,.2);
+}
+
+.win-emoji {
+    font-size:60px;
+}
+
+.win-box h2 {
+    margin:12px 0;
+}
+
+.win-box p {
+    color:#E0DAF8;
+    line-height:1.7;
+    margin-bottom:15px;
+}
+
+.win-stars {
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+footer {
+    text-align:center;
+    color:#C6C1E9;
+    font-size:13px;
+    padding:20px;
+}
+
+footer span {
+    color:var(--mint);
+}
+
+@media(max-width:480px) {
+    .picture-grid {
+        gap:7px;
+    }
+
+    .picture-box {
+        padding:5px;
+    }
+
+    .picture-box h3 {
+        font-size:12px;
+    }
+
+    .scene button {
+        width:20%;
+        height:20%;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration:.01ms!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">KIDS <span>FUN</span> WORLD</div>
+    <a href="brain-galaxy.html" class="home-btn">← Brain Galaxy</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <div class="hero-icon">🔍</div>
+    <h1>Find the <span>Difference</span></h1>
+    <p class="subtitle">
+        Two pictures look almost the same!
+        Look carefully and discover what has changed.
+    </p>
+</section>
+
+<section class="panel">
+    <h3>Choose Your Challenge</h3>
+
+    <div class="levels">
+        <button class="level-btn active" data-level="3">⭐ Easy</button>
+        <button class="level-btn" data-level="5">⭐⭐ Medium</button>
+        <button class="level-btn" data-level="7">⭐⭐⭐ Advanced</button>
+    </div>
+</section>
+
+<section class="stats">
+
+    <div class="stat">
+        <div class="stat-label">FOUND</div>
+        <div class="stat-value" id="found">0/3</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">LEFT</div>
+        <div class="stat-value" id="left">3</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-label">TIME</div>
+        <div class="stat-value" id="timer">00:00</div>
+    </div>
+
+</section>
+
+<p class="instructions">
+    👀 Compare both pictures. Tap the changed areas in either picture!
+</p>
+
+<section class="picture-grid">
+
+    <div class="picture-box">
+        <h3>Picture A</h3>
+        <div class="scene" id="pictureA"></div>
+    </div>
+
+    <div class="picture-box">
+        <h3>Picture B</h3>
+        <div class="scene" id="pictureB"></div>
+    </div>
+
+</section>
+
+<div class="message" id="message">
+    Find the hidden differences!
+</div>
+
+<div class="actions">
+    <button class="action-btn" id="restartBtn">
+        🔄 New Game
+    </button>
+</div>
+
+</main>
+
+<footer>
+    <span>KIDS FUN WORLD</span> — Every Play Opens a New World.
+</footer>
+
+<div class="win-screen" id="winScreen">
+
+    <div class="win-box">
+
+        <div class="win-emoji">🏆</div>
+
+        <h2>Super Detective!</h2>
+
+        <div class="win-stars" id="winStars">⭐⭐⭐</div>
+
+        <p id="winMessage"></p>
+
+        <button class="action-btn" id="playAgain">
+            Play Again 🚀
+        </button>
+
+        <br>
+
+        <button class="action-btn secondary" id="closeWin">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ORIGINAL GARDEN ILLUSTRATION */
+
+function createGarden(differences) {
+
+    const flowerColor = differences.includes(0)
+        ? "#FF806E" : "#FFD166";
+
+    const sunColor = differences.includes(1)
+        ? "#FF83B5" : "#FFD166";
+
+    const birdVisible = !differences.includes(2);
+
+    const treeColor = differences.includes(3)
+        ? "#62DCC5" : "#43A86B";
+
+    const butterflyVisible = !differences.includes(4);
+
+    const fenceVisible = !differences.includes(5);
+
+    const cloudVisible = !differences.includes(6);
+
+    return `
+    <svg xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 400 400">
+
+        <rect width="400" height="400" fill="#A8E5FF"/>
+
+        ${cloudVisible ? `
+        <g fill="white">
+            <circle cx="80" cy="65" r="23"/>
+            <circle cx="108" cy="58" r="30"/>
+            <circle cx="135" cy="68" r="22"/>
+        </g>` : ""}
+
+        <circle cx="320" cy="75" r="37" fill="${sunColor}"/>
+
+        <path d="M0 280 Q100 220 200 280 T400 270 V400 H0Z"
+        fill="#79CD7C"/>
+
+        <path d="M0 325 Q100 290 200 330 T400 320 V400 H0Z"
+        fill="#4DAF68"/>
+
+        <rect x="65" y="155" width="25" height="150"
+        rx="8" fill="#9B603B"/>
+
+        <circle cx="78" cy="145" r="70"
+        fill="${treeColor}"/>
+
+        <circle cx="35" cy="175" r="40"
+        fill="${treeColor}"/>
+
+        <circle cx="125" cy="175" r="42"
+        fill="${treeColor}"/>
+
+        <rect x="285" y="220" width="12" height="65"
+        fill="#387F43"/>
+
+        <circle cx="291" cy="210" r="27"
+        fill="${flowerColor}"/>
+
+        <circle cx="291" cy="210" r="10"
+        fill="#A85D3C"/>
+
+        <g fill="#FF83B5">
+            <circle cx="170" cy="310" r="10"/>
+            <circle cx="190" cy="320" r="10"/>
+            <circle cx="180" cy="300" r="10"/>
+        </g>
+
+        <path d="M180 320 V350" stroke="#267C46"
+        stroke-width="5"/>
+
+        ${birdVisible ? `
+        <g fill="#493B9B">
+            <path d="M225 135 Q245 105 265 135
+            Q245 120 225 135Z"/>
+            <circle cx="247" cy="128" r="3" fill="white"/>
+        </g>` : ""}
+
+        ${butterflyVisible ? `
+        <g>
+            <ellipse cx="340" cy="160" rx="12" ry="17"
+            fill="#FF83B5"/>
+            <ellipse cx="360" cy="160" rx="12" ry="17"
+            fill="#8067E8"/>
+            <rect x="348" y="148" width="4" height="25"
+            fill="#493B9B"/>
+        </g>` : ""}
+
+        ${fenceVisible ? `
+        <g stroke="#FFFFFF" stroke-width="7">
+            <path d="M0 360 H400"/>
+            <path d="M25 340 V385 M75 340 V385
+            M125 340 V385 M175 340 V385
+            M225 340 V385 M275 340 V385
+            M325 340 V385 M375 340 V385"/>
+        </g>` : ""}
+
+        <text x="200" y="30"
+        text-anchor="middle"
+        font-size="17"
+        font-weight="bold"
+        fill="#315A80">HAPPY GARDEN</text>
+
+    </svg>`;
+}
+
+
+/* DIFFERENCE POSITIONS */
+
+const differencePositions = [
+
+    {x:73, y:52, name:"Flower"},
+    {x:80, y:19, name:"Sun"},
+    {x:61, y:34, name:"Bird"},
+    {x:19, y:43, name:"Tree"},
+    {x:88, y:40, name:"Butterfly"},
+    {x:50, y:90, name:"Fence"},
+    {x:27, y:16, name:"Cloud"}
+
+];
+
+
+let level = 3;
+let found = [];
+let activeDifferences = [];
+let seconds = 0;
+let timerInterval = null;
+let started = false;
+let finished = false;
+let wrongTaps = 0;
+
+
+/* ELEMENTS */
+
+const pictureA = document.getElementById("pictureA");
+const pictureB = document.getElementById("pictureB");
+
+const foundDisplay = document.getElementById("found");
+const leftDisplay = document.getElementById("left");
+const timerDisplay = document.getElementById("timer");
+const message = document.getElementById("message");
+
+
+/* SHUFFLE */
+
+function shuffle(array) {
+
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [result[i], result[j]] = [result[j], result[i]];
+
+    }
+
+    return result;
+
+}
+
+
+/* TIMER */
+
+function startTimer() {
+
+    if (started) return;
+
+    started = true;
+
+    timerInterval = setInterval(() => {
+
+        seconds++;
+
+        const min = String(Math.floor(seconds / 60)).padStart(2,"0");
+        const sec = String(seconds % 60).padStart(2,"0");
+
+        timerDisplay.textContent = min + ":" + sec;
+
+    },1000);
+
+}
+
+
+/* CREATE GAME */
+
+function startGame() {
+
+    clearInterval(timerInterval);
+
+    found = [];
+    seconds = 0;
+    wrongTaps = 0;
+    started = false;
+    finished = false;
+
+    document.getElementById("winScreen").style.display = "none";
+
+    activeDifferences = shuffle(
+        [0,1,2,3,4,5,6]
+    ).slice(0,level);
+
+    foundDisplay.textContent = "0/" + level;
+    leftDisplay.textContent = level;
+    timerDisplay.textContent = "00:00";
+
+    message.textContent = "Find the hidden differences!";
+
+    pictureA.innerHTML = createGarden([]);
+
+    pictureB.innerHTML = createGarden(activeDifferences);
+
+    addHotspots();
+
+}
+
+
+/* ADD TOUCH HOTSPOTS */
+
+function addHotspots() {
+
+    [pictureA,pictureB].forEach((scene,side) => {
+
+        activeDifferences.forEach(index => {
+
+            const position = differencePositions[index];
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.style.left = position.x + "%";
+            button.style.top = position.y + "%";
+
+            button.setAttribute(
+                "aria-label",
+                "Find a difference near " + position.name
+            );
+
+            button.addEventListener("click",() => {
+                findDifference(index,button);
+            });
+
+            scene.appendChild(button);
+
+        });
+
+    });
+
+}
+
+
+/* FIND DIFFERENCE */
+
+function findDifference(index,button) {
+
+    if (finished || found.includes(index)) return;
+
+    startTimer();
+
+    found.push(index);
+
+    document.querySelectorAll(
+        `.scene button[aria-label="Find a difference near ${differencePositions[index].name}"]`
+    ).forEach(btn => {
+        btn.classList.add("found");
+        btn.disabled = true;
+    });
+
+    foundDisplay.textContent = found.length + "/" + level;
+
+    leftDisplay.textContent = level - found.length;
+
+    message.textContent =
+        "Brilliant! You found the " +
+        differencePositions[index].name + "! 🌟";
+
+    if (found.length === level) {
+
+        finishGame();
+
+    }
+
+}
+
+
+/* FINISH */
+
+function finishGame() {
+
+    finished = true;
+
+    clearInterval(timerInterval);
+
+    let stars = 1;
+
+    if (wrongTaps <= 2) stars = 3;
+    else if (wrongTaps <= 5) stars = 2;
+
+    document.getElementById("winStars").textContent =
+        "⭐".repeat(stars);
+
+    document.getElementById("winMessage").textContent =
+        "You found all " + level +
+        " differences in " + timerDisplay.textContent +
+        "! Amazing observation skills!";
+
+    document.getElementById("winScreen").style.display = "flex";
+
+    message.textContent = "You are a Super Detective! 🏆";
+
+}
+
+
+/* LEVEL BUTTONS */
+
+document.querySelectorAll(".level-btn").forEach(button => {
+
+    button.addEventListener("click",() => {
+
+        document.querySelectorAll(".level-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        level = Number(button.dataset.level);
+
+        startGame();
+
+    });
+
+});
+
+
+/* RESTART */
+
+document.getElementById("restartBtn")
+.addEventListener("click",startGame);
+
+document.getElementById("playAgain")
+.addEventListener("click",startGame);
+
+document.getElementById("closeWin")
+.addEventListener("click",() => {
+
+    document.getElementById("winScreen").style.display = "none";
+
+});
+
+
+/* START */
+
+startGame();
+
+</script>
+
+</body>
+</html>
