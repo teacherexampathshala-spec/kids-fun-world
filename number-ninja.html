@@ -1,380 +1,713 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#29265B">
-<title>Number Ninja | Kids Fun World</title><style>
+<title>Number Ninja | Kids Fun World</title>
+<style>
 :root {
-    --purple:#7765E3;
-    --deep:#29265B;
-    --mint:#62DCC5;
-    --yellow:#FFD166;
-    --background:#F5F3FF;
-    --white:#FFFFFF;
-    --green:#43B581;
-    --red:#FF806E;
+    --purple: #7765E3;
+    --deep: #29265B;
+    --mint: #62DCC5;
+    --yellow: #FFD166;
+    --background: #F5F3FF;
+    --white: #FFFFFF;
+    --green: #43B581;
+    --red: #FF806E;
+    --orange: #FF9F43;
 }
 
 * {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    font-family:"Trebuchet MS",Arial,sans-serif;
-    background:linear-gradient(145deg,#29265B,#51439A);
-    color:white;
-    min-height:100vh;
-    min-height:100dvh;
-    padding-bottom:25px;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: linear-gradient(145deg, #29265B, #51439A);
+    color: white;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: 25px;
+    overflow-x: hidden;
 }
 
 button {
-    font:inherit;
-    cursor:pointer;
-    -webkit-tap-highlight-color:transparent;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
 }
 
 .header {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:16px 5%;
-    gap:10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 5%;
+    gap: 10px;
 }
 
 .logo {
-    font-size:clamp(17px,4vw,23px);
-    font-weight:900;
+    font-size: clamp(17px, 4vw, 23px);
+    font-weight: 900;
 }
 
 .logo span {
-    color:var(--mint);
+    color: var(--mint);
 }
 
-.home-btn {
-    border:0;
-    border-radius:25px;
-    background:white;
-    color:var(--deep);
-    padding:11px 17px;
-    font-weight:bold;
-    min-height:44px;
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-btn, .home-btn {
+    border: 0;
+    border-radius: 25px;
+    background: white;
+    color: var(--deep);
+    padding: 10px 15px;
+    font-weight: bold;
+    min-height: 44px;
+    transition: transform .15s, background .2s;
+}
+
+.icon-btn:active, .home-btn:active {
+    transform: scale(.94);
+}
+
+.icon-btn.muted {
+    background: rgba(255, 255, 255, .2);
+    color: white;
 }
 
 .container {
-    width:min(100% - 30px,700px);
-    margin:auto;
+    width: min(100% - 30px, 700px);
+    margin: auto;
 }
 
 .hero {
-    text-align:center;
-    padding:25px 10px;
+    text-align: center;
+    padding: 20px 10px 15px;
 }
 
 .ninja {
-    font-size:clamp(65px,15vw,100px);
-    margin-bottom:12px;
+    display: inline-block;
+    font-size: clamp(65px, 15vw, 96px);
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+    user-select: none;
+}
+
+.ninja.celebrate {
+    animation: ninjaJump .5s ease;
+}
+
+.ninja.oops {
+    animation: shake .4s ease;
 }
 
 .hero h1 {
-    font-size:clamp(27px,6vw,39px);
-    margin-bottom:9px;
+    font-size: clamp(27px, 6vw, 39px);
+    margin-bottom: 8px;
 }
 
 .hero p {
-    color:#DAD6FF;
-    font-size:14px;
-    line-height:1.6;
+    color: #DAD6FF;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
 .stats {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:10px;
-    margin:15px 0 22px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 15px 0 22px;
 }
 
 .stat {
-    background:rgba(255,255,255,.12);
-    border:1px solid rgba(255,255,255,.15);
-    border-radius:17px;
-    padding:14px 5px;
-    text-align:center;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 17px;
+    padding: 12px 4px;
+    text-align: center;
 }
 
 .stat strong {
-    display:block;
-    font-size:23px;
-    color:var(--yellow);
+    display: block;
+    font-size: clamp(18px, 4vw, 22px);
+    color: var(--yellow);
 }
 
 .stat small {
-    font-size:11px;
-    color:#E0DDFF;
+    font-size: 10px;
+    letter-spacing: .5px;
+    color: #E0DDFF;
 }
 
 .game-box {
-    background:white;
-    color:var(--deep);
-    border-radius:25px;
-    padding:clamp(18px,5vw,30px);
-    text-align:center;
-    box-shadow:0 12px 35px #00000025;
+    background: white;
+    color: var(--deep);
+    border-radius: 25px;
+    padding: clamp(18px, 5vw, 30px);
+    text-align: center;
+    box-shadow: 0 12px 35px #00000025;
+    position: relative;
 }
 
 .levels {
-    display:flex;
-    justify-content:center;
-    gap:8px;
-    flex-wrap:wrap;
-    margin-bottom:23px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
 }
 
 .level-btn {
-    border:2px solid #E8E4FF;
-    background:#F5F3FF;
-    color:var(--deep);
-    border-radius:20px;
-    padding:10px 15px;
-    font-size:12px;
-    font-weight:bold;
-    min-height:42px;
+    border: 2px solid #E8E4FF;
+    background: #F5F3FF;
+    color: var(--deep);
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    min-height: 42px;
+    transition: all .2s;
 }
 
 .level-btn.active {
-    background:var(--purple);
-    color:white;
-    border-color:var(--purple);
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+    box-shadow: 0 4px 12px rgba(119, 101, 227, .35);
+}
+
+.top-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
 }
 
 .question-label {
-    color:#85819F;
-    font-size:13px;
-    font-weight:bold;
-    margin-bottom:13px;
+    color: #85819F;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.streak-badge {
+    background: #FFF3E0;
+    color: #E65100;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 20px;
+    animation: popIn .25s ease;
 }
 
 .question {
-    background:#F0EDFF;
-    border-radius:20px;
-    padding:25px 10px;
-    margin-bottom:20px;
+    background: #F0EDFF;
+    border-radius: 20px;
+    padding: 22px 12px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.question-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
 }
 
 .question h2 {
-    font-size:clamp(38px,10vw,65px);
-    color:var(--purple);
+    font-size: clamp(42px, 10vw, 68px);
+    color: var(--purple);
+    animation: popIn .3s ease;
+}
+
+.speak-btn {
+    border: 0;
+    background: white;
+    color: var(--purple);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 20px;
+    box-shadow: 0 4px 10px rgba(41, 38, 91, .12);
+    transition: transform .15s;
+}
+
+.speak-btn:active {
+    transform: scale(.9);
 }
 
 .question p {
-    margin-top:8px;
-    font-size:14px;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #5C577A;
 }
 
 .options {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
 }
 
 .option {
-    border:2px solid #E9E5FF;
-    border-radius:16px;
-    background:#FAF9FF;
-    color:var(--deep);
-    font-size:25px;
-    font-weight:900;
-    min-height:70px;
-    transition:transform .15s;
+    border: 2px solid #E9E5FF;
+    border-radius: 16px;
+    background: #FAF9FF;
+    color: var(--deep);
+    font-size: 25px;
+    font-weight: 900;
+    min-height: 70px;
+    transition: transform .15s, background .2s, border-color .2s;
+    position: relative;
 }
 
-.option:active {
-    transform:scale(.95);
+.option:hover:not(:disabled) {
+    background: #F0EDFF;
+    border-color: var(--purple);
+}
+
+.option:active:not(:disabled) {
+    transform: scale(.95);
 }
 
 .option.correct {
-    background:#D9F8EB;
-    border-color:var(--green);
+    background: #D9F8EB;
+    border-color: var(--green);
+    animation: popIn .3s ease;
 }
 
 .option.wrong {
-    background:#FFE3DE;
-    border-color:var(--red);
+    background: #FFE3DE;
+    border-color: var(--red);
+    animation: shake .35s ease;
 }
 
 .feedback {
-    min-height:32px;
-    margin-top:17px;
-    font-size:16px;
-    font-weight:bold;
+    min-height: 32px;
+    margin-top: 17px;
+    font-size: 16px;
+    font-weight: bold;
 }
 
 .progress-track {
-    height:9px;
-    background:#EAE7FA;
-    border-radius:20px;
-    margin-top:22px;
-    overflow:hidden;
+    height: 10px;
+    background: #EAE7FA;
+    border-radius: 20px;
+    margin-top: 20px;
+    overflow: hidden;
 }
 
 .progress {
-    height:100%;
-    width:0;
-    background:var(--mint);
-    transition:width .3s;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--mint), var(--purple));
+    transition: width .35s ease;
 }
 
-.start-btn,.next-btn {
-    border:0;
-    border-radius:25px;
-    background:var(--yellow);
-    color:var(--deep);
-    padding:14px 25px;
-    font-weight:900;
-    min-height:48px;
-    margin-top:17px;
+.start-btn, .next-btn {
+    border: 0;
+    border-radius: 25px;
+    background: var(--yellow);
+    color: var(--deep);
+    padding: 14px 28px;
+    font-weight: 900;
+    min-height: 48px;
+    margin-top: 17px;
+    box-shadow: 0 4px 0 #E0B245;
+    transition: transform .1s, box-shadow .1s;
+}
+
+.start-btn:active, .next-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #E0B245;
 }
 
 .hidden {
-    display:none!important;
+    display: none !important;
 }
 
 .result h2 {
-    font-size:29px;
-    margin-bottom:12px;
+    font-size: 29px;
+    margin-bottom: 10px;
 }
 
 .result .big-star {
-    font-size:65px;
-    margin-bottom:12px;
+    font-size: 70px;
+    margin-bottom: 10px;
+    animation: popIn .5s ease;
 }
 
 .result p {
-    line-height:1.7;
-    color:#77758D;
+    line-height: 1.7;
+    color: #5C577A;
+    margin-bottom: 8px;
+}
+
+.new-record {
+    display: inline-block;
+    background: #FFF3CD;
+    color: #996600;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
 }
 
 .footer {
-    text-align:center;
-    padding:25px 10px;
-    color:#C7C1F5;
-    font-size:12px;
+    text-align: center;
+    padding: 25px 10px;
+    color: #C7C1F5;
+    font-size: 12px;
 }
 
-@media(max-width:359px) {
-    .stat {
-        padding:11px 3px;
-    }
+/* Confetti Layer */
+#confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
 
-    .stat strong {
-        font-size:19px;
-    }
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -15px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+}
 
+/* Keyframes */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes ninjaJump {
+    0% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-22px) scale(1.15) rotate(-8deg); }
+    70% { transform: translateY(-10px) scale(1.08) rotate(8deg); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes popIn {
+    0% { transform: scale(.75); opacity: .5; }
+    70% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    50% { transform: translateX(7px); }
+    75% { transform: translateX(-5px); }
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+@media (max-width: 420px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
     .option {
-        min-height:62px;
+        min-height: 62px;
+        font-size: 22px;
     }
 }
 
-@media(prefers-reduced-motion:reduce) {
-    *,*::before,*::after {
-        animation:none!important;
-        transition:none!important;
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }
-</style></head><body><header class="header">
+</style>
+</head>
+<body>
+
+<div id="confetti-layer" aria-hidden="true"></div>
+
+<header class="header">
     <div class="logo">KIDS FUN <span>WORLD</span></div>
-    <button class="home-btn" onclick="goHome()">🏠 Home</button>
-</header><main class="container"><section class="hero">
-    <div class="ninja">🥷</div>
-    <h1>NUMBER NINJA</h1>
-    <p>Train your number skills and become a Number Ninja!</p>
-</section><section class="stats">
-    <div class="stat">
-        <strong id="score">0</strong>
-        <small>SCORE</small>
+    <div class="header-actions">
+        <button class="icon-btn" id="soundToggle" onclick="toggleSound()" aria-label="Toggle Sound">🔊 Sound</button>
+        <button class="home-btn" onclick="goHome()">🏠 Home</button>
     </div>
-    <div class="stat">
-        <strong id="questionCount">0/10</strong>
-        <small>QUESTIONS</small>
-    </div>
-    <div class="stat">
-        <strong id="stars">⭐ 0</strong>
-        <small>STARS</small>
-    </div>
-</section><section class="game-box"><div id="gameScreen"><div class="levels">
-    <button class="level-btn active" onclick="startGame('easy',this)">Easy</button>
-    <button class="level-btn" onclick="startGame('medium',this)">Medium</button>
-    <button class="level-btn" onclick="startGame('hard',this)">Hard</button>
-</div>
+</header>
 
-<p class="question-label" id="questionLabel">READY FOR YOUR MISSION?</p>
+<main class="container">
+    <section class="hero">
+        <div class="ninja" id="ninjaMascot">🥷</div>
+        <h1>NUMBER NINJA</h1>
+        <p>Listen, spot the number, and train to become a Number Ninja!</p>
+    </section>
 
-<div class="question">
-    <h2 id="question">🔢</h2>
-    <p id="instruction">Choose a difficulty to begin!</p>
-</div>
+    <section class="stats">
+        <div class="stat">
+            <strong id="score">0</strong>
+            <small>SCORE</small>
+        </div>
+        <div class="stat">
+            <strong id="questionCount">0/10</strong>
+            <small>QUESTIONS</small>
+        </div>
+        <div class="stat">
+            <strong id="stars">⭐ 0</strong>
+            <small>STARS</small>
+        </div>
+        <div class="stat">
+            <strong id="bestScore">0</strong>
+            <small>BEST</small>
+        </div>
+    </section>
 
-<div class="options" id="options">
-    <button class="option" onclick="startGame('easy')">Easy</button>
-    <button class="option" onclick="startGame('medium')">Medium</button>
-    <button class="option" onclick="startGame('hard')">Hard</button>
-    <button class="option" onclick="startGame('easy')">Let's Play!</button>
-</div>
+    <section class="game-box">
+        <div id="gameScreen">
+            <div class="levels">
+                <button class="level-btn active" onclick="startGame('easy', this)">Easy (1–10)</button>
+                <button class="level-btn" onclick="startGame('medium', this)">Medium (1–50)</button>
+                <button class="level-btn" onclick="startGame('hard', this)">Hard (1–100)</button>
+            </div>
 
-<div class="feedback" id="feedback"></div>
+            <div class="top-meta">
+                <p class="question-label" id="questionLabel">READY FOR YOUR MISSION?</p>
+                <span class="streak-badge hidden" id="streakBadge">🔥 0 Streak</span>
+            </div>
 
-<div class="progress-track">
-    <div class="progress" id="progress"></div>
-</div>
+            <div class="question">
+                <div class="question-row">
+                    <h2 id="question">🔢</h2>
+                    <button class="speak-btn hidden" id="speakBtn" onclick="speakNumber(answer)" title="Hear number again" aria-label="Hear number again">🔊</button>
+                </div>
+                <p id="instruction">Choose a difficulty to begin!</p>
+            </div>
 
-<button class="next-btn hidden" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+            <div class="options" id="options">
+                <button class="option" onclick="startGame('easy')">Easy</button>
+                <button class="option" onclick="startGame('medium')">Medium</button>
+                <button class="option" onclick="startGame('hard')">Hard</button>
+                <button class="option" onclick="startGame('easy')">Let's Play!</button>
+            </div>
 
-</div><div class="result hidden" id="resultScreen">
-    <div class="big-star" id="resultStar">🏆</div>
-    <h2>Mission Complete!</h2>
-    <p id="resultText"></p>
-    <button class="start-btn" onclick="restartGame()">Play Again ↻</button>
-</div></section></main><footer class="footer">
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+
+            <div class="progress-track">
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <button class="next-btn hidden" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+        </div>
+
+        <div class="result hidden" id="resultScreen">
+            <div class="big-star" id="resultStar">🏆</div>
+            <h2>Mission Complete!</h2>
+            <div class="new-record hidden" id="newRecordBadge">🎉 NEW HIGH SCORE!</div>
+            <p id="resultText"></p>
+            <button class="start-btn" onclick="restartGame()">Play Again ↻</button>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
     Every Play Opens a New World. 🌟
-</footer><script>
+</footer>
+
+<script>
+/* =========================================================
+   1. SOUND ENGINE (Zero-Dependency Web Audio API + Speech)
+   ========================================================= */
+let soundEnabled = true;
+let audioCtx = null;
+
+function getAudioContext() {
+    if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+    }
+    return audioCtx;
+}
+
+function playTone(freq, duration, type = "sine", startTimeOffset = 0, volume = 0.15) {
+    if (!soundEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime + startTimeOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+}
+
+const SFX = {
+    click() {
+        playTone(520, 0.07, "triangle", 0, 0.1);
+    },
+    correct(streakCount) {
+        // Pitch rises slightly with streak for extra excitement
+        const boost = Math.min(streakCount * 20, 120);
+        playTone(523.25 + boost, 0.12, "sine", 0, 0.16);      // C5
+        playTone(659.25 + boost, 0.12, "sine", 0.09, 0.16);   // E5
+        playTone(783.99 + boost, 0.22, "triangle", 0.18, 0.18); // G5
+    },
+    wrong() {
+        playTone(260, 0.16, "sawtooth", 0, 0.08);
+        playTone(200, 0.24, "sawtooth", 0.12, 0.08);
+    },
+    win() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, i) => playTone(n, 0.25, "triangle", i * 0.11, 0.18));
+    }
+};
+
+function speakNumber(num) {
+    if (!soundEnabled || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(String(num));
+    utter.lang = "en-US";
+    utter.rate = 0.9;
+    utter.pitch = 1.1;
+    window.speechSynthesis.speak(utter);
+}
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById("soundToggle");
+    btn.textContent = soundEnabled ? "🔊 Sound" : "🔇 Muted";
+    btn.classList.toggle("muted", !soundEnabled);
+    if (soundEnabled) SFX.click();
+    else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+/* =========================================================
+   2. VISUAL EFFECTS (Confetti & Mascot Reactions)
+   ========================================================= */
+function triggerMascot(className) {
+    const mascot = document.getElementById("ninjaMascot");
+    mascot.classList.remove("celebrate", "oops");
+    void mascot.offsetWidth; // Force reflow to restart animation
+    mascot.classList.add(className);
+}
+
+function launchConfetti(count = 45) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const layer = document.getElementById("confetti-layer");
+    const colors = ["#FFD166", "#62DCC5", "#7765E3", "#FF806E", "#43B581", "#FFFFFF"];
+
+    for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.width = (Math.random() * 7 + 6) + "px";
+        piece.style.height = (Math.random() * 7 + 6) + "px";
+        piece.style.animationDuration = (Math.random() * 1.5 + 1.5) + "s";
+        piece.style.animationDelay = (Math.random() * 0.4) + "s";
+        layer.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 3500);
+    }
+}
+
+/* =========================================================
+   3. GAME LOGIC & STATE
+   ========================================================= */
 const totalQuestions = 10;
+const BEST_SCORE_KEY = "numberNinjaBestScore";
 
 let level = "easy";
 let score = 0;
 let current = 0;
+let streak = 0;
 let answer = 0;
 let locked = false;
+let gameActive = false;
+let bestScore = Number(localStorage.getItem(BEST_SCORE_KEY)) || 0;
 
 const ranges = {
-    easy: [1,10],
-    medium: [1,50],
-    hard: [1,100]
+    easy: [1, 10],
+    medium: [1, 50],
+    hard: [1, 100]
 };
 
-function randomNumber(min,max) {
-    return Math.floor(Math.random()*(max-min+1))+min;
+const praiseMessages = [
+    "🎉 Ninja reflexes! Spot on!",
+    "⚡ Awesome! You nailed it!",
+    "🌟 Super sharp, Number Ninja!",
+    "🚀 Boom! Correct answer!"
+];
+
+// Initialize best score display on load
+document.getElementById("bestScore").textContent = bestScore;
+
+function randomNumber(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function startGame(selected,button) {
+// Proper Fisher-Yates shuffle
+function shuffle(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function startGame(selected, button) {
+    SFX.click();
     level = selected;
     score = 0;
     current = 0;
+    streak = 0;
+    gameActive = true;
 
-    document.querySelectorAll(".level-btn").forEach(btn => {
-        btn.classList.remove("active");
-    });
+    document.querySelectorAll(".level-btn").forEach(btn => btn.classList.remove("active"));
 
-    if(button) button.classList.add("active");
-    else {
+    if (button) {
+        button.classList.add("active");
+    } else {
         const btn = [...document.querySelectorAll(".level-btn")]
-            .find(b => b.textContent.toLowerCase() === selected);
-        if(btn) btn.classList.add("active");
+            .find(b => b.textContent.toLowerCase().startsWith(selected));
+        if (btn) btn.classList.add("active");
     }
 
     document.getElementById("gameScreen").classList.remove("hidden");
     document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("speakBtn").classList.remove("hidden");
 
     updateStats();
     newQuestion();
@@ -383,87 +716,94 @@ function startGame(selected,button) {
 function newQuestion() {
     locked = false;
 
-    const [min,max] = ranges[level];
-
-    answer = randomNumber(min,max);
+    const [min, max] = ranges[level];
+    answer = randomNumber(min, max);
 
     const choices = new Set([answer]);
-
-    while(choices.size < 4) {
-        choices.add(randomNumber(min,max));
+    while (choices.size < 4) {
+        choices.add(randomNumber(min, max));
     }
 
-    const shuffled = [...choices].sort(() => Math.random()-.5);
+    const shuffled = shuffle([...choices]);
 
     document.getElementById("questionLabel").textContent =
-        "QUESTION " + (current+1) + " OF " + totalQuestions;
+        `QUESTION ${current + 1} OF ${totalQuestions}`;
 
-    document.getElementById("question").textContent = answer;
+    const qEl = document.getElementById("question");
+    qEl.textContent = answer;
+    // Re-trigger pop animation
+    qEl.style.animation = "none";
+    void qEl.offsetWidth;
+    qEl.style.animation = "";
 
     document.getElementById("instruction").textContent =
-        "Find and select the correct number!";
-
+        "Find and tap the matching number!";
     document.getElementById("feedback").textContent = "";
-
     document.getElementById("nextBtn").classList.add("hidden");
 
     const options = document.getElementById("options");
     options.innerHTML = "";
 
-    shuffled.forEach(number => {
+    shuffled.forEach((number) => {
         const btn = document.createElement("button");
         btn.className = "option";
         btn.textContent = number;
-        btn.onclick = () => checkAnswer(number,btn);
+        btn.onclick = () => checkAnswer(number, btn);
         options.appendChild(btn);
     });
 
     updateStats();
+    speakNumber(answer);
 }
 
-function checkAnswer(selected,button) {
-    if(locked) return;
-
+function checkAnswer(selected, button) {
+    if (locked) return;
     locked = true;
 
     const buttons = document.querySelectorAll(".option");
-
     buttons.forEach(btn => {
         btn.disabled = true;
-
-        if(Number(btn.textContent) === answer) {
+        if (Number(btn.textContent) === answer) {
             btn.classList.add("correct");
         }
     });
 
-    if(selected === answer) {
+    const feedbackEl = document.getElementById("feedback");
+
+    if (selected === answer) {
         score += 10;
+        streak++;
+        SFX.correct(streak);
+        triggerMascot("celebrate");
 
-        document.getElementById("feedback").textContent =
-            "🎉 Excellent! Correct answer!";
+        const msg = praiseMessages[Math.floor(Math.random() * praiseMessages.length)];
+        feedbackEl.textContent = streak >= 3 ? `${msg} (${streak} in a row!)` : msg;
+        feedbackEl.style.color = "var(--green)";
 
-        document.getElementById("feedback").style.color = "#43B581";
+        if (streak > 0 && streak % 3 === 0) {
+            launchConfetti(20);
+        }
     } else {
+        streak = 0;
         button.classList.add("wrong");
+        SFX.wrong();
+        triggerMascot("oops");
 
-        document.getElementById("feedback").textContent =
-            "Good try! The correct answer is " + answer;
-
-        document.getElementById("feedback").style.color = "#FF806E";
+        feedbackEl.textContent = `Good try! The correct answer is ${answer}.`;
+        feedbackEl.style.color = "var(--red)";
     }
 
     current++;
-
     updateStats();
 
-    document.getElementById("nextBtn").textContent =
-        current >= totalQuestions ? "See Results →" : "Next Question →";
-
-    document.getElementById("nextBtn").classList.remove("hidden");
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.textContent = current >= totalQuestions ? "See Results →" : "Next Question →";
+    nextBtn.classList.remove("hidden");
 }
 
 function nextQuestion() {
-    if(current >= totalQuestions) {
+    SFX.click();
+    if (current >= totalQuestions) {
         showResults();
     } else {
         newQuestion();
@@ -472,28 +812,43 @@ function nextQuestion() {
 
 function updateStats() {
     document.getElementById("score").textContent = score;
-    document.getElementById("questionCount").textContent =
-        current + "/" + totalQuestions;
+    document.getElementById("questionCount").textContent = `${current}/${totalQuestions}`;
+    document.getElementById("stars").textContent = `⭐ ${Math.floor(score / 10)}`;
+    document.getElementById("bestScore").textContent = Math.max(bestScore, score);
+    document.getElementById("progress").style.width = `${(current / totalQuestions) * 100}%`;
 
-    document.getElementById("stars").textContent =
-        "⭐ " + Math.floor(score/10);
-
-    document.getElementById("progress").style.width =
-        (current/totalQuestions*100) + "%";
+    const streakBadge = document.getElementById("streakBadge");
+    if (streak >= 2) {
+        streakBadge.textContent = `🔥 ${streak} Streak`;
+        streakBadge.classList.remove("hidden");
+    } else {
+        streakBadge.classList.add("hidden");
+    }
 }
 
 function showResults() {
+    gameActive = false;
     document.getElementById("gameScreen").classList.add("hidden");
     document.getElementById("resultScreen").classList.remove("hidden");
 
-    const stars = Math.floor(score/30);
+    const isNewRecord = score > bestScore;
+    if (isNewRecord) {
+        bestScore = score;
+        localStorage.setItem(BEST_SCORE_KEY, bestScore);
+        document.getElementById("bestScore").textContent = bestScore;
+    }
 
+    document.getElementById("newRecordBadge").classList.toggle("hidden", !isNewRecord);
+
+    const earnedStars = Math.floor(score / 10);
     document.getElementById("resultStar").textContent =
-        stars >= 3 ? "🏆" : stars >= 2 ? "🌟" : "⭐";
+        score >= 90 ? "🏆" : score >= 60 ? "🌟" : "⭐";
 
     document.getElementById("resultText").textContent =
-        "You scored " + score + " out of 100! " +
-        "You earned " + stars + " stars. Great work, Number Ninja!";
+        `You scored ${score} out of 100 and earned ${earnedStars} stars. Awesome work, Number Ninja!`;
+
+    SFX.win();
+    launchConfetti(60);
 }
 
 function restartGame() {
@@ -501,7 +856,28 @@ function restartGame() {
 }
 
 function goHome() {
+    SFX.click();
     window.location.href = "./index.html";
 }
-</script></body>
+
+/* =========================================================
+   4. KEYBOARD SUPPORT (1-4 to answer, Enter/Space for Next)
+   ========================================================= */
+document.addEventListener("keydown", (e) => {
+    if (!gameActive) return;
+
+    if (!locked && ["1", "2", "3", "4"].includes(e.key)) {
+        const optionBtns = document.querySelectorAll(".option");
+        const index = Number(e.key) - 1;
+        if (optionBtns[index]) optionBtns[index].click();
+    } else if (locked && (e.key === "Enter" || e.key === " ")) {
+        const nextBtn = document.getElementById("nextBtn");
+        if (!nextBtn.classList.contains("hidden")) {
+            e.preventDefault();
+            nextBtn.click();
+        }
+    }
+});
+</script>
+</body>
 </html>
