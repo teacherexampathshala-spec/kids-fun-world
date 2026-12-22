@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29265B">
+<title>Count & Collect | Kids Fun World</title>
+
+<style>
+:root {
+    --purple: #8067E8;
+    --dark: #29265B;
+    --mint: #62DCC5;
+    --yellow: #FFD166;
+    --coral: #FF806E;
+    --bg: #F5F3FF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    font-size: clamp(16px, 4vw, 23px);
+    font-weight: bold;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.home-btn {
+    background: var(--mint);
+    color: var(--dark);
+    border: none;
+    border-radius: 25px;
+    padding: 10px 17px;
+    font-weight: bold;
+}
+
+.container {
+    width: min(850px, 94%);
+    margin: 25px auto;
+}
+
+.hero {
+    background: linear-gradient(135deg, #8067E8, #5543B5);
+    color: white;
+    padding: 28px 15px;
+    border-radius: 22px;
+    text-align: center;
+}
+
+.hero-icon {
+    font-size: 55px;
+}
+
+.hero h1 {
+    margin: 8px 0;
+    font-size: clamp(26px, 6vw, 36px);
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 5px 20px #29265B12;
+}
+
+h2 {
+    text-align: center;
+}
+
+.levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.level-btn {
+    border: 2px solid #E8E3FF;
+    background: #F8F6FF;
+    padding: 17px 5px;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.level-btn.selected {
+    background: var(--mint);
+    border-color: #36BDA4;
+}
+
+.start-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    border: none;
+    border-radius: 15px;
+    background: var(--coral);
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.stat {
+    background: #F3F0FF;
+    padding: 12px;
+    border-radius: 12px;
+    flex: 1;
+    min-width: 85px;
+    font-weight: bold;
+}
+
+.progress {
+    height: 12px;
+    background: #EAE7F5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--mint);
+    transition: width .3s;
+}
+
+.instruction {
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.object-area {
+    min-height: 190px;
+    background: #F8F6FF;
+    border: 2px dashed #DCD5FF;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.object {
+    font-size: clamp(32px, 7vw, 48px);
+    line-height: 1.3;
+    animation: popIn .3s ease;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.answer-btn {
+    padding: 18px 10px;
+    font-size: 25px;
+    font-weight: bold;
+    border: 2px solid #E7E2FF;
+    background: #F8F6FF;
+    border-radius: 15px;
+    color: var(--dark);
+    min-height: 65px;
+}
+
+.answer-btn:disabled {
+    opacity: .85;
+}
+
+.answer-btn.correct {
+    background: #C9F7E9;
+    border-color: #36BDA4;
+}
+
+.answer-btn.wrong {
+    background: #FFE0DB;
+    border-color: var(--coral);
+}
+
+.feedback {
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+    min-height: 30px;
+    margin-top: 18px;
+}
+
+.result {
+    text-align: center;
+}
+
+.result-icon {
+    font-size: 60px;
+}
+
+.result-stars {
+    font-size: 40px;
+    margin: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.play-again {
+    background: var(--purple);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
+    .levels {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .object-area {
+        gap: 8px;
+        padding: 14px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 KIDS FUN WORLD</div>
+    <button class="home-btn" onclick="goHome()">🏠 Home</button>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-icon">🧺</div>
+        <h1>Count & Collect</h1>
+        <p>Look carefully, count the objects and collect stars!</p>
+    </section>
+
+    <!-- SETUP SCREEN -->
+    <section class="panel" id="setupScreen">
+
+        <h2>🎯 Choose Your Challenge</h2>
+
+        <div class="levels">
+
+            <button class="level-btn selected"
+            data-level="easy" onclick="selectLevel(this)">
+                🌱 Easy<br><small>1–5 Objects</small>
+            </button>
+
+            <button class="level-btn"
+            data-level="medium" onclick="selectLevel(this)">
+                ⭐ Medium<br><small>1–10 Objects</small>
+            </button>
+
+            <button class="level-btn"
+            data-level="advanced" onclick="selectLevel(this)">
+                🔥 Advanced<br><small>1–20 Objects</small>
+            </button>
+
+        </div>
+
+        <button class="start-btn" onclick="startGame()">
+            🚀 Start Collecting
+        </button>
+
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section class="panel hidden" id="gameScreen">
+
+        <div class="stats">
+
+            <div class="stat">
+                ⭐ Score<br><span id="score">0</span>
+            </div>
+
+            <div class="stat">
+                📝 Question<br><span id="questionCount">1/10</span>
+            </div>
+
+            <div class="stat">
+                🌟 Stars<br><span id="stars">0</span>
+            </div>
+
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="instruction">
+            🔍 How many objects can you count?
+        </div>
+
+        <div class="object-area" id="objectArea"></div>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section class="panel result hidden" id="resultScreen">
+
+        <div class="result-icon">🏆</div>
+
+        <h2>Challenge Completed!</h2>
+
+        <div class="result-stars" id="finalStars">⭐⭐⭐</div>
+
+        <h3>Your Score: <span id="finalScore">0</span>/100</h3>
+
+        <p id="resultMessage"></p>
+
+        <button class="start-btn play-again" onclick="showSetup()">
+            🔄 Play Again
+        </button>
+
+        <button class="start-btn" onclick="goHome()">
+            🏠 Back to Number Nebula
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    © Kids Fun World | Every Play Opens a New World 🌎
+</footer>
+
+<script>
+
+let difficulty = "easy";
+let score = 0;
+let stars = 0;
+let questionNumber = 0;
+let correctAnswer = 0;
+let locked = false;
+
+const totalQuestions = 10;
+
+const objectGroups = [
+    { name: "Apples", emoji: "🍎" },
+    { name: "Bananas", emoji: "🍌" },
+    { name: "Oranges", emoji: "🍊" },
+    { name: "Strawberries", emoji: "🍓" },
+    { name: "Stars", emoji: "⭐" },
+    { name: "Flowers", emoji: "🌸" },
+    { name: "Balloons", emoji: "🎈" },
+    { name: "Butterflies", emoji: "🦋" },
+    { name: "Turtles", emoji: "🐢" },
+    { name: "Fish", emoji: "🐠" },
+    { name: "Cars", emoji: "🚗" },
+    { name: "Toys", emoji: "🧸" }
+];
+
+// SELECT LEVEL
+function selectLevel(button) {
+
+    difficulty = button.dataset.level;
+
+    document.querySelectorAll(".level-btn").forEach(btn => {
+        btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+}
+
+// RANDOM NUMBER
+function randomNumber(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// GENERATE QUESTION
+function generateQuestion() {
+
+    let maxCount;
+
+    if (difficulty === "easy") {
+        maxCount = 5;
+    }
+    else if (difficulty === "medium") {
+        maxCount = 10;
+    }
+    else {
+        maxCount = 20;
+    }
+
+    correctAnswer = randomNumber(1, maxCount);
+
+    let group = objectGroups[
+        randomNumber(0, objectGroups.length - 1)
+    ];
+
+    let objectArea = document.getElementById("objectArea");
+
+    objectArea.innerHTML = "";
+
+    objectArea.setAttribute(
+        "aria-label",
+        `${correctAnswer} ${group.name}`
+    );
+
+    for (let i = 0; i < correctAnswer; i++) {
+
+        let object = document.createElement("span");
+
+        object.className = "object";
+        object.textContent = group.emoji;
+
+        object.setAttribute("aria-hidden", "true");
+
+        objectArea.appendChild(object);
+
+    }
+
+    createAnswers();
+
+}
+
+// CREATE ANSWER OPTIONS
+function createAnswers() {
+
+    let options = new Set([correctAnswer]);
+
+    while (options.size < 4) {
+
+        let wrong = randomNumber(
+            Math.max(1, correctAnswer - 5),
+            correctAnswer + 5
+        );
+
+        if (wrong !== correctAnswer) {
+            options.add(wrong);
+        }
+
+    }
+
+    let shuffled = Array.from(options).sort(
+        () => Math.random() - 0.5
+    );
+
+    let answerBox = document.getElementById("answers");
+
+    answerBox.innerHTML = "";
+
+    shuffled.forEach(value => {
+
+        let button = document.createElement("button");
+
+        button.className = "answer-btn";
+        button.textContent = value;
+
+        button.onclick = () => checkAnswer(value, button);
+
+        answerBox.appendChild(button);
+
+    });
+
+}
+
+// START GAME
+function startGame() {
+
+    score = 0;
+    stars = 0;
+    questionNumber = 0;
+
+    document.getElementById("setupScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.remove("hidden");
+
+    updateStats();
+
+    nextQuestion();
+
+}
+
+// NEXT QUESTION
+function nextQuestion() {
+
+    if (questionNumber >= totalQuestions) {
+        finishGame();
+        return;
+    }
+
+    locked = false;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("progressFill").style.width =
+        (questionNumber / totalQuestions * 100) + "%";
+
+    document.getElementById("questionCount").textContent =
+        `${questionNumber + 1}/${totalQuestions}`;
+
+    generateQuestion();
+
+}
+
+// CHECK ANSWER
+function checkAnswer(value, selectedButton) {
+
+    if (locked) return;
+
+    locked = true;
+
+    let buttons = document.querySelectorAll(".answer-btn");
+
+    buttons.forEach(button => {
+
+        button.disabled = true;
+
+        if (Number(button.textContent) === correctAnswer) {
+            button.classList.add("correct");
+        }
+
+    });
+
+    let feedback = document.getElementById("feedback");
+
+    if (value === correctAnswer) {
+
+        score += 10;
+        stars++;
+
+        feedback.textContent = "🎉 Fantastic! You counted correctly!";
+        feedback.style.color = "#159B78";
+
+    } else {
+
+        selectedButton.classList.add("wrong");
+
+        feedback.textContent =
+            `😊 Good try! There are ${correctAnswer} objects.`;
+
+        feedback.style.color = "#E46A5D";
+
+    }
+
+    questionNumber++;
+
+    updateStats();
+
+    setTimeout(nextQuestion, 1300);
+
+}
+
+// UPDATE STATS
+function updateStats() {
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("stars").textContent = stars;
+
+}
+
+// FINISH GAME
+function finishGame() {
+
+    document.getElementById("gameScreen").classList.add("hidden");
+
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    document.getElementById("progressFill").style.width = "100%";
+
+    document.getElementById("finalScore").textContent = score;
+
+    let starText;
+
+    if (score >= 90) {
+
+        starText = "⭐⭐⭐";
+
+        document.getElementById("resultMessage").textContent =
+            "Amazing! You are a Counting Champion!";
+
+    } else if (score >= 60) {
+
+        starText = "⭐⭐";
+
+        document.getElementById("resultMessage").textContent =
+            "Great work! Keep counting!";
+
+    } else {
+
+        starText = "⭐";
+
+        document.getElementById("resultMessage").textContent =
+            "Good effort! Practise again and improve!";
+
+    }
+
+    document.getElementById("finalStars").textContent = starText;
+
+}
+
+// PLAY AGAIN
+function showSetup() {
+
+    document.getElementById("resultScreen").classList.add("hidden");
+
+    document.getElementById("setupScreen").classList.remove("hidden");
+
+}
+
+// HOME
+function goHome() {
+    window.location.href = "number-nebula.html";
+}
+
+</script>
+
+</body>
+</html>
