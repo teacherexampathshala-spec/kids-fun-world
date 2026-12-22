@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#29265B">
+<title>Number Ninja | Kids Fun World</title><style>
+:root {
+    --purple:#7765E3;
+    --deep:#29265B;
+    --mint:#62DCC5;
+    --yellow:#FFD166;
+    --background:#F5F3FF;
+    --white:#FFFFFF;
+    --green:#43B581;
+    --red:#FF806E;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    font-family:"Trebuchet MS",Arial,sans-serif;
+    background:linear-gradient(145deg,#29265B,#51439A);
+    color:white;
+    min-height:100vh;
+    min-height:100dvh;
+    padding-bottom:25px;
+}
+
+button {
+    font:inherit;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+}
+
+.header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 5%;
+    gap:10px;
+}
+
+.logo {
+    font-size:clamp(17px,4vw,23px);
+    font-weight:900;
+}
+
+.logo span {
+    color:var(--mint);
+}
+
+.home-btn {
+    border:0;
+    border-radius:25px;
+    background:white;
+    color:var(--deep);
+    padding:11px 17px;
+    font-weight:bold;
+    min-height:44px;
+}
+
+.container {
+    width:min(100% - 30px,700px);
+    margin:auto;
+}
+
+.hero {
+    text-align:center;
+    padding:25px 10px;
+}
+
+.ninja {
+    font-size:clamp(65px,15vw,100px);
+    margin-bottom:12px;
+}
+
+.hero h1 {
+    font-size:clamp(27px,6vw,39px);
+    margin-bottom:9px;
+}
+
+.hero p {
+    color:#DAD6FF;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin:15px 0 22px;
+}
+
+.stat {
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:17px;
+    padding:14px 5px;
+    text-align:center;
+}
+
+.stat strong {
+    display:block;
+    font-size:23px;
+    color:var(--yellow);
+}
+
+.stat small {
+    font-size:11px;
+    color:#E0DDFF;
+}
+
+.game-box {
+    background:white;
+    color:var(--deep);
+    border-radius:25px;
+    padding:clamp(18px,5vw,30px);
+    text-align:center;
+    box-shadow:0 12px 35px #00000025;
+}
+
+.levels {
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:23px;
+}
+
+.level-btn {
+    border:2px solid #E8E4FF;
+    background:#F5F3FF;
+    color:var(--deep);
+    border-radius:20px;
+    padding:10px 15px;
+    font-size:12px;
+    font-weight:bold;
+    min-height:42px;
+}
+
+.level-btn.active {
+    background:var(--purple);
+    color:white;
+    border-color:var(--purple);
+}
+
+.question-label {
+    color:#85819F;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:13px;
+}
+
+.question {
+    background:#F0EDFF;
+    border-radius:20px;
+    padding:25px 10px;
+    margin-bottom:20px;
+}
+
+.question h2 {
+    font-size:clamp(38px,10vw,65px);
+    color:var(--purple);
+}
+
+.question p {
+    margin-top:8px;
+    font-size:14px;
+}
+
+.options {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+
+.option {
+    border:2px solid #E9E5FF;
+    border-radius:16px;
+    background:#FAF9FF;
+    color:var(--deep);
+    font-size:25px;
+    font-weight:900;
+    min-height:70px;
+    transition:transform .15s;
+}
+
+.option:active {
+    transform:scale(.95);
+}
+
+.option.correct {
+    background:#D9F8EB;
+    border-color:var(--green);
+}
+
+.option.wrong {
+    background:#FFE3DE;
+    border-color:var(--red);
+}
+
+.feedback {
+    min-height:32px;
+    margin-top:17px;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.progress-track {
+    height:9px;
+    background:#EAE7FA;
+    border-radius:20px;
+    margin-top:22px;
+    overflow:hidden;
+}
+
+.progress {
+    height:100%;
+    width:0;
+    background:var(--mint);
+    transition:width .3s;
+}
+
+.start-btn,.next-btn {
+    border:0;
+    border-radius:25px;
+    background:var(--yellow);
+    color:var(--deep);
+    padding:14px 25px;
+    font-weight:900;
+    min-height:48px;
+    margin-top:17px;
+}
+
+.hidden {
+    display:none!important;
+}
+
+.result h2 {
+    font-size:29px;
+    margin-bottom:12px;
+}
+
+.result .big-star {
+    font-size:65px;
+    margin-bottom:12px;
+}
+
+.result p {
+    line-height:1.7;
+    color:#77758D;
+}
+
+.footer {
+    text-align:center;
+    padding:25px 10px;
+    color:#C7C1F5;
+    font-size:12px;
+}
+
+@media(max-width:359px) {
+    .stat {
+        padding:11px 3px;
+    }
+
+    .stat strong {
+        font-size:19px;
+    }
+
+    .option {
+        min-height:62px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation:none!important;
+        transition:none!important;
+    }
+}
+</style></head><body><header class="header">
+    <div class="logo">KIDS FUN <span>WORLD</span></div>
+    <button class="home-btn" onclick="goHome()">🏠 Home</button>
+</header><main class="container"><section class="hero">
+    <div class="ninja">🥷</div>
+    <h1>NUMBER NINJA</h1>
+    <p>Train your number skills and become a Number Ninja!</p>
+</section><section class="stats">
+    <div class="stat">
+        <strong id="score">0</strong>
+        <small>SCORE</small>
+    </div>
+    <div class="stat">
+        <strong id="questionCount">0/10</strong>
+        <small>QUESTIONS</small>
+    </div>
+    <div class="stat">
+        <strong id="stars">⭐ 0</strong>
+        <small>STARS</small>
+    </div>
+</section><section class="game-box"><div id="gameScreen"><div class="levels">
+    <button class="level-btn active" onclick="startGame('easy',this)">Easy</button>
+    <button class="level-btn" onclick="startGame('medium',this)">Medium</button>
+    <button class="level-btn" onclick="startGame('hard',this)">Hard</button>
+</div>
+
+<p class="question-label" id="questionLabel">READY FOR YOUR MISSION?</p>
+
+<div class="question">
+    <h2 id="question">🔢</h2>
+    <p id="instruction">Choose a difficulty to begin!</p>
+</div>
+
+<div class="options" id="options">
+    <button class="option" onclick="startGame('easy')">Easy</button>
+    <button class="option" onclick="startGame('medium')">Medium</button>
+    <button class="option" onclick="startGame('hard')">Hard</button>
+    <button class="option" onclick="startGame('easy')">Let's Play!</button>
+</div>
+
+<div class="feedback" id="feedback"></div>
+
+<div class="progress-track">
+    <div class="progress" id="progress"></div>
+</div>
+
+<button class="next-btn hidden" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+
+</div><div class="result hidden" id="resultScreen">
+    <div class="big-star" id="resultStar">🏆</div>
+    <h2>Mission Complete!</h2>
+    <p id="resultText"></p>
+    <button class="start-btn" onclick="restartGame()">Play Again ↻</button>
+</div></section></main><footer class="footer">
+    Every Play Opens a New World. 🌟
+</footer><script>
+const totalQuestions = 10;
+
+let level = "easy";
+let score = 0;
+let current = 0;
+let answer = 0;
+let locked = false;
+
+const ranges = {
+    easy: [1,10],
+    medium: [1,50],
+    hard: [1,100]
+};
+
+function randomNumber(min,max) {
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function startGame(selected,button) {
+    level = selected;
+    score = 0;
+    current = 0;
+
+    document.querySelectorAll(".level-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if(button) button.classList.add("active");
+    else {
+        const btn = [...document.querySelectorAll(".level-btn")]
+            .find(b => b.textContent.toLowerCase() === selected);
+        if(btn) btn.classList.add("active");
+    }
+
+    document.getElementById("gameScreen").classList.remove("hidden");
+    document.getElementById("resultScreen").classList.add("hidden");
+
+    updateStats();
+    newQuestion();
+}
+
+function newQuestion() {
+    locked = false;
+
+    const [min,max] = ranges[level];
+
+    answer = randomNumber(min,max);
+
+    const choices = new Set([answer]);
+
+    while(choices.size < 4) {
+        choices.add(randomNumber(min,max));
+    }
+
+    const shuffled = [...choices].sort(() => Math.random()-.5);
+
+    document.getElementById("questionLabel").textContent =
+        "QUESTION " + (current+1) + " OF " + totalQuestions;
+
+    document.getElementById("question").textContent = answer;
+
+    document.getElementById("instruction").textContent =
+        "Find and select the correct number!";
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("nextBtn").classList.add("hidden");
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    shuffled.forEach(number => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = number;
+        btn.onclick = () => checkAnswer(number,btn);
+        options.appendChild(btn);
+    });
+
+    updateStats();
+}
+
+function checkAnswer(selected,button) {
+    if(locked) return;
+
+    locked = true;
+
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+
+        if(Number(btn.textContent) === answer) {
+            btn.classList.add("correct");
+        }
+    });
+
+    if(selected === answer) {
+        score += 10;
+
+        document.getElementById("feedback").textContent =
+            "🎉 Excellent! Correct answer!";
+
+        document.getElementById("feedback").style.color = "#43B581";
+    } else {
+        button.classList.add("wrong");
+
+        document.getElementById("feedback").textContent =
+            "Good try! The correct answer is " + answer;
+
+        document.getElementById("feedback").style.color = "#FF806E";
+    }
+
+    current++;
+
+    updateStats();
+
+    document.getElementById("nextBtn").textContent =
+        current >= totalQuestions ? "See Results →" : "Next Question →";
+
+    document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+function nextQuestion() {
+    if(current >= totalQuestions) {
+        showResults();
+    } else {
+        newQuestion();
+    }
+}
+
+function updateStats() {
+    document.getElementById("score").textContent = score;
+    document.getElementById("questionCount").textContent =
+        current + "/" + totalQuestions;
+
+    document.getElementById("stars").textContent =
+        "⭐ " + Math.floor(score/10);
+
+    document.getElementById("progress").style.width =
+        (current/totalQuestions*100) + "%";
+}
+
+function showResults() {
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    const stars = Math.floor(score/30);
+
+    document.getElementById("resultStar").textContent =
+        stars >= 3 ? "🏆" : stars >= 2 ? "🌟" : "⭐";
+
+    document.getElementById("resultText").textContent =
+        "You scored " + score + " out of 100! " +
+        "You earned " + stars + " stars. Great work, Number Ninja!";
+}
+
+function restartGame() {
+    startGame(level);
+}
+
+function goHome() {
+    window.location.href = "./index.html";
+}
+</script></body>
+</html>
