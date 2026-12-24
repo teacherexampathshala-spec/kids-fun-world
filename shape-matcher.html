@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29265B">
+
+<title>Shape Matcher | Kids Fun World</title>
+
+<style>
+:root {
+    --purple: #8067E8;
+    --dark: #29265B;
+    --mint: #62DCC5;
+    --coral: #FF806E;
+    --yellow: #FFD166;
+    --bg: #F5F3FF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.logo {
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: bold;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.home-btn {
+    background: var(--mint);
+    color: var(--dark);
+    border: none;
+    padding: 11px 17px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.container {
+    width: min(850px, 94%);
+    margin: 25px auto;
+}
+
+.hero {
+    text-align: center;
+    color: white;
+    padding: 28px 15px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #8067E8, #5543B5);
+}
+
+.hero-icon {
+    font-size: 58px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 6vw, 36px);
+    margin: 8px 0;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    margin-top: 20px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #29265B12;
+}
+
+h2 {
+    text-align: center;
+}
+
+.levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.level-btn {
+    background: #F8F6FF;
+    border: 2px solid #E8E3FF;
+    color: var(--dark);
+    border-radius: 15px;
+    padding: 17px 5px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.level-btn.selected {
+    background: var(--mint);
+    border-color: #36BDA4;
+}
+
+.start-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    border: none;
+    border-radius: 15px;
+    background: var(--coral);
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+}
+
+.stat {
+    flex: 1;
+    min-width: 80px;
+    padding: 12px 5px;
+    background: #F3F0FF;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.progress {
+    height: 12px;
+    background: #EAE7F5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--mint);
+    transition: width .3s;
+}
+
+.instruction {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.shape-display {
+    width: 210px;
+    height: 210px;
+    max-width: 65vw;
+    max-height: 65vw;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F8F6FF;
+    border-radius: 25px;
+}
+
+.shape-display svg {
+    width: 145px;
+    height: 145px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.answer-btn {
+    min-height: 115px;
+    padding: 12px;
+    border: 2px solid #E7E2FF;
+    background: #F8F6FF;
+    border-radius: 16px;
+    color: var(--dark);
+    font-size: 17px;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.answer-btn svg {
+    width: 55px;
+    height: 55px;
+}
+
+.answer-btn:disabled {
+    cursor: default;
+}
+
+.answer-btn.correct {
+    background: #C9F7E9;
+    border-color: #36BDA4;
+}
+
+.answer-btn.wrong {
+    background: #FFE0DB;
+    border-color: var(--coral);
+}
+
+.feedback {
+    min-height: 30px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.result {
+    text-align: center;
+}
+
+.result-icon {
+    font-size: 65px;
+}
+
+.result-stars {
+    font-size: 40px;
+    margin: 15px;
+}
+
+.play-again {
+    background: var(--purple);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
+    .levels {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 KIDS FUN WORLD</div>
+    <button class="home-btn" onclick="goHome()">🏠 Home</button>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-icon">🔷</div>
+        <h1>Shape Matcher</h1>
+        <p>Discover shapes, match them and become a Shape Superstar!</p>
+    </section>
+
+    <!-- LEVEL SELECTION -->
+
+    <section class="panel" id="setupScreen">
+
+        <h2>⭐ Choose Your Level</h2>
+
+        <div class="levels">
+
+            <button class="level-btn selected"
+            data-level="easy" onclick="selectLevel(this)">
+                🌱 Easy<br><small>Basic Shapes</small>
+            </button>
+
+            <button class="level-btn"
+            data-level="medium" onclick="selectLevel(this)">
+                ⭐ Medium<br><small>More Shapes</small>
+            </button>
+
+            <button class="level-btn"
+            data-level="advanced" onclick="selectLevel(this)">
+                🔥 Advanced<br><small>Expert Shapes</small>
+            </button>
+
+        </div>
+
+        <button class="start-btn" onclick="startGame()">
+            🚀 Start Playing
+        </button>
+
+    </section>
+
+    <!-- GAME SCREEN -->
+
+    <section class="panel hidden" id="gameScreen">
+
+        <div class="stats">
+
+            <div class="stat">
+                ⭐ Score<br><span id="score">0</span>
+            </div>
+
+            <div class="stat">
+                📝 Question<br><span id="questionCount">1/10</span>
+            </div>
+
+            <div class="stat">
+                🌟 Stars<br><span id="stars">0</span>
+            </div>
+
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="instruction">
+            Which shape is this?
+        </div>
+
+        <div class="shape-display" id="shapeDisplay"></div>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+    </section>
+
+    <!-- RESULT SCREEN -->
+
+    <section class="panel result hidden" id="resultScreen">
+
+        <div class="result-icon">🏆</div>
+
+        <h2>Shape Superstar!</h2>
+
+        <div class="result-stars" id="finalStars">⭐⭐⭐</div>
+
+        <h3>Your Score: <span id="finalScore">0</span>/100</h3>
+
+        <p id="resultMessage"></p>
+
+        <button class="start-btn play-again" onclick="showSetup()">
+            🔄 Play Again
+        </button>
+
+        <button class="start-btn" onclick="goHome()">
+            🏠 Back to Color Cosmos
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    © Kids Fun World | Every Play Opens a New World 🌎
+</footer>
+
+<script>
+
+// SHAPE LIBRARY
+
+const shapes = {
+
+    circle: {
+        name: "Circle",
+        svg: `<circle cx="50" cy="50" r="42" fill="#FF806E"/>`
+    },
+
+    square: {
+        name: "Square",
+        svg: `<rect x="10" y="10" width="80" height="80" rx="5" fill="#8067E8"/>`
+    },
+
+    triangle: {
+        name: "Triangle",
+        svg: `<polygon points="50,7 95,90 5,90" fill="#FFD166"/>`
+    },
+
+    star: {
+        name: "Star",
+        svg: `<polygon points="50,3 62,36 97,36 69,57 80,92 50,70 20,92 31,57 3,36 38,36" fill="#62DCC5"/>`
+    },
+
+    rectangle: {
+        name: "Rectangle",
+        svg: `<rect x="5" y="25" width="90" height="50" rx="5" fill="#FF806E"/>`
+    },
+
+    heart: {
+        name: "Heart",
+        svg: `<path d="M50 88 C40 76 5 53 5 30 C5 5 37 2 50 25 C63 2 95 5 95 30 C95 53 60 76 50 88Z" fill="#FF69B4"/>`
+    },
+
+    diamond: {
+        name: "Diamond",
+        svg: `<polygon points="50,5 95,50 50,95 5,50" fill="#00BCD4"/>`
+    },
+
+    oval: {
+        name: "Oval",
+        svg: `<ellipse cx="50" cy="50" rx="43" ry="27" fill="#A78BFA"/>`
+    },
+
+    pentagon: {
+        name: "Pentagon",
+        svg: `<polygon points="50,5 97,39 79,95 21,95 3,39" fill="#FF9F43"/>`
+    },
+
+    hexagon: {
+        name: "Hexagon",
+        svg: `<polygon points="25,5 75,5 98,50 75,95 25,95 2,50" fill="#20BFA9"/>`
+    },
+
+    crescent: {
+        name: "Crescent",
+        svg: `<path d="M70 10 A42 42 0 1 0 70 90 A30 30 0 0 1 70 10Z" fill="#FFD166"/>`
+    }
+
+};
+
+// LEVELS
+
+const levels = {
+
+    easy: [
+        "circle",
+        "square",
+        "triangle",
+        "star"
+    ],
+
+    medium: [
+        "circle",
+        "square",
+        "triangle",
+        "star",
+        "rectangle",
+        "heart",
+        "diamond",
+        "oval"
+    ],
+
+    advanced: [
+        "circle",
+        "square",
+        "triangle",
+        "star",
+        "rectangle",
+        "heart",
+        "diamond",
+        "oval",
+        "pentagon",
+        "hexagon",
+        "crescent"
+    ]
+
+};
+
+let difficulty = "easy";
+let score = 0;
+let stars = 0;
+let questionNumber = 0;
+let correctAnswer = "";
+let locked = false;
+
+const totalQuestions = 10;
+
+// SELECT LEVEL
+
+function selectLevel(button) {
+
+    difficulty = button.dataset.level;
+
+    document.querySelectorAll(".level-btn").forEach(btn => {
+        btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+}
+
+// RANDOM NUMBER
+
+function randomNumber(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// SHAPE SVG
+
+function shapeSVG(key) {
+
+    return `
+        <svg viewBox="0 0 100 100"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true">
+            ${shapes[key].svg}
+        </svg>
+    `;
+
+}
+
+// START GAME
+
+function startGame() {
+
+    score = 0;
+    stars = 0;
+    questionNumber = 0;
+
+    document.getElementById("setupScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.remove("hidden");
+
+    updateStats();
+    nextQuestion();
+
+}
+
+// GENERATE QUESTION
+
+function nextQuestion() {
+
+    if (questionNumber >= totalQuestions) {
+        finishGame();
+        return;
+    }
+
+    locked = false;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("questionCount").textContent =
+        `${questionNumber + 1}/${totalQuestions}`;
+
+    document.getElementById("progressFill").style.width =
+        (questionNumber / totalQuestions * 100) + "%";
+
+    let available = levels[difficulty];
+
+    correctAnswer = available[
+        randomNumber(0, available.length - 1)
+    ];
+
+    document.getElementById("shapeDisplay").innerHTML =
+        shapeSVG(correctAnswer);
+
+    createAnswers(available);
+
+}
+
+// CREATE ANSWERS
+
+function createAnswers(available) {
+
+    let options = new Set([correctAnswer]);
+
+    while (options.size < 4) {
+
+        let randomShape = available[
+            randomNumber(0, available.length - 1)
+        ];
+
+        options.add(randomShape);
+
+    }
+
+    let shuffled = Array.from(options).sort(
+        () => Math.random() - 0.5
+    );
+
+    let answerBox = document.getElementById("answers");
+
+    answerBox.innerHTML = "";
+
+    shuffled.forEach(key => {
+
+        let button = document.createElement("button");
+
+        button.className = "answer-btn";
+
+        button.innerHTML =
+            shapeSVG(key) +
+            `<span>${shapes[key].name}</span>`;
+
+        button.setAttribute(
+            "aria-label",
+            shapes[key].name
+        );
+
+        button.onclick = () => checkAnswer(key, button);
+
+        answerBox.appendChild(button);
+
+    });
+
+}
+
+// CHECK ANSWER
+
+function checkAnswer(value, selectedButton) {
+
+    if (locked) return;
+
+    locked = true;
+
+    let buttons = document.querySelectorAll(".answer-btn");
+
+    buttons.forEach(button => {
+
+        button.disabled = true;
+
+        if (button.textContent.trim() === shapes[correctAnswer].name) {
+            button.classList.add("correct");
+        }
+
+    });
+
+    let feedback = document.getElementById("feedback");
+
+    if (value === correctAnswer) {
+
+        score += 10;
+        stars++;
+
+        feedback.textContent = "🎉 Fantastic! Correct Shape!";
+        feedback.style.color = "#159B78";
+
+    } else {
+
+        selectedButton.classList.add("wrong");
+
+        feedback.textContent =
+            `😊 Good try! This is a ${shapes[correctAnswer].name}.`;
+
+        feedback.style.color = "#E46A5D";
+
+    }
+
+    questionNumber++;
+
+    updateStats();
+
+    setTimeout(nextQuestion, 1300);
+
+}
+
+// UPDATE SCORE
+
+function updateStats() {
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("stars").textContent = stars;
+
+}
+
+// FINISH GAME
+
+function finishGame() {
+
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    document.getElementById("progressFill").style.width = "100%";
+
+    document.getElementById("finalScore").textContent = score;
+
+    let starText;
+
+    if (score >= 90) {
+
+        starText = "⭐⭐⭐";
+
+        document.getElementById("resultMessage").textContent =
+            "Amazing! You are a Shape Superstar!";
+
+    } else if (score >= 60) {
+
+        starText = "⭐⭐";
+
+        document.getElementById("resultMessage").textContent =
+            "Great work! Keep learning new shapes!";
+
+    } else {
+
+        starText = "⭐";
+
+        document.getElementById("resultMessage").textContent =
+            "Good effort! Practise again and become a champion!";
+
+    }
+
+    document.getElementById("finalStars").textContent = starText;
+
+}
+
+// PLAY AGAIN
+
+function showSetup() {
+
+    document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("setupScreen").classList.remove("hidden");
+
+}
+
+// HOME
+
+function goHome() {
+    window.location.href = "color-cosmos.html";
+}
+
+</script>
+
+</body>
+</html>
