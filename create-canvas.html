@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29265B">
+
+<title>Creative Canvas | Kids Fun World</title>
+
+<style>
+:root {
+    --purple: #8067E8;
+    --dark: #29265B;
+    --mint: #62DCC5;
+    --coral: #FF806E;
+    --yellow: #FFD166;
+    --bg: #F5F3FF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: bold;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.home-btn {
+    background: var(--mint);
+    color: var(--dark);
+    border: none;
+    padding: 11px 17px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.container {
+    width: min(950px, 95%);
+    margin: 22px auto;
+}
+
+.hero {
+    text-align: center;
+    color: white;
+    padding: 25px 12px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #8067E8, #5543B5);
+}
+
+.hero-icon {
+    font-size: 55px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 6vw, 36px);
+    margin: 8px 0;
+}
+
+.panel {
+    background: white;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #29265B12;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tool-btn {
+    border: 2px solid #E8E3FF;
+    background: #F8F6FF;
+    color: var(--dark);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-weight: bold;
+    min-height: 44px;
+}
+
+.tool-btn.active {
+    background: var(--mint);
+    border-color: #36BDA4;
+}
+
+.tool-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.color-title {
+    text-align: center;
+    font-weight: bold;
+    margin: 15px 0 10px;
+}
+
+.palette {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.color-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px #ddd;
+    padding: 0;
+}
+
+.color-btn.selected {
+    box-shadow: 0 0 0 4px var(--purple);
+    transform: scale(1.08);
+}
+
+.canvas-wrapper {
+    width: 100%;
+    border: 3px solid #E8E3FF;
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+    line-height: 0;
+}
+
+#drawingCanvas {
+    width: 100%;
+    height: clamp(300px, 65vw, 520px);
+    display: block;
+    background: white;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.brush-section {
+    text-align: center;
+    margin: 18px 0;
+}
+
+.brush-section label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input[type="range"] {
+    width: min(300px, 85%);
+    accent-color: var(--purple);
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.action-btn {
+    border: none;
+    border-radius: 13px;
+    padding: 14px 8px;
+    font-size: 15px;
+    font-weight: bold;
+    color: white;
+    background: var(--purple);
+    min-height: 48px;
+}
+
+.clear-btn {
+    background: var(--coral);
+}
+
+.save-btn {
+    background: #159B78;
+}
+
+.tip {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 17px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
+    .panel {
+        padding: 12px;
+    }
+
+    .toolbar {
+        gap: 7px;
+    }
+
+    .tool-btn {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .color-btn {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 KIDS FUN WORLD</div>
+    <button class="home-btn" onclick="goHome()">🏠 Home</button>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-icon">🖌️</div>
+        <h1>Creative Canvas</h1>
+        <p>Your imagination is your superpower. Draw something amazing!</p>
+    </section>
+
+    <section class="panel">
+
+        <h2 style="text-align:center;">🎨 My Drawing Studio</h2>
+
+        <!-- DRAWING TOOLS -->
+
+        <div class="toolbar">
+
+            <button class="tool-btn active"
+            id="penBtn" onclick="setTool('pen')">
+                ✏️ Pen
+            </button>
+
+            <button class="tool-btn"
+            id="eraserBtn" onclick="setTool('eraser')">
+                🧽 Eraser
+            </button>
+
+            <button class="tool-btn"
+            id="undoBtn" onclick="undoDrawing()" disabled>
+                ↩️ Undo
+            </button>
+
+            <button class="tool-btn"
+            id="redoBtn" onclick="redoDrawing()" disabled>
+                ↪️ Redo
+            </button>
+
+        </div>
+
+        <!-- COLOUR PALETTE -->
+
+        <div class="color-title">🌈 Choose Your Colour</div>
+
+        <div class="palette" id="palette">
+
+            <button class="color-btn selected"
+            style="background:#FF0000"
+            data-color="#FF0000"
+            aria-label="Red"></button>
+
+            <button class="color-btn"
+            style="background:#FF8C00"
+            data-color="#FF8C00"
+            aria-label="Orange"></button>
+
+            <button class="color-btn"
+            style="background:#FFD700"
+            data-color="#FFD700"
+            aria-label="Yellow"></button>
+
+            <button class="color-btn"
+            style="background:#008000"
+            data-color="#008000"
+            aria-label="Green"></button>
+
+            <button class="color-btn"
+            style="background:#0000FF"
+            data-color="#0000FF"
+            aria-label="Blue"></button>
+
+            <button class="color-btn"
+            style="background:#800080"
+            data-color="#800080"
+            aria-label="Purple"></button>
+
+            <button class="color-btn"
+            style="background:#FF69B4"
+            data-color="#FF69B4"
+            aria-label="Pink"></button>
+
+            <button class="color-btn"
+            style="background:#000000"
+            data-color="#000000"
+            aria-label="Black"></button>
+
+            <button class="color-btn"
+            style="background:#8B4513"
+            data-color="#8B4513"
+            aria-label="Brown"></button>
+
+        </div>
+
+        <!-- BRUSH SIZE -->
+
+        <div class="brush-section">
+
+            <label for="brushSize">
+                🖌️ Brush Size:
+                <span id="brushValue">6</span>
+            </label>
+
+            <input
+                type="range"
+                id="brushSize"
+                min="2"
+                max="35"
+                value="6">
+
+        </div>
+
+        <!-- CANVAS -->
+
+        <div class="canvas-wrapper">
+
+            <canvas id="drawingCanvas"
+            aria-label="Drawing area. Use your finger or mouse to draw."></canvas>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="action-buttons" style="margin-top:15px;">
+
+            <button class="action-btn"
+            onclick="addBackground('#FFF4D6')">
+                🌞 Warm Background
+            </button>
+
+            <button class="action-btn"
+            onclick="addBackground('#E8F5FF')">
+                ☁️ Sky Background
+            </button>
+
+            <button class="action-btn clear-btn"
+            onclick="clearCanvas()">
+                🗑️ Clear Drawing
+            </button>
+
+            <button class="action-btn save-btn"
+            onclick="saveDrawing()">
+                💾 Save Artwork
+            </button>
+
+        </div>
+
+        <p class="tip">
+            💡 Tip: Use your finger to draw. Select different colours
+            and brush sizes to create your masterpiece!
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    © Kids Fun World | Every Play Opens a New World 🌎
+</footer>
+
+<script>
+
+const canvas = document.getElementById("drawingCanvas");
+const ctx = canvas.getContext("2d");
+
+let currentColor = "#FF0000";
+let brushSize = 6;
+let currentTool = "pen";
+let isDrawing = false;
+
+let undoStack = [];
+let redoStack = [];
+
+let canvasWidth = 0;
+let canvasHeight = 0;
+
+let lastX = 0;
+let lastY = 0;
+
+// INITIALISE CANVAS
+
+function initialiseCanvas() {
+
+    const rect = canvas.getBoundingClientRect();
+
+    const oldCanvas = document.createElement("canvas");
+
+    if (canvas.width > 0 && canvas.height > 0) {
+        oldCanvas.width = canvas.width;
+        oldCanvas.height = canvas.height;
+        oldCanvas.getContext("2d").drawImage(canvas,0,0);
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvasWidth = rect.width;
+    canvasHeight = rect.height;
+
+    canvas.width = Math.round(canvasWidth * dpr);
+    canvas.height = Math.round(canvasHeight * dpr);
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0,0,canvasWidth,canvasHeight);
+
+    if (oldCanvas.width > 0) {
+        ctx.drawImage(
+            oldCanvas,
+            0,
+            0,
+            oldCanvas.width,
+            oldCanvas.height,
+            0,
+            0,
+            canvasWidth,
+            canvasHeight
+        );
+    }
+
+    updateHistoryButtons();
+
+}
+
+initialiseCanvas();
+
+// SAVE CURRENT STATE
+
+function saveState() {
+
+    undoStack.push(canvas.toDataURL());
+
+    if (undoStack.length > 20) {
+        undoStack.shift();
+    }
+
+    redoStack = [];
+
+    updateHistoryButtons();
+
+}
+
+// RESTORE IMAGE
+
+function restoreImage(data) {
+
+    const image = new Image();
+
+    image.onload = function() {
+
+        ctx.clearRect(0,0,canvasWidth,canvasHeight);
+
+        ctx.drawImage(
+            image,
+            0,
+            0,
+            canvasWidth,
+            canvasHeight
+        );
+
+    };
+
+    image.src = data;
+
+}
+
+// UNDO
+
+function undoDrawing() {
+
+    if (undoStack.length === 0) return;
+
+    redoStack.push(canvas.toDataURL());
+
+    const previous = undoStack.pop();
+
+    restoreImage(previous);
+
+    updateHistoryButtons();
+
+}
+
+// REDO
+
+function redoDrawing() {
+
+    if (redoStack.length === 0) return;
+
+    undoStack.push(canvas.toDataURL());
+
+    const next = redoStack.pop();
+
+    restoreImage(next);
+
+    updateHistoryButtons();
+
+}
+
+// UPDATE UNDO / REDO BUTTONS
+
+function updateHistoryButtons() {
+
+    document.getElementById("undoBtn").disabled =
+        undoStack.length === 0;
+
+    document.getElementById("redoBtn").disabled =
+        redoStack.length === 0;
+
+}
+
+// CHOOSE COLOUR
+
+document.querySelectorAll(".color-btn").forEach(button => {
+
+    button.addEventListener("click",function() {
+
+        currentColor = this.dataset.color;
+
+        document.querySelectorAll(".color-btn").forEach(btn => {
+            btn.classList.remove("selected");
+        });
+
+        this.classList.add("selected");
+
+        setTool("pen");
+
+    });
+
+});
+
+// CHOOSE TOOL
+
+function setTool(tool) {
+
+    currentTool = tool;
+
+    document.getElementById("penBtn").classList.toggle(
+        "active",
+        tool === "pen"
+    );
+
+    document.getElementById("eraserBtn").classList.toggle(
+        "active",
+        tool === "eraser"
+    );
+
+}
+
+// BRUSH SIZE
+
+document.getElementById("brushSize").addEventListener(
+    "input",
+    function() {
+
+        brushSize = Number(this.value);
+
+        document.getElementById("brushValue").textContent =
+            brushSize;
+
+    }
+);
+
+// POINTER POSITION
+
+function getPosition(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top
+    };
+
+}
+
+// START DRAWING
+
+canvas.addEventListener("pointerdown",function(event) {
+
+    event.preventDefault();
+
+    saveState();
+
+    isDrawing = true;
+
+    canvas.setPointerCapture(event.pointerId);
+
+    const pos = getPosition(event);
+
+    lastX = pos.x;
+    lastY = pos.y;
+
+    ctx.beginPath();
+
+    ctx.arc(lastX,lastY,brushSize/2,0,Math.PI*2);
+
+    ctx.fillStyle =
+        currentTool === "eraser" ? "#FFFFFF" : currentColor;
+
+    ctx.fill();
+
+});
+
+// DRAW
+
+canvas.addEventListener("pointermove",function(event) {
+
+    if (!isDrawing) return;
+
+    event.preventDefault();
+
+    const pos = getPosition(event);
+
+    ctx.beginPath();
+
+    ctx.moveTo(lastX,lastY);
+
+    ctx.lineTo(pos.x,pos.y);
+
+    ctx.lineWidth = brushSize;
+
+    ctx.lineCap = "round";
+
+    ctx.lineJoin = "round";
+
+    ctx.strokeStyle =
+        currentTool === "eraser" ? "#FFFFFF" : currentColor;
+
+    ctx.stroke();
+
+    lastX = pos.x;
+    lastY = pos.y;
+
+});
+
+// STOP DRAWING
+
+function stopDrawing() {
+    isDrawing = false;
+}
+
+canvas.addEventListener("pointerup",stopDrawing);
+canvas.addEventListener("pointercancel",stopDrawing);
+canvas.addEventListener("lostpointercapture",stopDrawing);
+
+// CLEAR CANVAS
+
+function clearCanvas() {
+
+    if (!confirm("Do you want to clear your drawing?")) {
+        return;
+    }
+
+    saveState();
+
+    ctx.clearRect(0,0,canvasWidth,canvasHeight);
+
+    ctx.fillStyle = "#FFFFFF";
+
+    ctx.fillRect(0,0,canvasWidth,canvasHeight);
+
+}
+
+// CHANGE BACKGROUND
+
+function addBackground(color) {
+
+    saveState();
+
+    const oldImage = new Image();
+
+    oldImage.src = canvas.toDataURL();
+
+    oldImage.onload = function() {
+
+        ctx.fillStyle = color;
+
+        ctx.fillRect(0,0,canvasWidth,canvasHeight);
+
+        ctx.drawImage(
+            oldImage,
+            0,
+            0,
+            canvasWidth,
+            canvasHeight
+        );
+
+    };
+
+}
+
+// SAVE ARTWORK
+
+function saveDrawing() {
+
+    const link = document.createElement("a");
+
+    link.download = "My-Creative-Artwork.png";
+
+    link.href = canvas.toDataURL("image/png");
+
+    link.click();
+
+}
+
+// HANDLE SCREEN RESIZE
+
+let resizeTimer;
+
+window.addEventListener("resize",function() {
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(initialiseCanvas,200);
+
+});
+
+// HOME
+
+function goHome() {
+    window.location.href = "color-cosmos.html";
+}
+
+</script>
+
+</body>
+</html>
