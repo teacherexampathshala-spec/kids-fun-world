@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29265B">
+
+<title>Color Cosmos | Kids Fun World</title>
+
+<style>
+:root {
+    --purple: #8067E8;
+    --dark: #29265B;
+    --mint: #62DCC5;
+    --yellow: #FFD166;
+    --coral: #FF806E;
+    --pink: #FF83B5;
+    --blue: #67B7F7;
+    --bg: #F5F3FF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    font-size: clamp(16px, 4vw, 23px);
+    font-weight: bold;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.home-btn {
+    border: none;
+    background: var(--mint);
+    color: var(--dark);
+    padding: 10px 17px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.container {
+    width: min(1000px, 94%);
+    margin: 25px auto;
+}
+
+.hero {
+    background: linear-gradient(135deg, #8067E8, #5543B5);
+    color: white;
+    padding: 35px 20px;
+    border-radius: 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-icon {
+    font-size: 65px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    margin: 10px 0;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.section-title {
+    text-align: center;
+    margin: 35px 0 20px;
+}
+
+.section-title h2 {
+    font-size: clamp(23px, 5vw, 30px);
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: #777;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.game-card {
+    background: white;
+    border-radius: 20px;
+    padding: 22px 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px #29265B12;
+    transition: transform .2s;
+    border-bottom: 5px solid var(--purple);
+}
+
+.game-card:nth-child(2) {
+    border-color: var(--coral);
+}
+
+.game-card:nth-child(3) {
+    border-color: var(--mint);
+}
+
+.game-card:nth-child(4) {
+    border-color: var(--yellow);
+}
+
+.game-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 12px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.game-card:nth-child(1) .game-icon {
+    background: #EEE8FF;
+}
+
+.game-card:nth-child(2) .game-icon {
+    background: #FFE9E4;
+}
+
+.game-card:nth-child(3) .game-icon {
+    background: #DDFBF3;
+}
+
+.game-card:nth-child(4) .game-icon {
+    background: #FFF4D5;
+}
+
+.game-card h3 {
+    margin: 8px 0;
+    font-size: 21px;
+}
+
+.game-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 42px;
+}
+
+.play-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--purple);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.game-card:nth-child(2) .play-btn {
+    background: var(--coral);
+}
+
+.game-card:nth-child(3) .play-btn {
+    background: #36BDA4;
+}
+
+.game-card:nth-child(4) .play-btn {
+    background: #E7A900;
+    color: var(--dark);
+}
+
+.learning-box {
+    background: linear-gradient(135deg, #DDFBF3, #FFF4D5);
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.learning-box h2 {
+    margin-top: 0;
+}
+
+.learning-box p {
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card {
+        padding: 20px 15px;
+    }
+
+    .hero {
+        padding: 28px 15px;
+    }
+}
+
+@media (min-width: 800px) {
+    .games-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 KIDS FUN WORLD</div>
+    <button class="home-btn" onclick="goHome()">🏠 Home</button>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-icon">🌈</div>
+
+        <h1>Welcome to Color Cosmos!</h1>
+
+        <p>
+            A magical universe of colours, shapes and creativity.
+            Explore, play and let your imagination shine!
+        </p>
+    </section>
+
+    <section class="section-title">
+        <h2>✨ Explore Your Games</h2>
+        <p>Choose a game and start your colourful adventure!</p>
+    </section>
+
+    <section class="games-grid">
+
+        <!-- GAME 1 -->
+        <article class="game-card">
+
+            <div class="game-icon">🎨</div>
+
+            <h3>Color Splash</h3>
+
+            <p>
+                Discover colours and learn to identify
+                different shades.
+            </p>
+
+            <a class="play-btn" href="color-splash.html">
+                Play Now →
+            </a>
+
+        </article>
+
+        <!-- GAME 2 -->
+        <article class="game-card">
+
+            <div class="game-icon">🔷</div>
+
+            <h3>Shape Matcher</h3>
+
+            <p>
+                Match circles, squares, triangles
+                and many more shapes.
+            </p>
+
+            <a class="play-btn" href="shape-matcher.html">
+                Play Now →
+            </a>
+
+        </article>
+
+        <!-- GAME 3 -->
+        <article class="game-card">
+
+            <div class="game-icon">🔍</div>
+
+            <h3>Color Detective</h3>
+
+            <p>
+                Become a colour detective and
+                find the correct colour.
+            </p>
+
+            <a class="play-btn" href="color-detective.html">
+                Play Now →
+            </a>
+
+        </article>
+
+        <!-- GAME 4 -->
+        <article class="game-card">
+
+            <div class="game-icon">🖌️</div>
+
+            <h3>Creative Canvas</h3>
+
+            <p>
+                Draw, paint and create your own
+                colourful artwork.
+            </p>
+
+            <a class="play-btn" href="creative-canvas.html">
+                Play Now →
+            </a>
+
+        </article>
+
+    </section>
+
+    <section class="learning-box">
+
+        <h2>🌟 Learn Through Creativity</h2>
+
+        <p>
+            Colours and shapes are everywhere!
+            Explore the world around you, recognise
+            patterns and express your creativity
+            through playful activities.
+        </p>
+
+        <div style="font-size:35px;">
+            🔴 🟡 🔵 🟢 🟣 🟠
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © Kids Fun World | Every Play Opens a New World 🌎
+</footer>
+
+<script>
+function goHome() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
