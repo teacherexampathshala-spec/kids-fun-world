@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29265B">
+<title>Color Detective | Kids Fun World</title>
+
+<style>
+:root {
+    --purple:#8067E8;
+    --dark:#29265B;
+    --mint:#62DCC5;
+    --coral:#FF806E;
+    --yellow:#FFD166;
+    --bg:#F5F3FF;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+header {
+    background:var(--dark);
+    color:white;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.logo { font-size:clamp(16px,4vw,22px);font-weight:bold; }
+
+button { font-family:inherit;cursor:pointer; }
+
+.home-btn {
+    background:var(--mint);
+    color:var(--dark);
+    border:0;
+    padding:11px 17px;
+    border-radius:25px;
+    font-weight:bold;
+}
+
+.container { width:min(850px,94%);margin:25px auto; }
+
+.hero {
+    background:linear-gradient(135deg,#8067E8,#5543B5);
+    color:white;
+    text-align:center;
+    padding:28px 15px;
+    border-radius:22px;
+}
+
+.hero-icon { font-size:58px; }
+.hero h1 { font-size:clamp(27px,6vw,36px);margin:8px 0; }
+
+.panel {
+    background:white;
+    padding:22px;
+    margin-top:20px;
+    border-radius:20px;
+    box-shadow:0 5px 20px #29265B12;
+}
+
+h2 { text-align:center; }
+
+.levels {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.level-btn {
+    padding:17px 5px;
+    border:2px solid #E8E3FF;
+    background:#F8F6FF;
+    color:var(--dark);
+    border-radius:15px;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.level-btn.selected {
+    background:var(--mint);
+    border-color:#36BDA4;
+}
+
+.start-btn {
+    width:100%;
+    margin-top:20px;
+    padding:16px;
+    border:0;
+    border-radius:15px;
+    background:var(--coral);
+    color:white;
+    font-size:19px;
+    font-weight:bold;
+}
+
+.stats {
+    display:flex;
+    justify-content:space-around;
+    gap:8px;
+}
+
+.stat {
+    flex:1;
+    min-width:80px;
+    padding:12px 5px;
+    background:#F3F0FF;
+    border-radius:12px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.progress {
+    height:12px;
+    background:#EAE7F5;
+    border-radius:20px;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.progress-fill {
+    height:100%;
+    width:0;
+    background:var(--mint);
+    transition:width .3s;
+}
+
+.instruction {
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+.puzzle {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:25px auto;
+    min-height:120px;
+}
+
+.color-tile {
+    width:clamp(55px,16vw,85px);
+    height:clamp(55px,16vw,85px);
+    border-radius:16px;
+    border:4px solid white;
+    box-shadow:0 3px 12px #29265B20;
+}
+
+.missing-tile {
+    background:#F3F0FF;
+    border:4px dashed var(--purple);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+}
+
+.pattern {
+    font-size:clamp(25px,7vw,40px);
+    font-weight:bold;
+    text-align:center;
+    margin:25px 0;
+    line-height:1.8;
+}
+
+.answers {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+}
+
+.answer-btn {
+    min-height:75px;
+    padding:14px 8px;
+    border:2px solid #E7E2FF;
+    background:#F8F6FF;
+    border-radius:15px;
+    color:var(--dark);
+    font-size:18px;
+    font-weight:bold;
+}
+
+.answer-btn:disabled { cursor:default;opacity:.9; }
+.answer-btn.correct { background:#C9F7E9;border-color:#36BDA4; }
+.answer-btn.wrong { background:#FFE0DB;border-color:var(--coral); }
+
+.feedback {
+    min-height:30px;
+    text-align:center;
+    font-size:19px;
+    font-weight:bold;
+    margin-top:18px;
+}
+
+.hidden { display:none !important; }
+
+.result { text-align:center; }
+.result-icon { font-size:65px; }
+.result-stars { font-size:40px;margin:15px; }
+.play-again { background:var(--purple); }
+
+footer {
+    text-align:center;
+    padding:20px;
+    color:#777;
+    font-size:13px;
+}
+
+@media(max-width:480px) {
+    .levels { grid-template-columns:1fr; }
+    .panel { padding:16px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * { transition:none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 KIDS FUN WORLD</div>
+    <button class="home-btn" onclick="goHome()">🏠 Home</button>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <div class="hero-icon">🕵️</div>
+    <h1>Color Detective</h1>
+    <p>Find clues, solve colour puzzles and become a Colour Detective!</p>
+</section>
+
+<!-- SETUP -->
+
+<section class="panel" id="setupScreen">
+
+    <h2>🔍 Choose Your Challenge</h2>
+
+    <div class="levels">
+
+        <button class="level-btn selected"
+        data-level="easy" onclick="selectLevel(this)">
+            🌱 Easy<br><small>Odd Colour</small>
+        </button>
+
+        <button class="level-btn"
+        data-level="medium" onclick="selectLevel(this)">
+            ⭐ Medium<br><small>Missing Colour</small>
+        </button>
+
+        <button class="level-btn"
+        data-level="advanced" onclick="selectLevel(this)">
+            🔥 Advanced<br><small>Colour Patterns</small>
+        </button>
+
+    </div>
+
+    <button class="start-btn" onclick="startGame()">
+        🚀 Start Detecting
+    </button>
+
+</section>
+
+<!-- GAME -->
+
+<section class="panel hidden" id="gameScreen">
+
+    <div class="stats">
+
+        <div class="stat">
+            ⭐ Score<br><span id="score">0</span>
+        </div>
+
+        <div class="stat">
+            📝 Question<br><span id="questionCount">1/10</span>
+        </div>
+
+        <div class="stat">
+            🌟 Stars<br><span id="stars">0</span>
+        </div>
+
+    </div>
+
+    <div class="progress">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="instruction" id="instruction"></div>
+
+    <div id="puzzle"></div>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+</section>
+
+<!-- RESULT -->
+
+<section class="panel result hidden" id="resultScreen">
+
+    <div class="result-icon">🏆</div>
+
+    <h2>Colour Detective Champion!</h2>
+
+    <div class="result-stars" id="finalStars">⭐⭐⭐</div>
+
+    <h3>Your Score: <span id="finalScore">0</span>/100</h3>
+
+    <p id="resultMessage"></p>
+
+    <button class="start-btn play-again" onclick="showSetup()">
+        🔄 Play Again
+    </button>
+
+    <button class="start-btn" onclick="goHome()">
+        🏠 Back to Color Cosmos
+    </button>
+
+</section>
+
+</main>
+
+<footer>
+    © Kids Fun World | Every Play Opens a New World 🌎
+</footer>
+
+<script>
+
+const colorData = [
+    {name:"Red",code:"#FF0000"},
+    {name:"Blue",code:"#0000FF"},
+    {name:"Yellow",code:"#FFD700"},
+    {name:"Green",code:"#008000"},
+    {name:"Orange",code:"#FF8C00"},
+    {name:"Pink",code:"#FF69B4"},
+    {name:"Purple",code:"#800080"},
+    {name:"Brown",code:"#8B4513"},
+    {name:"Cyan",code:"#00BCD4"},
+    {name:"Magenta",code:"#FF00FF"},
+    {name:"Teal",code:"#008080"},
+    {name:"Violet",code:"#8F00FF"}
+];
+
+let difficulty = "easy";
+let score = 0;
+let stars = 0;
+let questionNumber = 0;
+let correctAnswer = "";
+let locked = false;
+
+const totalQuestions = 10;
+
+// RANDOM NUMBER
+
+function randomNumber(min,max) {
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+// SHUFFLE
+
+function shuffle(array) {
+    return [...array].sort(() => Math.random()-.5);
+}
+
+// SELECT LEVEL
+
+function selectLevel(button) {
+
+    difficulty = button.dataset.level;
+
+    document.querySelectorAll(".level-btn").forEach(btn => {
+        btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+}
+
+// START GAME
+
+function startGame() {
+
+    score = 0;
+    stars = 0;
+    questionNumber = 0;
+
+    document.getElementById("setupScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.remove("hidden");
+
+    updateStats();
+    nextQuestion();
+
+}
+
+// NEXT QUESTION
+
+function nextQuestion() {
+
+    if(questionNumber >= totalQuestions) {
+        finishGame();
+        return;
+    }
+
+    locked = false;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("questionCount").textContent =
+        `${questionNumber+1}/${totalQuestions}`;
+
+    document.getElementById("progressFill").style.width =
+        (questionNumber/totalQuestions*100)+"%";
+
+    if(difficulty === "easy") {
+        generateOddColor();
+    }
+
+    else if(difficulty === "medium") {
+        generateMissingColor();
+    }
+
+    else {
+        generatePattern();
+    }
+
+}
+
+// EASY: FIND THE ODD COLOUR
+
+function generateOddColor() {
+
+    document.getElementById("instruction").textContent =
+        "🔍 Find the colour that is different!";
+
+    let group = shuffle(colorData).slice(0,3);
+
+    let odd = colorData.filter(
+        c => !group.some(g => g.name === c.name)
+    );
+
+    let different = odd[randomNumber(0,odd.length-1)];
+
+    let tiles = [...group,...group,different];
+
+    let mixed = shuffle(tiles);
+
+    document.getElementById("puzzle").innerHTML =
+        `<div class="puzzle">${
+            mixed.map(c =>
+                `<div class="color-tile"
+                style="background:${c.code}"
+                aria-label="${c.name}"></div>`
+            ).join("")
+        }</div>`;
+
+    correctAnswer = different.name;
+
+    createAnswers([different,...group]);
+
+}
+
+// MEDIUM: FIND THE MISSING COLOUR
+
+function generateMissingColor() {
+
+    document.getElementById("instruction").textContent =
+        "🧩 Which colour is missing?";
+
+    let group = shuffle(colorData).slice(0,4);
+
+    let missing = group[randomNumber(0,3)];
+
+    let shown = group.filter(c => c.name !== missing.name);
+
+    document.getElementById("puzzle").innerHTML =
+        `<div class="puzzle">
+            ${shown.map(c =>
+                `<div class="color-tile"
+                style="background:${c.code}"></div>`
+            ).join("")}
+            <div class="color-tile missing-tile">?</div>
+        </div>`;
+
+    correctAnswer = missing.name;
+
+    createAnswers(group);
+
+}
+
+// ADVANCED: COLOUR PATTERN
+
+function generatePattern() {
+
+    document.getElementById("instruction").textContent =
+        "🧠 Complete the colour pattern!";
+
+    let group = shuffle(colorData).slice(0,3);
+
+    let sequence = [
+        group[0],
+        group[1],
+        group[0],
+        group[1],
+        group[0]
+    ];
+
+    correctAnswer = group[1].name;
+
+    document.getElementById("puzzle").innerHTML =
+        `<div class="pattern">
+        ${sequence.map(c =>
+            `<span style="color:${c.code}">●</span>`
+        ).join(" ")}
+        <span style="color:#8067E8">?</span>
+        </div>`;
+
+    createAnswers([
+        group[1],
+        group[0],
+        group[2],
+        colorData[randomNumber(3,11)]
+    ]);
+
+}
+
+// CREATE ANSWERS
+
+function createAnswers(options) {
+
+    let unique = new Map();
+
+    options.forEach(c => unique.set(c.name,c));
+
+    if(!unique.has(correctAnswer)) {
+        let correct = colorData.find(
+            c => c.name === correctAnswer
+        );
+        unique.set(correctAnswer,correct);
+    }
+
+    let choices = shuffle([...unique.values()]).slice(0,4);
+
+    const answerBox = document.getElementById("answers");
+
+    answerBox.innerHTML = "";
+
+    choices.forEach(color => {
+
+        let button = document.createElement("button");
+
+        button.className = "answer-btn";
+        button.textContent = color.name;
+
+        button.onclick = () => checkAnswer(color.name,button);
+
+        answerBox.appendChild(button);
+
+    });
+
+}
+
+// CHECK ANSWER
+
+function checkAnswer(value,button) {
+
+    if(locked) return;
+
+    locked = true;
+
+    document.querySelectorAll(".answer-btn").forEach(btn => {
+
+        btn.disabled = true;
+
+        if(btn.textContent === correctAnswer) {
+            btn.classList.add("correct");
+        }
+
+    });
+
+    let feedback = document.getElementById("feedback");
+
+    if(value === correctAnswer) {
+
+        score += 10;
+        stars++;
+
+        feedback.textContent = "🎉 Brilliant detective work!";
+
+        feedback.style.color = "#159B78";
+
+    } else {
+
+        button.classList.add("wrong");
+
+        feedback.textContent =
+            `😊 Good try! The answer is ${correctAnswer}.`;
+
+        feedback.style.color = "#E46A5D";
+
+    }
+
+    questionNumber++;
+
+    updateStats();
+
+    setTimeout(nextQuestion,1300);
+
+}
+
+// UPDATE STATS
+
+function updateStats() {
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("stars").textContent = stars;
+
+}
+
+// FINISH GAME
+
+function finishGame() {
+
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    document.getElementById("progressFill").style.width = "100%";
+
+    document.getElementById("finalScore").textContent = score;
+
+    let starText;
+
+    if(score >= 90) {
+
+        starText = "⭐⭐⭐";
+
+        document.getElementById("resultMessage").textContent =
+            "Amazing! You are a Colour Detective Superstar!";
+
+    } else if(score >= 60) {
+
+        starText = "⭐⭐";
+
+        document.getElementById("resultMessage").textContent =
+            "Great job! Keep solving colour mysteries!";
+
+    } else {
+
+        starText = "⭐";
+
+        document.getElementById("resultMessage").textContent =
+            "Good effort! Try again and become a champion!";
+
+    }
+
+    document.getElementById("finalStars").textContent = starText;
+
+}
+
+// PLAY AGAIN
+
+function showSetup() {
+
+    document.getElementById("resultScreen").classList.add("hidden");
+    document.getElementById("setupScreen").classList.remove("hidden");
+
+}
+
+// HOME
+
+function goHome() {
+    window.location.href = "color-cosmos.html";
+}
+
+</script>
+
+</body>
+</html>
