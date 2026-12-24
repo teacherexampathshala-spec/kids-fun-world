@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29265B">
+
+<title>Nature Quest | Kids Fun World</title>
+
+<style>
+:root {
+    --purple:#8067E8;
+    --dark:#29265B;
+    --mint:#62DCC5;
+    --coral:#FF806E;
+    --yellow:#FFD166;
+    --green:#43B581;
+    --bg:#F5F3FF;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+header {
+    background:var(--dark);
+    color:white;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.logo {
+    font-size:clamp(16px,4vw,22px);
+    font-weight:bold;
+}
+
+button {
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.home-btn {
+    background:var(--mint);
+    color:var(--dark);
+    border:0;
+    padding:11px 17px;
+    border-radius:25px;
+    font-weight:bold;
+}
+
+.container {
+    width:min(1100px,94%);
+    margin:25px auto;
+}
+
+.hero {
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,#43B581,#16845E);
+    color:white;
+    padding:35px 20px;
+    border-radius:25px;
+    text-align:center;
+}
+
+.hero-icon {
+    font-size:70px;
+}
+
+.hero h1 {
+    font-size:clamp(30px,6vw,42px);
+    margin:10px 0;
+}
+
+.hero p {
+    font-size:16px;
+    line-height:1.6;
+}
+
+.mascot {
+    font-size:48px;
+    margin-top:10px;
+}
+
+.section-title {
+    text-align:center;
+    margin:35px 0 20px;
+}
+
+.games-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+}
+
+.game-card {
+    background:white;
+    border-radius:20px;
+    padding:22px;
+    text-align:center;
+    box-shadow:0 5px 20px #29265B12;
+    border:2px solid transparent;
+    transition:transform .2s,border-color .2s;
+}
+
+.game-card:hover {
+    transform:translateY(-4px);
+    border-color:var(--mint);
+}
+
+.game-icon {
+    width:100px;
+    height:100px;
+    margin:0 auto 15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#E9F9F0;
+    border-radius:25px;
+    font-size:55px;
+}
+
+.game-card h3 {
+    margin:10px 0;
+    font-size:21px;
+}
+
+.game-card p {
+    color:#777;
+    line-height:1.5;
+    font-size:14px;
+    min-height:42px;
+}
+
+.play-btn {
+    width:100%;
+    background:var(--green);
+    color:white;
+    border:0;
+    border-radius:12px;
+    padding:13px;
+    font-size:16px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.coming-soon {
+    background:#999;
+}
+
+.learning-box {
+    background:#E4F8EF;
+    padding:22px;
+    border-radius:20px;
+    text-align:center;
+    margin-top:25px;
+    line-height:1.6;
+}
+
+footer {
+    text-align:center;
+    padding:25px;
+    color:#777;
+    font-size:13px;
+}
+
+@media(max-width:600px) {
+    .games-grid {
+        grid-template-columns:1fr;
+    }
+
+    .game-card {
+        padding:20px;
+    }
+
+    .hero {
+        padding:28px 15px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition:none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🚀 KIDS FUN WORLD</div>
+
+    <button class="home-btn" onclick="goHome()">
+        🏠 Home
+    </button>
+
+</header>
+
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-icon">🌳</div>
+
+        <h1>Welcome to Nature Quest!</h1>
+
+        <p>
+            Discover amazing animals, explore beautiful nature
+            and become a protector of our planet!
+        </p>
+
+        <div class="mascot">🐼 🦋 🌻</div>
+
+    </section>
+
+    <!-- GAMES -->
+
+    <h2 class="section-title">🌿 Explore Nature Games</h2>
+
+    <section class="games-grid">
+
+        <!-- GAME 1 -->
+
+        <article class="game-card">
+
+            <div class="game-icon">🐼</div>
+
+            <h3>Animal Explorer</h3>
+
+            <p>
+                Meet amazing animals and discover where they live.
+            </p>
+
+            <button class="play-btn"
+            onclick="openGame('animal-explorer.html')">
+                ▶ Play Now
+            </button>
+
+        </article>
+
+        <!-- GAME 2 -->
+
+        <article class="game-card">
+
+            <div class="game-icon">🐾</div>
+
+            <h3>Animal Match</h3>
+
+            <p>
+                Match animals with their correct pictures and names.
+            </p>
+
+            <button class="play-btn"
+            onclick="openGame('animal-match.html')">
+                ▶ Play Now
+            </button>
+
+        </article>
+
+        <!-- GAME 3 -->
+
+        <article class="game-card">
+
+            <div class="game-icon">🌱</div>
+
+            <h3>Plant Life Adventure</h3>
+
+            <p>
+                Discover seeds, roots, leaves and how plants grow.
+            </p>
+
+            <button class="play-btn"
+            onclick="openGame('plant-life-adventure.html')">
+                ▶ Play Now
+            </button>
+
+        </article>
+
+        <!-- GAME 4 -->
+
+        <article class="game-card">
+
+            <div class="game-icon">🌍</div>
+
+            <h3>Eco Hero</h3>
+
+            <p>
+                Learn how to protect nature and keep Earth clean.
+            </p>
+
+            <button class="play-btn"
+            onclick="openGame('eco-hero.html')">
+                ▶ Play Now
+            </button>
+
+        </article>
+
+    </section>
+
+    <!-- LEARNING MESSAGE -->
+
+    <section class="learning-box">
+
+        <h2>🌎 Be a Nature Hero!</h2>
+
+        <p>
+            Every animal matters. Every plant matters.
+            Every small action can help protect our beautiful planet.
+        </p>
+
+        <div style="font-size:35px;">
+            🌳 🐘 🐢 🌻 🦜
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    © Kids Fun World | Every Play Opens a New World 🌎
+
+</footer>
+
+<script>
+
+function goHome() {
+    window.location.href = "index.html";
+}
+
+function openGame(page) {
+    window.location.href = page;
+}
+
+</script>
+
+</body>
+</html>
