@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29265B">
+<title>Eco Hero | Kids Fun World</title>
+
+<style>
+:root {
+    --dark:#29265B;
+    --purple:#8067E8;
+    --mint:#62DCC5;
+    --green:#43B581;
+    --yellow:#FFD166;
+    --bg:#F5F3FF;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+header {
+    background:var(--dark);
+    color:white;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.logo {
+    font-size:19px;
+    font-weight:bold;
+}
+
+button {
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.home-btn {
+    background:var(--mint);
+    color:var(--dark);
+    border:0;
+    border-radius:25px;
+    padding:11px 16px;
+    font-weight:bold;
+}
+
+.container {
+    width:min(900px,94%);
+    margin:22px auto;
+}
+
+.hero {
+    background:linear-gradient(135deg,#43B581,#137B59);
+    color:white;
+    text-align:center;
+    padding:30px 18px;
+    border-radius:24px;
+}
+
+.hero-icon {
+    font-size:70px;
+}
+
+.hero h1 {
+    font-size:clamp(28px,6vw,42px);
+    margin:10px 0;
+}
+
+.hero p {
+    line-height:1.6;
+    max-width:600px;
+    margin:auto;
+}
+
+.section {
+    background:white;
+    padding:22px;
+    border-radius:20px;
+    margin-top:22px;
+    box-shadow:0 4px 15px #29265B10;
+}
+
+.section h2 {
+    text-align:center;
+    margin-top:0;
+}
+
+.mission-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:13px;
+}
+
+.mission-card {
+    background:#EAF8EF;
+    border-radius:16px;
+    padding:18px 10px;
+    text-align:center;
+}
+
+.mission-icon {
+    font-size:45px;
+}
+
+.mission-card h3 {
+    margin:8px 0;
+}
+
+.mission-card p {
+    color:#666;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.score-panel {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.score-box {
+    background:#F3F0FF;
+    border-radius:14px;
+    padding:13px 5px;
+    text-align:center;
+    font-size:13px;
+}
+
+.score-box strong {
+    display:block;
+    font-size:23px;
+    margin-top:5px;
+}
+
+.game-area {
+    text-align:center;
+}
+
+.progress {
+    background:#EAE7F5;
+    height:12px;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.progress-fill {
+    height:100%;
+    width:0;
+    background:var(--green);
+    transition:width .3s;
+}
+
+.mission-number {
+    color:var(--purple);
+    font-weight:bold;
+}
+
+.challenge-icon {
+    font-size:85px;
+    margin:15px 0;
+}
+
+.challenge-question {
+    font-size:20px;
+    font-weight:bold;
+    line-height:1.5;
+    margin:15px 0;
+}
+
+.options {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+    max-width:600px;
+    margin:18px auto;
+}
+
+.option-btn {
+    background:#F3F0FF;
+    border:2px solid #DDD5FF;
+    border-radius:14px;
+    padding:15px 8px;
+    font-size:15px;
+    font-weight:bold;
+    color:var(--dark);
+    min-height:58px;
+}
+
+.option-btn:disabled {
+    cursor:default;
+}
+
+.option-btn.correct {
+    background:#D7F8E7;
+    border-color:var(--green);
+}
+
+.option-btn.wrong {
+    background:#FFE0DC;
+    border-color:#FF806E;
+}
+
+.feedback {
+    min-height:30px;
+    font-weight:bold;
+    line-height:1.5;
+    margin:12px 0;
+}
+
+.action-btn {
+    background:var(--green);
+    color:white;
+    border:0;
+    border-radius:13px;
+    padding:14px 24px;
+    font-size:16px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.next-btn {
+    display:none;
+}
+
+.result {
+    display:none;
+    text-align:center;
+}
+
+.result-icon {
+    font-size:75px;
+}
+
+.result h2 {
+    font-size:28px;
+}
+
+.result-stars {
+    font-size:32px;
+    margin:15px;
+}
+
+.tips {
+    background:#FFF5D9;
+    border-radius:15px;
+    padding:17px;
+    margin-top:18px;
+    text-align:left;
+    line-height:1.8;
+}
+
+footer {
+    text-align:center;
+    padding:25px;
+    color:#777;
+    font-size:13px;
+}
+
+@media(max-width:400px) {
+    .options {
+        grid-template-columns:1fr;
+    }
+
+    .mission-grid {
+        grid-template-columns:1fr;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition:none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 KIDS FUN WORLD</div>
+    <button class="home-btn" onclick="goHome()">🏠 Home</button>
+</header>
+
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-icon">🌍</div>
+
+        <h1>Eco Hero</h1>
+
+        <p>
+            Hello, Planet Protector!
+            Complete exciting missions, make smart choices
+            and help keep our beautiful Earth healthy.
+        </p>
+
+        <div style="font-size:35px;margin-top:15px;">
+            🌳 🐢 💧 ♻️
+        </div>
+
+    </section>
+
+    <!-- LEARNING SECTION -->
+
+    <section class="section">
+
+        <h2>🌱 Your Eco Hero Missions</h2>
+
+        <div class="mission-grid">
+
+            <div class="mission-card">
+                <div class="mission-icon">♻️</div>
+                <h3>Recycle</h3>
+                <p>Learn how to sort waste and reuse materials.</p>
+            </div>
+
+            <div class="mission-card">
+                <div class="mission-icon">💧</div>
+                <h3>Save Water</h3>
+                <p>Use water wisely and avoid wasting it.</p>
+            </div>
+
+            <div class="mission-card">
+                <div class="mission-icon">🌳</div>
+                <h3>Save Trees</h3>
+                <p>Protect forests and plant more trees.</p>
+            </div>
+
+            <div class="mission-card">
+                <div class="mission-icon">🐢</div>
+                <h3>Protect Animals</h3>
+                <p>Keep wildlife safe and protect their habitats.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GAME -->
+
+    <section class="section game-area">
+
+        <h2>🏆 Planet Protector Challenge</h2>
+
+        <div class="score-panel">
+
+            <div class="score-box">
+                Mission
+                <strong id="missionCount">1/10</strong>
+            </div>
+
+            <div class="score-box">
+                🌟 Points
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="score-box">
+                🌍 Good Choices
+                <strong id="goodChoices">0</strong>
+            </div>
+
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div id="gameArea">
+
+            <div class="mission-number" id="missionNumber">
+                MISSION 1
+            </div>
+
+            <div class="challenge-icon" id="challengeIcon">💧</div>
+
+            <div class="challenge-question" id="question"></div>
+
+            <div class="options" id="options"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="action-btn next-btn" id="nextBtn"
+            onclick="nextMission()">
+                Next Mission ➜
+            </button>
+
+        </div>
+
+        <!-- RESULT -->
+
+        <div class="result" id="result">
+
+            <div class="result-icon">🌎</div>
+
+            <h2>You Are an Eco Hero!</h2>
+
+            <p id="resultMessage"></p>
+
+            <div class="result-stars" id="resultStars"></div>
+
+            <div class="tips">
+                <strong>🌱 Remember these eco-friendly habits:</strong>
+                <br>💧 Turn off taps when not needed.
+                <br>♻️ Reuse and recycle materials.
+                <br>🌳 Care for plants and trees.
+                <br>🐾 Respect animals and nature.
+                <br>🗑️ Put waste in the appropriate bins.
+            </div>
+
+            <button class="action-btn" onclick="restartGame()">
+                🔄 Play Again
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © Kids Fun World | Every Play Opens a New World 🌎
+</footer>
+
+<script>
+
+const missions = [
+
+    {
+        icon:"💧",
+        question:"You are brushing your teeth. What should you do?",
+        options:[
+            "Keep the tap running",
+            "Turn off the tap",
+            "Play with water",
+            "Fill the sink"
+        ],
+        answer:"Turn off the tap",
+        fact:"Turning off the tap helps save water."
+    },
+
+    {
+        icon:"🍌",
+        question:"Where should a banana peel usually go?",
+        options:[
+            "Food or compost bin",
+            "Ocean",
+            "Street",
+            "River"
+        ],
+        answer:"Food or compost bin",
+        fact:"Banana peels can break down and become compost."
+    },
+
+    {
+        icon:"🌳",
+        question:"What is a good way to help trees?",
+        options:[
+            "Break branches",
+            "Waste paper",
+            "Plant and care for trees",
+            "Damage roots"
+        ],
+        answer:"Plant and care for trees",
+        fact:"Trees provide habitats for wildlife and help our environment."
+    },
+
+    {
+        icon:"🐢",
+        question:"You see plastic litter near a pond. What should you do?",
+        options:[
+            "Throw more litter",
+            "Leave it in the water",
+            "Tell a trusted adult",
+            "Feed it to animals"
+        ],
+        answer:"Tell a trusted adult",
+        fact:"A trusted adult can help remove litter safely."
+    },
+
+    {
+        icon:"💡",
+        question:"You leave a room and nobody is inside. What should you do?",
+        options:[
+            "Leave all lights on",
+            "Switch off unnecessary lights",
+            "Turn on more lights",
+            "Ignore everything"
+        ],
+        answer:"Switch off unnecessary lights",
+        fact:"Saving electricity can help reduce energy waste."
+    },
+
+    {
+        icon:"🛍️",
+        question:"You go shopping. Which is a good choice?",
+        options:[
+            "Take a reusable bag",
+            "Use many plastic bags",
+            "Throw bags outside",
+            "Take a new bag for every item"
+        ],
+        answer:"Take a reusable bag",
+        fact:"Reusable bags can reduce the need for single-use bags."
+    },
+
+    {
+        icon:"🐦",
+        question:"You find a wild bird that seems injured. What should you do?",
+        options:[
+            "Chase it",
+            "Take it home",
+            "Tell a trusted adult",
+            "Throw things at it"
+        ],
+        answer:"Tell a trusted adult",
+        fact:"Wild animals need careful help from trained people."
+    },
+
+    {
+        icon:"♻️",
+        question:"Which item can commonly be recycled where accepted?",
+        options:[
+            "Clean paper",
+            "Food leftovers",
+            "Dirty tissues",
+            "Wet food waste"
+        ],
+        answer:"Clean paper",
+        fact:"Clean paper can often be recycled. Local recycling rules vary."
+    },
+
+    {
+        icon:"🚰",
+        question:"You notice a leaking tap at home. What should you do?",
+        options:[
+            "Ignore it",
+            "Tell an adult",
+            "Open it more",
+            "Waste more water"
+        ],
+        answer:"Tell an adult",
+        fact:"Fixing leaks helps prevent water waste."
+    },
+
+    {
+        icon:"🌍",
+        question:"Which action helps protect our planet?",
+        options:[
+            "Throw rubbish in rivers",
+            "Waste electricity",
+            "Reduce, reuse and recycle",
+            "Harm animals"
+        ],
+        answer:"Reduce, reuse and recycle",
+        fact:"Reducing waste, reusing items and recycling help the environment."
+    }
+
+];
+
+let currentMission = 0;
+let score = 0;
+let goodChoices = 0;
+let answered = false;
+
+function loadMission() {
+
+    answered = false;
+
+    const mission = missions[currentMission];
+
+    document.getElementById("missionCount").textContent =
+        (currentMission + 1) + "/" + missions.length;
+
+    document.getElementById("missionNumber").textContent =
+        "MISSION " + (currentMission + 1);
+
+    document.getElementById("challengeIcon").textContent =
+        mission.icon;
+
+    document.getElementById("question").textContent =
+        mission.question;
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("goodChoices").textContent =
+        goodChoices;
+
+    document.getElementById("progressFill").style.width =
+        (currentMission / missions.length * 100) + "%";
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("nextBtn").style.display = "none";
+
+    const options = document.getElementById("options");
+
+    options.innerHTML = "";
+
+    mission.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.className = "option-btn";
+        button.textContent = option;
+
+        button.addEventListener("click", () => {
+            checkAnswer(option,button);
+        });
+
+        options.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(answer,button) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const mission = missions[currentMission];
+
+    document.querySelectorAll(".option-btn")
+    .forEach(btn => {
+
+        btn.disabled = true;
+
+        if (btn.textContent === mission.answer) {
+            btn.classList.add("correct");
+        }
+
+    });
+
+    if (answer === mission.answer) {
+
+        score += 10;
+        goodChoices++;
+
+        document.getElementById("feedback").textContent =
+            "🌟 Excellent choice! " + mission.fact;
+
+    } else {
+
+        button.classList.add("wrong");
+
+        document.getElementById("feedback").textContent =
+            "😊 Good try! " + mission.fact;
+
+    }
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("goodChoices").textContent =
+        goodChoices;
+
+    const nextBtn = document.getElementById("nextBtn");
+
+    nextBtn.style.display = "inline-block";
+
+    nextBtn.textContent =
+        currentMission === missions.length - 1
+        ? "See My Result 🏆"
+        : "Next Mission ➜";
+
+}
+
+function nextMission() {
+
+    currentMission++;
+
+    if (currentMission >= missions.length) {
+
+        showResult();
+
+    } else {
+
+        loadMission();
+
+    }
+
+}
+
+function showResult() {
+
+    document.getElementById("gameArea").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("progressFill").style.width = "100%";
+
+    document.getElementById("resultMessage").textContent =
+        "You made " + goodChoices + " out of " +
+        missions.length + " eco-friendly choices and earned " +
+        score + " points!";
+
+    const stars = goodChoices >= 8
+        ? "⭐⭐⭐"
+        : goodChoices >= 5
+        ? "⭐⭐"
+        : "⭐";
+
+    document.getElementById("resultStars").textContent = stars;
+
+}
+
+function restartGame() {
+
+    currentMission = 0;
+    score = 0;
+    goodChoices = 0;
+
+    document.getElementById("gameArea").style.display = "block";
+
+    document.getElementById("result").style.display = "none";
+
+    loadMission();
+
+}
+
+function goHome() {
+    window.location.href = "nature-quest.html";
+}
+
+loadMission();
+
+</script>
+
+</body>
+</html>
