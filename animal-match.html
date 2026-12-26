@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29265B">
+<title>Animal Match | Kids Fun World</title>
+
+<style>
+:root {
+    --dark:#29265B;
+    --purple:#8067E8;
+    --mint:#62DCC5;
+    --green:#43B581;
+    --yellow:#FFD166;
+    --bg:#F5F3FF;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+header {
+    background:var(--dark);
+    color:white;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.logo {
+    font-size:19px;
+    font-weight:bold;
+}
+
+button {
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.home-btn {
+    background:var(--mint);
+    color:var(--dark);
+    border:0;
+    padding:11px 16px;
+    border-radius:25px;
+    font-weight:bold;
+}
+
+.container {
+    width:min(850px,94%);
+    margin:22px auto;
+}
+
+.hero {
+    background:linear-gradient(135deg,#62DCC5,#16845E);
+    color:white;
+    border-radius:23px;
+    padding:25px 15px;
+    text-align:center;
+}
+
+.hero-icon {
+    font-size:60px;
+}
+
+.hero h1 {
+    font-size:clamp(28px,6vw,38px);
+    margin:8px;
+}
+
+.hero p {
+    line-height:1.5;
+}
+
+.levels {
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:22px 0;
+}
+
+.level-btn {
+    background:white;
+    color:var(--dark);
+    border:2px solid var(--purple);
+    border-radius:25px;
+    padding:11px 20px;
+    font-weight:bold;
+}
+
+.level-btn.active {
+    background:var(--purple);
+    color:white;
+}
+
+.score-panel {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin:20px 0;
+}
+
+.score-box {
+    background:white;
+    padding:15px 5px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 3px 12px #29265B10;
+}
+
+.score-box strong {
+    display:block;
+    font-size:23px;
+    margin-top:5px;
+}
+
+.game-panel {
+    background:white;
+    padding:22px;
+    border-radius:22px;
+    text-align:center;
+    box-shadow:0 5px 20px #29265B12;
+}
+
+.instruction {
+    font-size:18px;
+    font-weight:bold;
+    margin:5px 0 18px;
+}
+
+.animal-display {
+    font-size:95px;
+    background:#E7F8F0;
+    border-radius:20px;
+    padding:20px;
+    width:170px;
+    max-width:100%;
+    margin:0 auto 20px;
+}
+
+.options {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+
+.option-btn {
+    background:#F3F0FF;
+    border:2px solid #DDD5FF;
+    border-radius:14px;
+    padding:16px 8px;
+    font-size:17px;
+    font-weight:bold;
+    color:var(--dark);
+    min-height:55px;
+}
+
+.option-btn.correct {
+    background:#D7F8E7;
+    border-color:var(--green);
+}
+
+.option-btn.wrong {
+    background:#FFE0DC;
+    border-color:#FF806E;
+}
+
+.option-btn:disabled {
+    cursor:default;
+}
+
+.feedback {
+    min-height:30px;
+    margin:17px 0 5px;
+    font-weight:bold;
+    font-size:17px;
+}
+
+.next-btn, .start-btn {
+    background:var(--green);
+    color:white;
+    border:0;
+    border-radius:13px;
+    padding:14px 25px;
+    font-size:16px;
+    font-weight:bold;
+    margin-top:12px;
+}
+
+.next-btn {
+    display:none;
+}
+
+.result {
+    display:none;
+    background:white;
+    border-radius:22px;
+    padding:25px;
+    text-align:center;
+    margin-top:20px;
+}
+
+.result-icon {
+    font-size:65px;
+}
+
+.result h2 {
+    font-size:27px;
+}
+
+footer {
+    text-align:center;
+    padding:25px;
+    color:#777;
+    font-size:13px;
+}
+
+@media(max-width:360px) {
+    .options {
+        grid-template-columns:1fr;
+    }
+
+    .score-box {
+        font-size:13px;
+    }
+
+    .score-box strong {
+        font-size:19px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition:none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 KIDS FUN WORLD</div>
+    <button class="home-btn" onclick="goHome()">🏠 Home</button>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-icon">🐾</div>
+        <h1>Animal Match</h1>
+        <p>
+            Look at the animal and choose its correct name.
+            Let's see how many you can match!
+        </p>
+    </section>
+
+    <div class="levels">
+        <button class="level-btn active"
+        onclick="startGame('Easy',this)">🌱 Easy</button>
+
+        <button class="level-btn"
+        onclick="startGame('Medium',this)">⭐ Medium</button>
+
+        <button class="level-btn"
+        onclick="startGame('Advanced',this)">🚀 Advanced</button>
+    </div>
+
+    <section class="score-panel">
+
+        <div class="score-box">
+            Question
+            <strong id="questionCount">1/10</strong>
+        </div>
+
+        <div class="score-box">
+            ⭐ Score
+            <strong id="score">0</strong>
+        </div>
+
+        <div class="score-box">
+            🎯 Matches
+            <strong id="matches">0</strong>
+        </div>
+
+    </section>
+
+    <section class="game-panel" id="gamePanel">
+
+        <div class="instruction">
+            Which animal is this?
+        </div>
+
+        <div class="animal-display" id="animalDisplay">
+            🦁
+        </div>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button class="next-btn" id="nextBtn"
+        onclick="nextQuestion()">
+            Next Animal ➜
+        </button>
+
+    </section>
+
+    <section class="result" id="result">
+
+        <div class="result-icon">🏆</div>
+
+        <h2>Great Job, Explorer!</h2>
+
+        <p id="resultMessage"></p>
+
+        <p id="resultStars" style="font-size:30px;"></p>
+
+        <button class="start-btn" onclick="restartGame()">
+            🔄 Play Again
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    © Kids Fun World | Every Play Opens a New World 🌎
+</footer>
+
+<script>
+
+const animals = [
+
+    {name:"Lion",emoji:"🦁"},
+    {name:"Elephant",emoji:"🐘"},
+    {name:"Monkey",emoji:"🐒"},
+    {name:"Tiger",emoji:"🐅"},
+    {name:"Dolphin",emoji:"🐬"},
+    {name:"Shark",emoji:"🦈"},
+    {name:"Cow",emoji:"🐄"},
+    {name:"Horse",emoji:"🐎"},
+    {name:"Camel",emoji:"🐪"},
+    {name:"Fox",emoji:"🦊"},
+    {name:"Octopus",emoji:"🐙"},
+    {name:"Rabbit",emoji:"🐰"},
+    {name:"Panda",emoji:"🐼"},
+    {name:"Giraffe",emoji:"🦒"},
+    {name:"Penguin",emoji:"🐧"},
+    {name:"Frog",emoji:"🐸"},
+    {name:"Bear",emoji:"🐻"},
+    {name:"Crocodile",emoji:"🐊"}
+];
+
+const levels = {
+    Easy: {
+        questions:5,
+        choices:3,
+        pool:animals.slice(0,8)
+    },
+    Medium: {
+        questions:8,
+        choices:4,
+        pool:animals.slice(0,14)
+    },
+    Advanced: {
+        questions:10,
+        choices:4,
+        pool:animals
+    }
+};
+
+let currentLevel = "Easy";
+let questions = [];
+let questionIndex = 0;
+let score = 0;
+let matches = 0;
+let answered = false;
+
+function shuffle(array) {
+
+    const copy = [...array];
+
+    for (let i = copy.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [copy[i],copy[j]] = [copy[j],copy[i]];
+
+    }
+
+    return copy;
+}
+
+function startGame(level,button) {
+
+    currentLevel = level;
+
+    document.querySelectorAll(".level-btn")
+    .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    resetGame();
+
+}
+
+function resetGame() {
+
+    const settings = levels[currentLevel];
+
+    questions = shuffle(settings.pool)
+    .slice(0,settings.questions);
+
+    questionIndex = 0;
+    score = 0;
+    matches = 0;
+
+    document.getElementById("result").style.display = "none";
+    document.getElementById("gamePanel").style.display = "block";
+
+    updateScore();
+    loadQuestion();
+
+}
+
+function updateScore() {
+
+    document.getElementById("questionCount").textContent =
+        Math.min(questionIndex + 1,questions.length) +
+        "/" + questions.length;
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("matches").textContent = matches;
+
+}
+
+function loadQuestion() {
+
+    answered = false;
+
+    const animal = questions[questionIndex];
+
+    document.getElementById("animalDisplay").textContent =
+        animal.emoji;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("nextBtn").style.display = "none";
+
+    const settings = levels[currentLevel];
+
+    const wrongAnswers = shuffle(
+        settings.pool.filter(item => item.name !== animal.name)
+    ).slice(0,settings.choices - 1);
+
+    const choices = shuffle([animal,...wrongAnswers]);
+
+    const options = document.getElementById("options");
+
+    options.innerHTML = "";
+
+    choices.forEach(choice => {
+
+        const button = document.createElement("button");
+
+        button.className = "option-btn";
+        button.textContent = choice.name;
+
+        button.addEventListener("click",() => {
+            checkAnswer(choice.name,button);
+        });
+
+        options.appendChild(button);
+
+    });
+
+    updateScore();
+
+}
+
+function checkAnswer(answer,button) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correct = questions[questionIndex].name;
+
+    const buttons = document.querySelectorAll(".option-btn");
+
+    buttons.forEach(btn => {
+
+        btn.disabled = true;
+
+        if (btn.textContent === correct) {
+            btn.classList.add("correct");
+        }
+
+    });
+
+    if (answer === correct) {
+
+        score += 10;
+        matches++;
+
+        document.getElementById("feedback").textContent =
+            "🎉 Excellent! Perfect Match!";
+
+    } else {
+
+        button.classList.add("wrong");
+
+        document.getElementById("feedback").textContent =
+            "😊 Good try! The correct answer is " + correct + ".";
+
+    }
+
+    updateScore();
+
+    const nextButton = document.getElementById("nextBtn");
+
+    nextButton.style.display = "inline-block";
+
+    nextButton.textContent =
+        questionIndex === questions.length - 1
+        ? "See Results 🏆"
+        : "Next Animal ➜";
+
+}
+
+function nextQuestion() {
+
+    questionIndex++;
+
+    if (questionIndex >= questions.length) {
+
+        showResult();
+
+    } else {
+
+        loadQuestion();
+
+    }
+
+}
+
+function showResult() {
+
+    document.getElementById("gamePanel").style.display = "none";
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    document.getElementById("resultMessage").textContent =
+        "You matched " + matches + " out of " +
+        questions.length + " animals and scored " +
+        score + " points!";
+
+    let stars = matches >= questions.length * 0.8
+        ? "⭐⭐⭐"
+        : matches >= questions.length * 0.5
+        ? "⭐⭐"
+        : "⭐";
+
+    document.getElementById("resultStars").textContent = stars;
+
+    result.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
+}
+
+function restartGame() {
+
+    resetGame();
+
+}
+
+function goHome() {
+
+    window.location.href = "nature-quest.html";
+
+}
+
+resetGame();
+
+</script>
+
+</body>
+</html>
