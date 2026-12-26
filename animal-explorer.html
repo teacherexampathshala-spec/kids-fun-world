@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29265B">
+
+<title>Animal Explorer | Kids Fun World</title>
+
+<style>
+:root {
+    --purple:#8067E8;
+    --dark:#29265B;
+    --mint:#62DCC5;
+    --green:#43B581;
+    --yellow:#FFD166;
+    --bg:#F5F3FF;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+header {
+    background:var(--dark);
+    color:white;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.logo {
+    font-size:19px;
+    font-weight:bold;
+}
+
+button {
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.home-btn {
+    border:0;
+    border-radius:25px;
+    padding:11px 17px;
+    background:var(--mint);
+    color:var(--dark);
+    font-weight:bold;
+}
+
+.container {
+    width:min(1050px,94%);
+    margin:22px auto;
+}
+
+.hero {
+    background:linear-gradient(135deg,#43B581,#16845E);
+    color:white;
+    border-radius:25px;
+    padding:28px 18px;
+    text-align:center;
+}
+
+.hero .icon {
+    font-size:65px;
+}
+
+.hero h1 {
+    font-size:clamp(27px,6vw,40px);
+    margin:10px 0;
+}
+
+.hero p {
+    line-height:1.6;
+    margin:0 auto;
+    max-width:600px;
+}
+
+.section-title {
+    text-align:center;
+    margin:30px 0 18px;
+}
+
+.filters {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-bottom:22px;
+}
+
+.filter-btn {
+    border:2px solid var(--purple);
+    color:var(--dark);
+    background:white;
+    border-radius:25px;
+    padding:10px 16px;
+    font-weight:bold;
+}
+
+.filter-btn.active {
+    background:var(--purple);
+    color:white;
+}
+
+.animal-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:15px;
+}
+
+.animal-card {
+    background:white;
+    border:2px solid transparent;
+    border-radius:20px;
+    padding:17px 12px;
+    text-align:center;
+    box-shadow:0 4px 15px #29265B10;
+    transition:transform .2s,border-color .2s;
+}
+
+.animal-card:hover {
+    transform:translateY(-3px);
+    border-color:var(--mint);
+}
+
+.animal-emoji {
+    font-size:55px;
+    margin:5px;
+}
+
+.animal-card h3 {
+    margin:7px 0;
+}
+
+.animal-card p {
+    color:#777;
+    font-size:13px;
+    margin:5px 0 12px;
+}
+
+.view-btn {
+    background:var(--green);
+    color:white;
+    border:0;
+    border-radius:12px;
+    padding:11px 15px;
+    font-weight:bold;
+    width:100%;
+}
+
+.details {
+    display:none;
+    background:white;
+    border-radius:22px;
+    padding:22px;
+    margin-top:25px;
+    text-align:center;
+    box-shadow:0 5px 20px #29265B15;
+}
+
+.details.show {
+    display:block;
+}
+
+.details-emoji {
+    font-size:85px;
+}
+
+.details h2 {
+    font-size:27px;
+    margin:8px 0;
+}
+
+.fact-box {
+    background:#E7F8F0;
+    border-radius:15px;
+    padding:15px;
+    margin:15px 0;
+    line-height:1.6;
+}
+
+.detail-buttons {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+}
+
+.detail-btn {
+    border:0;
+    border-radius:12px;
+    padding:12px 18px;
+    background:var(--purple);
+    color:white;
+    font-weight:bold;
+}
+
+.quiz-section {
+    background:#FFF5D9;
+    padding:22px;
+    border-radius:22px;
+    margin-top:30px;
+    text-align:center;
+}
+
+.quiz-section h2 {
+    margin-top:0;
+}
+
+.quiz-question {
+    font-size:20px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.quiz-options {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    max-width:500px;
+    margin:15px auto;
+}
+
+.option-btn {
+    border:2px solid #E5D9B7;
+    background:white;
+    border-radius:13px;
+    padding:14px 8px;
+    font-size:16px;
+    font-weight:bold;
+    color:var(--dark);
+}
+
+.option-btn:disabled {
+    opacity:.8;
+    cursor:default;
+}
+
+.feedback {
+    font-weight:bold;
+    min-height:25px;
+    margin:12px;
+}
+
+.next-btn {
+    display:none;
+    background:var(--dark);
+    color:white;
+    border:0;
+    border-radius:12px;
+    padding:13px 25px;
+    font-weight:bold;
+}
+
+footer {
+    text-align:center;
+    padding:25px;
+    color:#777;
+    font-size:13px;
+}
+
+@media(max-width:700px) {
+    .animal-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:360px) {
+    .animal-grid {
+        grid-template-columns:1fr;
+    }
+
+    .quiz-options {
+        grid-template-columns:1fr;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition:none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 KIDS FUN WORLD</div>
+    <button class="home-btn" onclick="goHome()">🏠 Home</button>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="icon">🦁</div>
+        <h1>Animal Explorer</h1>
+        <p>
+            Welcome, little explorer!
+            Meet amazing animals, discover their homes
+            and learn fascinating facts about them.
+        </p>
+    </section>
+
+    <h2 class="section-title">🌍 Choose an Animal Habitat</h2>
+
+    <div class="filters">
+        <button class="filter-btn active"
+        onclick="filterAnimals('All',this)">🌎 All</button>
+
+        <button class="filter-btn"
+        onclick="filterAnimals('Forest',this)">🌳 Forest</button>
+
+        <button class="filter-btn"
+        onclick="filterAnimals('Jungle',this)">🌴 Jungle</button>
+
+        <button class="filter-btn"
+        onclick="filterAnimals('Ocean',this)">🌊 Ocean</button>
+
+        <button class="filter-btn"
+        onclick="filterAnimals('Farm',this)">🚜 Farm</button>
+
+        <button class="filter-btn"
+        onclick="filterAnimals('Desert',this)">🏜️ Desert</button>
+    </div>
+
+    <section class="animal-grid" id="animalGrid"></section>
+
+    <!-- ANIMAL DETAILS -->
+
+    <section class="details" id="animalDetails">
+
+        <div class="details-emoji" id="detailEmoji">🦁</div>
+
+        <h2 id="detailName">Lion</h2>
+
+        <p id="detailDescription"></p>
+
+        <div class="fact-box">
+            <strong>🏡 Habitat:</strong>
+            <span id="detailHabitat"></span>
+            <br><br>
+
+            <strong>🍎 Food:</strong>
+            <span id="detailFood"></span>
+            <br><br>
+
+            <strong>⭐ Amazing Fact:</strong>
+            <p id="detailFact"></p>
+        </div>
+
+        <div class="detail-buttons">
+
+            <button class="detail-btn" onclick="speakAnimal()">
+                🔊 Hear Animal Name
+            </button>
+
+            <button class="detail-btn"
+            onclick="closeDetails()">
+                ✖ Close
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- QUIZ -->
+
+    <section class="quiz-section">
+
+        <h2>🧠 Animal Quiz Time!</h2>
+
+        <p>Let's see what you have learned.</p>
+
+        <div id="quizArea">
+
+            <div class="quiz-question" id="question">
+                Which animal is known as the King of the Jungle?
+            </div>
+
+            <div class="quiz-options" id="options"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="next-btn" id="nextBtn"
+            onclick="nextQuestion()">
+                Next Question ➜
+            </button>
+
+        </div>
+
+        <div id="quizResult" style="display:none;">
+            <h2>🎉 Quiz Completed!</h2>
+            <p id="finalScore"></p>
+            <button class="detail-btn" onclick="restartQuiz()">
+                🔄 Play Again
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © Kids Fun World | Every Play Opens a New World 🌎
+</footer>
+
+<script>
+
+const animals = [
+
+    {
+        name:"Lion",
+        emoji:"🦁",
+        habitat:"Jungle",
+        food:"Meat",
+        description:"The lion is a large wild cat.",
+        fact:"A group of lions is called a pride."
+    },
+
+    {
+        name:"Elephant",
+        emoji:"🐘",
+        habitat:"Forest",
+        food:"Grass, leaves and fruit",
+        description:"Elephants are the largest living land animals.",
+        fact:"An elephant uses its trunk to smell, drink and pick things up."
+    },
+
+    {
+        name:"Monkey",
+        emoji:"🐒",
+        habitat:"Jungle",
+        food:"Fruits, seeds and insects",
+        description:"Monkeys are clever animals that can climb trees.",
+        fact:"Many monkeys use their tails to help them balance."
+    },
+
+    {
+        name:"Tiger",
+        emoji:"🐅",
+        habitat:"Forest",
+        food:"Meat",
+        description:"Tigers are powerful wild cats with stripes.",
+        fact:"Every tiger has a unique stripe pattern."
+    },
+
+    {
+        name:"Dolphin",
+        emoji:"🐬",
+        habitat:"Ocean",
+        food:"Fish and squid",
+        description:"Dolphins are intelligent marine mammals.",
+        fact:"Dolphins use clicks and whistles to communicate."
+    },
+
+    {
+        name:"Shark",
+        emoji:"🦈",
+        habitat:"Ocean",
+        food:"Fish and other sea animals",
+        description:"Sharks are fish that live in oceans.",
+        fact:"Sharks have skeletons made mostly of cartilage."
+    },
+
+    {
+        name:"Cow",
+        emoji:"🐄",
+        habitat:"Farm",
+        food:"Grass and hay",
+        description:"Cows are farm animals.",
+        fact:"Cows have an excellent sense of smell."
+    },
+
+    {
+        name:"Horse",
+        emoji:"🐎",
+        habitat:"Farm",
+        food:"Grass and hay",
+        description:"Horses are strong animals that can run fast.",
+        fact:"Horses can sleep while standing up."
+    },
+
+    {
+        name:"Camel",
+        emoji:"🐪",
+        habitat:"Desert",
+        food:"Plants and shrubs",
+        description:"Camels are animals adapted to dry environments.",
+        fact:"A camel's hump stores fat, not water."
+    },
+
+    {
+        name:"Fox",
+        emoji:"🦊",
+        habitat:"Forest",
+        food:"Small animals, fruit and insects",
+        description:"Foxes are clever members of the dog family.",
+        fact:"Foxes use their ears to locate sounds."
+    },
+
+    {
+        name:"Octopus",
+        emoji:"🐙",
+        habitat:"Ocean",
+        food:"Crabs and shellfish",
+        description:"Octopuses are fascinating sea animals.",
+        fact:"An octopus has eight arms."
+    },
+
+    {
+        name:"Rabbit",
+        emoji:"🐰",
+        habitat:"Forest",
+        food:"Grass and leafy plants",
+        description:"Rabbits are small mammals with long ears.",
+        fact:"Rabbit teeth continue growing throughout their lives."
+    }
+
+];
+
+let selectedAnimal = null;
+
+const animalGrid = document.getElementById("animalGrid");
+
+function displayAnimals(list) {
+
+    animalGrid.innerHTML = "";
+
+    list.forEach(animal => {
+
+        const card = document.createElement("article");
+        card.className = "animal-card";
+
+        const emoji = document.createElement("div");
+        emoji.className = "animal-emoji";
+        emoji.textContent = animal.emoji;
+
+        const title = document.createElement("h3");
+        title.textContent = animal.name;
+
+        const habitat = document.createElement("p");
+        habitat.textContent = "🏡 " + animal.habitat;
+
+        const button = document.createElement("button");
+        button.className = "view-btn";
+        button.textContent = "Explore";
+
+        button.addEventListener("click", () => {
+            showAnimal(animal.name);
+        });
+
+        card.append(emoji,title,habitat,button);
+        animalGrid.appendChild(card);
+
+    });
+
+}
+
+function filterAnimals(habitat,button) {
+
+    document.querySelectorAll(".filter-btn")
+    .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    const filtered = habitat === "All"
+        ? animals
+        : animals.filter(animal => animal.habitat === habitat);
+
+    displayAnimals(filtered);
+
+    closeDetails();
+}
+
+function showAnimal(name) {
+
+    const animal = animals.find(item => item.name === name);
+
+    if (!animal) return;
+
+    selectedAnimal = animal;
+
+    document.getElementById("detailEmoji").textContent = animal.emoji;
+    document.getElementById("detailName").textContent = animal.name;
+    document.getElementById("detailDescription").textContent = animal.description;
+    document.getElementById("detailHabitat").textContent = animal.habitat;
+    document.getElementById("detailFood").textContent = animal.food;
+    document.getElementById("detailFact").textContent = animal.fact;
+
+    const details = document.getElementById("animalDetails");
+
+    details.classList.add("show");
+
+    details.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+}
+
+function closeDetails() {
+
+    document.getElementById("animalDetails")
+    .classList.remove("show");
+
+}
+
+function speakAnimal() {
+
+    if (!selectedAnimal) return;
+
+    if (!("speechSynthesis" in window)) {
+        alert("Speech is not supported by this browser.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(
+        "This animal is a " + selectedAnimal.name
+    );
+
+    speech.lang = "en-US";
+    speech.rate = 0.85;
+
+    speechSynthesis.speak(speech);
+
+}
+
+displayAnimals(animals);
+
+
+// QUIZ SYSTEM
+
+const questions = [
+
+    {
+        question:"Which animal is known as the King of the Jungle?",
+        options:["Lion","Rabbit","Cow","Horse"],
+        answer:"Lion"
+    },
+
+    {
+        question:"Which animal has a long trunk?",
+        options:["Tiger","Elephant","Fox","Camel"],
+        answer:"Elephant"
+    },
+
+    {
+        question:"Which animal lives in the ocean?",
+        options:["Horse","Cow","Dolphin","Camel"],
+        answer:"Dolphin"
+    },
+
+    {
+        question:"Which animal has eight arms?",
+        options:["Shark","Octopus","Monkey","Rabbit"],
+        answer:"Octopus"
+    },
+
+    {
+        question:"Which animal has a hump?",
+        options:["Camel","Tiger","Fox","Cow"],
+        answer:"Camel"
+    },
+
+    {
+        question:"Which animal has black and orange stripes?",
+        options:["Lion","Tiger","Horse","Dolphin"],
+        answer:"Tiger"
+    },
+
+    {
+        question:"Which animal is commonly found on a farm?",
+        options:["Shark","Octopus","Cow","Dolphin"],
+        answer:"Cow"
+    },
+
+    {
+        question:"Which animal belongs to the dog family?",
+        options:["Fox","Elephant","Camel","Tiger"],
+        answer:"Fox"
+    },
+
+    {
+        question:"Which animal has long ears and likes leafy plants?",
+        options:["Shark","Rabbit","Lion","Octopus"],
+        answer:"Rabbit"
+    },
+
+    {
+        question:"Which animal is famous for living in the sea?",
+        options:["Horse","Monkey","Dolphin","Cow"],
+        answer:"Dolphin"
+    }
+
+];
+
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+
+    answered = false;
+
+    const current = questions[questionIndex];
+
+    document.getElementById("question").textContent =
+        (questionIndex + 1) + ". " + current.question;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("nextBtn").style.display = "none";
+
+    const options = document.getElementById("options");
+
+    options.innerHTML = "";
+
+    current.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.className = "option-btn";
+        button.textContent = option;
+
+        button.addEventListener("click", () => {
+            checkAnswer(option,button);
+        });
+
+        options.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(answer,button) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correct = questions[questionIndex].answer;
+
+    if (answer === correct) {
+
+        score++;
+
+        document.getElementById("feedback").textContent =
+            "🎉 Fantastic! That's correct!";
+
+    } else {
+
+        document.getElementById("feedback").textContent =
+            "😊 Good try! The correct answer is " + correct + ".";
+
+    }
+
+    document.querySelectorAll(".option-btn")
+    .forEach(btn => btn.disabled = true);
+
+    document.getElementById("nextBtn").style.display = "inline-block";
+
+    if (questionIndex === questions.length - 1) {
+        document.getElementById("nextBtn").textContent = "See Results 🏆";
+    }
+
+}
+
+function nextQuestion() {
+
+    questionIndex++;
+
+    if (questionIndex >= questions.length) {
+
+        showResult();
+
+    } else {
+
+        document.getElementById("nextBtn").textContent =
+            "Next Question ➜";
+
+        loadQuestion();
+
+    }
+
+}
+
+function showResult() {
+
+    document.getElementById("quizArea").style.display = "none";
+
+    document.getElementById("quizResult").style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+        "You scored " + score + " out of " + questions.length + "! " +
+        (score >= 8 ? "🌟 Amazing work!" :
+         score >= 5 ? "👏 Great effort!" :
+         "💚 Keep learning and try again!");
+
+}
+
+function restartQuiz() {
+
+    questionIndex = 0;
+    score = 0;
+
+    document.getElementById("quizArea").style.display = "block";
+
+    document.getElementById("quizResult").style.display = "none";
+
+    document.getElementById("nextBtn").textContent =
+        "Next Question ➜";
+
+    loadQuestion();
+
+}
+
+loadQuestion();
+
+function goHome() {
+    window.location.href = "nature-quest.html";
+}
+
+</script>
+
+</body>
+</html>
