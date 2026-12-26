@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29265B">
+<title>Plant Life Adventure | Kids Fun World</title>
+
+<style>
+:root {
+    --dark:#29265B;
+    --purple:#8067E8;
+    --mint:#62DCC5;
+    --green:#43B581;
+    --yellow:#FFD166;
+    --bg:#F5F3FF;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+header {
+    background:var(--dark);
+    color:white;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.logo {
+    font-size:19px;
+    font-weight:bold;
+}
+
+button {
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.home-btn {
+    background:var(--mint);
+    color:var(--dark);
+    border:0;
+    border-radius:25px;
+    padding:11px 16px;
+    font-weight:bold;
+}
+
+.container {
+    width:min(900px,94%);
+    margin:22px auto;
+}
+
+.hero {
+    background:linear-gradient(135deg,#62DCC5,#16845E);
+    color:white;
+    text-align:center;
+    padding:28px 18px;
+    border-radius:24px;
+}
+
+.hero-icon {
+    font-size:65px;
+}
+
+.hero h1 {
+    font-size:clamp(27px,6vw,40px);
+    margin:8px 0;
+}
+
+.hero p {
+    line-height:1.6;
+    max-width:600px;
+    margin:auto;
+}
+
+.section {
+    background:white;
+    padding:22px;
+    border-radius:20px;
+    margin-top:22px;
+    box-shadow:0 4px 15px #29265B10;
+}
+
+.section h2 {
+    text-align:center;
+    margin-top:0;
+}
+
+.growth-stages {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+    margin-top:20px;
+}
+
+.stage {
+    background:#EAF8EF;
+    padding:15px 5px;
+    text-align:center;
+    border-radius:15px;
+}
+
+.stage-icon {
+    font-size:45px;
+}
+
+.stage h3 {
+    font-size:15px;
+}
+
+.stage p {
+    font-size:12px;
+    line-height:1.4;
+    color:#666;
+}
+
+.parts-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+
+.part-card {
+    background:#F3F0FF;
+    padding:16px;
+    text-align:center;
+    border-radius:15px;
+}
+
+.part-card .icon {
+    font-size:40px;
+}
+
+.part-card h3 {
+    margin:8px 0;
+}
+
+.part-card p {
+    font-size:14px;
+    line-height:1.5;
+    color:#666;
+}
+
+.game-area {
+    text-align:center;
+}
+
+.game-question {
+    font-size:19px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.seed-display {
+    font-size:75px;
+    padding:15px;
+}
+
+.options {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    max-width:550px;
+    margin:15px auto;
+}
+
+.option-btn {
+    background:#F3F0FF;
+    border:2px solid #DDD5FF;
+    border-radius:13px;
+    padding:14px 8px;
+    font-size:16px;
+    font-weight:bold;
+    color:var(--dark);
+}
+
+.option-btn:disabled {
+    cursor:default;
+    opacity:.85;
+}
+
+.feedback {
+    min-height:28px;
+    font-weight:bold;
+    margin:12px;
+}
+
+.next-btn,.restart-btn {
+    background:var(--green);
+    color:white;
+    border:0;
+    border-radius:12px;
+    padding:13px 22px;
+    font-weight:bold;
+    font-size:16px;
+    display:none;
+}
+
+.progress {
+    height:12px;
+    background:#EAE7F5;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.progress-fill {
+    height:100%;
+    width:0;
+    background:var(--green);
+    transition:width .3s;
+}
+
+.score {
+    font-weight:bold;
+    color:var(--purple);
+}
+
+.result {
+    display:none;
+    text-align:center;
+}
+
+.result-icon {
+    font-size:65px;
+}
+
+footer {
+    text-align:center;
+    padding:25px;
+    color:#777;
+    font-size:13px;
+}
+
+@media(max-width:650px) {
+    .growth-stages {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:360px) {
+    .parts-grid,.options {
+        grid-template-columns:1fr;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition:none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 KIDS FUN WORLD</div>
+    <button class="home-btn" onclick="goHome()">🏠 Home</button>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-icon">🌱</div>
+        <h1>Plant Life Adventure</h1>
+        <p>
+            Discover the wonderful world of plants!
+            Learn how seeds grow, explore plant parts
+            and become a little nature scientist.
+        </p>
+    </section>
+
+    <!-- PLANT GROWTH -->
+
+    <section class="section">
+
+        <h2>🌻 How Does a Plant Grow?</h2>
+
+        <div class="growth-stages">
+
+            <div class="stage">
+                <div class="stage-icon">🌰</div>
+                <h3>1. Seed</h3>
+                <p>A seed is planted in soil.</p>
+            </div>
+
+            <div class="stage">
+                <div class="stage-icon">🌱</div>
+                <h3>2. Sprout</h3>
+                <p>A tiny root and shoot begin to grow.</p>
+            </div>
+
+            <div class="stage">
+                <div class="stage-icon">🌿</div>
+                <h3>3. Seedling</h3>
+                <p>Leaves and stems grow bigger.</p>
+            </div>
+
+            <div class="stage">
+                <div class="stage-icon">🌻</div>
+                <h3>4. Mature Plant</h3>
+                <p>The plant grows and may produce flowers and seeds.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PLANT PARTS -->
+
+    <section class="section">
+
+        <h2>🌳 Know Your Plant Parts</h2>
+
+        <div class="parts-grid">
+
+            <div class="part-card">
+                <div class="icon">🌱</div>
+                <h3>Roots</h3>
+                <p>Hold the plant in the soil and absorb water and minerals.</p>
+            </div>
+
+            <div class="part-card">
+                <div class="icon">🌿</div>
+                <h3>Stem</h3>
+                <p>Supports the plant and transports water and nutrients.</p>
+            </div>
+
+            <div class="part-card">
+                <div class="icon">🍃</div>
+                <h3>Leaves</h3>
+                <p>Usually make food for the plant using sunlight.</p>
+            </div>
+
+            <div class="part-card">
+                <div class="icon">🌸</div>
+                <h3>Flower</h3>
+                <p>Helps many plants reproduce and form seeds.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INTERACTIVE QUIZ -->
+
+    <section class="section game-area">
+
+        <h2>🧠 Plant Scientist Challenge</h2>
+
+        <p>Answer the questions and earn your nature stars!</p>
+
+        <div class="score">
+            ⭐ Score: <span id="score">0</span>
+            &nbsp; | &nbsp;
+            Question: <span id="questionNumber">1/8</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div id="quizArea">
+
+            <div class="seed-display" id="questionIcon">🌱</div>
+
+            <div class="game-question" id="question"></div>
+
+            <div class="options" id="options"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="next-btn" id="nextBtn"
+            onclick="nextQuestion()">
+                Next Question ➜
+            </button>
+
+        </div>
+
+        <div class="result" id="result">
+
+            <div class="result-icon">🏆</div>
+
+            <h2>Fantastic, Little Scientist!</h2>
+
+            <p id="resultMessage"></p>
+
+            <p id="resultStars" style="font-size:30px;"></p>
+
+            <button class="restart-btn" id="restartBtn"
+            onclick="restartQuiz()">
+                🔄 Play Again
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © Kids Fun World | Every Play Opens a New World 🌎
+</footer>
+
+<script>
+
+const questions = [
+
+    {
+        icon:"🌰",
+        question:"What is the first stage of a plant's life?",
+        options:["Flower","Seed","Fruit","Leaf"],
+        answer:"Seed"
+    },
+
+    {
+        icon:"🌱",
+        question:"Which part absorbs water from the soil?",
+        options:["Flower","Leaf","Roots","Fruit"],
+        answer:"Roots"
+    },
+
+    {
+        icon:"🌿",
+        question:"Which part supports the plant?",
+        options:["Stem","Flower","Seed","Fruit"],
+        answer:"Stem"
+    },
+
+    {
+        icon:"🍃",
+        question:"Which plant part usually makes food using sunlight?",
+        options:["Roots","Leaves","Flowers","Seeds"],
+        answer:"Leaves"
+    },
+
+    {
+        icon:"☀️",
+        question:"What helps most green plants make food?",
+        options:["Moonlight","Sunlight","Plastic","Sand"],
+        answer:"Sunlight"
+    },
+
+    {
+        icon:"💧",
+        question:"What do plants need to grow?",
+        options:["Water","Candy","Chocolate","Soft drinks"],
+        answer:"Water"
+    },
+
+    {
+        icon:"🌸",
+        question:"Which part helps many plants make seeds?",
+        options:["Root","Flower","Stem","Bark"],
+        answer:"Flower"
+    },
+
+    {
+        icon:"🌻",
+        question:"What can a mature sunflower produce?",
+        options:["Seeds","Stones","Plastic","Metal"],
+        answer:"Seeds"
+    }
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionIcon").textContent = q.icon;
+
+    document.getElementById("question").textContent =
+        q.question;
+
+    document.getElementById("questionNumber").textContent =
+        (currentQuestion + 1) + "/" + questions.length;
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("progressFill").style.width =
+        (currentQuestion / questions.length * 100) + "%";
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("nextBtn").style.display = "none";
+
+    const options = document.getElementById("options");
+
+    options.innerHTML = "";
+
+    q.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.className = "option-btn";
+        button.textContent = option;
+
+        button.addEventListener("click", () => {
+            checkAnswer(option,button);
+        });
+
+        options.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(answer,button) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correct = questions[currentQuestion].answer;
+
+    document.querySelectorAll(".option-btn")
+    .forEach(btn => {
+
+        btn.disabled = true;
+
+        if (btn.textContent === correct) {
+            btn.style.background = "#D7F8E7";
+            btn.style.borderColor = "#43B581";
+        }
+
+    });
+
+    if (answer === correct) {
+
+        score += 10;
+
+        document.getElementById("feedback").textContent =
+            "🎉 Wonderful! Correct answer!";
+
+    } else {
+
+        document.getElementById("feedback").textContent =
+            "😊 Good try! Correct answer: " + correct;
+
+    }
+
+    document.getElementById("score").textContent = score;
+
+    const nextBtn = document.getElementById("nextBtn");
+
+    nextBtn.style.display = "inline-block";
+
+    nextBtn.textContent =
+        currentQuestion === questions.length - 1
+        ? "See My Result 🏆"
+        : "Next Question ➜";
+
+}
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion >= questions.length) {
+
+        showResult();
+
+    } else {
+
+        loadQuestion();
+
+    }
+
+}
+
+function showResult() {
+
+    document.getElementById("quizArea").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("progressFill").style.width = "100%";
+
+    document.getElementById("resultMessage").textContent =
+        "You scored " + score + " out of 80 points!";
+
+    let stars = score >= 70 ? "⭐⭐⭐" :
+                score >= 40 ? "⭐⭐" : "⭐";
+
+    document.getElementById("resultStars").textContent = stars;
+
+    document.getElementById("restartBtn").style.display =
+        "inline-block";
+
+}
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("quizArea").style.display = "block";
+
+    document.getElementById("result").style.display = "none";
+
+    loadQuestion();
+
+}
+
+function goHome() {
+
+    window.location.href = "nature-quest.html";
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
