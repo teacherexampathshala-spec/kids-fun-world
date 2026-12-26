@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29265B">
+<title>Dino Runner | Kids Fun World</title>
+
+<style>
+:root {
+    --purple: #7765E3;
+    --deep: #29265B;
+    --mint: #62DCC5;
+    --coral: #FF806E;
+    --yellow: #FFD166;
+    --bg: #F5F3FF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--deep);
+    text-align: center;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 850px;
+    margin: auto;
+    gap: 10px;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+button {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+    font-family: inherit;
+}
+
+.home {
+    background: var(--deep);
+    color: white;
+}
+
+h1 {
+    margin: 25px 0 5px;
+    font-size: clamp(26px, 6vw, 38px);
+}
+
+.subtitle {
+    color: #77758D;
+    margin: 8px 0 20px;
+}
+
+.game-container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 16px;
+    border-radius: 24px;
+    box-shadow: 0 8px 25px #29265B12;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.score-box {
+    background: #F0EDFF;
+    padding: 10px;
+    border-radius: 14px;
+    flex: 1;
+    font-weight: bold;
+}
+
+.score-box span {
+    display: block;
+    color: var(--purple);
+    font-size: 23px;
+    margin-top: 4px;
+}
+
+#game {
+    position: relative;
+    width: 100%;
+    height: clamp(220px, 55vw, 320px);
+    max-height: 320px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(#BFEAFF 0%, #E9F9FF 75%, #D5F4D9 75%);
+    border: 2px solid #D9E9FF;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.sun {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    width: 48px;
+    height: 48px;
+    background: var(--yellow);
+    border-radius: 50%;
+    box-shadow: 0 0 25px #FFD16688;
+}
+
+.cloud {
+    position: absolute;
+    top: 55px;
+    left: 15%;
+    font-size: 35px;
+}
+
+.cloud.two {
+    top: 100px;
+    left: 65%;
+}
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    height: 25%;
+    width: 100%;
+    background: #8BD69B;
+    border-top: 5px solid #62B979;
+}
+
+.dino {
+    position: absolute;
+    bottom: 20%;
+    left: 10%;
+    font-size: clamp(42px, 10vw, 62px);
+    z-index: 3;
+    line-height: 1;
+    transform: scaleX(-1);
+}
+
+.obstacle {
+    position: absolute;
+    bottom: 20%;
+    right: -50px;
+    font-size: 40px;
+    z-index: 2;
+    line-height: 1;
+}
+
+.jump {
+    animation: jump 650ms ease-out;
+}
+
+@keyframes jump {
+    0% { transform: scaleX(-1) translateY(0); }
+    45% { transform: scaleX(-1) translateY(-115px); }
+    100% { transform: scaleX(-1) translateY(0); }
+}
+
+.game-message {
+    margin: 15px 0;
+    font-weight: bold;
+    min-height: 24px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.start {
+    background: var(--purple);
+    color: white;
+}
+
+.jump-btn {
+    background: var(--mint);
+    color: var(--deep);
+    min-width: 125px;
+}
+
+.pause {
+    background: var(--yellow);
+    color: var(--deep);
+}
+
+.instructions {
+    background: #F0EDFF;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: #29265BCC;
+    color: white;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 15px;
+}
+
+.overlay h2 {
+    font-size: 30px;
+    margin: 5px;
+}
+
+.overlay p {
+    font-size: 18px;
+}
+
+.overlay button {
+    background: var(--yellow);
+    color: var(--deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌟 KIDS FUN WORLD</div>
+    <button class="home" onclick="location.href='adventure-orbit.html'">
+        ← Back
+    </button>
+</header>
+
+<h1>🦖 Dino Runner</h1>
+<p class="subtitle">Help Dino jump over obstacles!</p>
+
+<div class="game-container">
+
+    <div class="scoreboard">
+        <div class="score-box">
+            SCORE
+            <span id="score">0</span>
+        </div>
+
+        <div class="score-box">
+            BEST
+            <span id="best">0</span>
+        </div>
+    </div>
+
+    <div id="game">
+
+        <div class="sun"></div>
+        <div class="cloud">☁️</div>
+        <div class="cloud two">☁️</div>
+
+        <div class="ground"></div>
+
+        <div class="dino" id="dino">🦖</div>
+
+        <div class="obstacle" id="obstacle">🌵</div>
+
+        <div class="overlay" id="overlay">
+            <h2 id="resultTitle">Game Over!</h2>
+            <p id="resultText">Great try!</p>
+            <button onclick="startGame()">Play Again ↻</button>
+        </div>
+
+    </div>
+
+    <div class="game-message" id="message">
+        Press Start Game to begin!
+    </div>
+
+    <div class="controls">
+        <button class="start" onclick="startGame()">▶ Start Game</button>
+        <button class="jump-btn" onclick="jump()">⬆ JUMP</button>
+        <button class="pause" onclick="togglePause()">Ⅱ Pause</button>
+    </div>
+
+    <div class="instructions">
+        <strong>🎮 How to Play</strong><br>
+        Tap the JUMP button to avoid the cactus.<br>
+        You can also tap the game area or press SPACE on a keyboard.<br>
+        Avoid obstacles and collect points!
+    </div>
+
+</div>
+
+<script>
+const dino = document.getElementById("dino");
+const obstacle = document.getElementById("obstacle");
+const game = document.getElementById("game");
+const scoreDisplay = document.getElementById("score");
+const bestDisplay = document.getElementById("best");
+const message = document.getElementById("message");
+const overlay = document.getElementById("overlay");
+
+let score = 0;
+let best = Number(localStorage.getItem("dinoBest")) || 0;
+let running = false;
+let paused = false;
+let jumping = false;
+let obstacleX = 0;
+let speed = 4;
+let animationFrame;
+let lastTime = 0;
+let lastObstacle = 0;
+
+bestDisplay.textContent = best;
+
+function startGame() {
+    cancelAnimationFrame(animationFrame);
+
+    score = 0;
+    speed = 4;
+    obstacleX = game.clientWidth + 30;
+    running = true;
+    paused = false;
+    jumping = false;
+    lastTime = 0;
+    lastObstacle = 0;
+
+    scoreDisplay.textContent = "0";
+    obstacle.style.right = "auto";
+    obstacle.style.left = obstacleX + "px";
+    obstacle.textContent = "🌵";
+
+    dino.classList.remove("jump");
+    overlay.style.display = "none";
+
+    message.textContent = "Go Dino! Avoid the obstacles!";
+    animationFrame = requestAnimationFrame(updateGame);
+}
+
+function jump() {
+    if (!running || paused || jumping) return;
+
+    jumping = true;
+    dino.classList.remove("jump");
+
+    // Restart the jump animation reliably.
+    void dino.offsetWidth;
+    dino.classList.add("jump");
+
+    setTimeout(() => {
+        dino.classList.remove("jump");
+        jumping = false;
+    }, 650);
+}
+
+function updateGame(timestamp) {
+    if (!running || paused) return;
+
+    if (!lastTime) lastTime = timestamp;
+
+    const delta = Math.min((timestamp - lastTime) / 16.67, 2);
+    lastTime = timestamp;
+
+    obstacleX -= speed * delta;
+    obstacle.style.left = obstacleX + "px";
+
+    if (obstacleX < -55) {
+        obstacleX = game.clientWidth + 30;
+        score += 10;
+
+        scoreDisplay.textContent = score;
+        speed = Math.min(8, 4 + score / 150);
+    }
+
+    checkCollision();
+
+    if (running) {
+        animationFrame = requestAnimationFrame(updateGame);
+    }
+}
+
+function checkCollision() {
+    const dinoRect = dino.getBoundingClientRect();
+    const obstacleRect = obstacle.getBoundingClientRect();
+
+    // Keep a small safety margin so collisions feel fair.
+    const hit =
+        dinoRect.right - 12 > obstacleRect.left + 9 &&
+        dinoRect.left + 12 < obstacleRect.right - 9 &&
+        dinoRect.bottom - 8 > obstacleRect.top + 8;
+
+    if (hit && !jumping) {
+        endGame();
+    }
+}
+
+function endGame() {
+    running = false;
+    cancelAnimationFrame(animationFrame);
+
+    if (score > best) {
+        best = score;
+        localStorage.setItem("dinoBest", best);
+        bestDisplay.textContent = best;
+    }
+
+    document.getElementById("resultTitle").textContent = "🎉 Nice Try!";
+    document.getElementById("resultText").textContent =
+        "Your score: " + score + " points!";
+
+    overlay.style.display = "flex";
+    message.textContent = "Game over! Let's try again.";
+}
+
+function togglePause() {
+    if (!running && !paused) return;
+
+    if (paused) {
+        paused = false;
+        message.textContent = "Game resumed!";
+        lastTime = 0;
+        animationFrame = requestAnimationFrame(updateGame);
+    } else {
+        paused = true;
+        cancelAnimationFrame(animationFrame);
+        message.textContent = "Game paused. Take a break!";
+    }
+}
+
+// Touch and mouse controls.
+game.addEventListener("pointerdown", (event) => {
+    if (event.target.closest(".overlay")) return;
+    jump();
+});
+
+// Keyboard controls.
+document.addEventListener("keydown", (event) => {
+    if (event.code === "Space" || event.code === "ArrowUp") {
+        event.preventDefault();
+        jump();
+    }
+});
+
+</script>
+
+</body>
+</html>
