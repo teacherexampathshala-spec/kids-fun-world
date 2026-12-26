@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29265B">
+<title>Adventure Orbit | Kids Fun World</title>
+
+<style>
+:root {
+    --dark:#29265B;
+    --purple:#8067E8;
+    --mint:#62DCC5;
+    --coral:#FF806E;
+    --yellow:#FFD166;
+    --bg:#F5F3FF;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+header {
+    background:var(--dark);
+    color:white;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.logo {
+    font-size:19px;
+    font-weight:bold;
+}
+
+button {
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.home-btn {
+    background:var(--mint);
+    color:var(--dark);
+    border:0;
+    border-radius:25px;
+    padding:11px 16px;
+    font-weight:bold;
+}
+
+.container {
+    width:min(1100px,94%);
+    margin:25px auto;
+}
+
+.hero {
+    background:linear-gradient(135deg,#8067E8,#29265B);
+    color:white;
+    padding:35px 18px;
+    border-radius:25px;
+    text-align:center;
+}
+
+.hero-icon {
+    font-size:70px;
+}
+
+.hero h1 {
+    font-size:clamp(30px,6vw,42px);
+    margin:10px 0;
+}
+
+.hero p {
+    line-height:1.6;
+    max-width:600px;
+    margin:auto;
+}
+
+.section-title {
+    text-align:center;
+    margin:35px 0 20px;
+}
+
+.games-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+}
+
+.game-card {
+    background:white;
+    border-radius:20px;
+    padding:22px;
+    text-align:center;
+    box-shadow:0 5px 20px #29265B12;
+    border:2px solid transparent;
+    transition:transform .2s,border-color .2s;
+}
+
+.game-card:hover {
+    transform:translateY(-4px);
+    border-color:var(--mint);
+}
+
+.game-icon {
+    width:105px;
+    height:105px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 15px;
+    border-radius:25px;
+    background:#F0EDFF;
+    font-size:58px;
+}
+
+.game-card h3 {
+    font-size:21px;
+    margin:10px 0;
+}
+
+.game-card p {
+    color:#777;
+    font-size:14px;
+    line-height:1.5;
+    min-height:42px;
+}
+
+.play-btn {
+    width:100%;
+    background:var(--purple);
+    color:white;
+    border:0;
+    border-radius:12px;
+    padding:13px;
+    font-size:16px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.featured {
+    background:linear-gradient(135deg,#FFE6D9,#FFF2CE);
+}
+
+.featured .game-icon {
+    background:#FFFFFFAA;
+}
+
+.featured .play-btn {
+    background:var(--coral);
+}
+
+.coming-soon {
+    background:#999;
+}
+
+.adventure-box {
+    background:#E8E4FF;
+    padding:23px;
+    border-radius:20px;
+    text-align:center;
+    margin-top:25px;
+    line-height:1.6;
+}
+
+footer {
+    text-align:center;
+    padding:25px;
+    color:#777;
+    font-size:13px;
+}
+
+@media(max-width:600px) {
+    .games-grid {
+        grid-template-columns:1fr;
+    }
+
+    .hero {
+        padding:28px 15px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition:none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 KIDS FUN WORLD</div>
+    <button class="home-btn" onclick="goHome()">🏠 Home</button>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <div class="hero-icon">🚀</div>
+
+        <h1>Welcome to Adventure Orbit!</h1>
+
+        <p>
+            Get ready for exciting challenges!
+            Pop balloons, explore mysterious worlds,
+            collect treasures and become an adventure champion.
+        </p>
+
+        <div style="font-size:35px;margin-top:15px;">
+            ⭐ 🪐 🚀 🎮
+        </div>
+
+    </section>
+
+    <h2 class="section-title">🎮 Choose Your Adventure</h2>
+
+    <section class="games-grid">
+
+        <!-- BALLOON POP -->
+
+        <article class="game-card featured">
+
+            <div class="game-icon">🎈</div>
+
+            <h3>Balloon Pop</h3>
+
+            <p>
+                Pop colourful balloons and enjoy
+                a fun arcade challenge!
+            </p>
+
+            <button class="play-btn"
+            onclick="openGame('ballon-pop.html')">
+                ▶ Play Now
+            </button>
+
+        </article>
+
+        <!-- DINO RUNNER -->
+
+        <article class="game-card">
+
+            <div class="game-icon">🦖</div>
+
+            <h3>Dino Runner</h3>
+
+            <p>
+                Help a friendly dinosaur jump over
+                obstacles and explore.
+            </p>
+
+            <button class="play-btn"
+            onclick="openGame('dino-runner.html')">
+                ▶ Play Now
+            </button>
+
+        </article>
+
+        <!-- TREASURE HUNT -->
+
+        <article class="game-card">
+
+            <div class="game-icon">🗺️</div>
+
+            <h3>Treasure Hunt</h3>
+
+            <p>
+                Follow clues, solve puzzles and
+                discover hidden treasures.
+            </p>
+
+            <button class="play-btn"
+            onclick="openGame('treasure-hunt.html')">
+                ▶ Play Now
+            </button>
+
+        </article>
+
+        <!-- FRUIT CATCHER -->
+
+        <article class="game-card">
+
+            <div class="game-icon">🍎</div>
+
+            <h3>Fruit Catcher</h3>
+
+            <p>
+                Catch falling fruits and avoid
+                missing your favourite treats.
+            </p>
+
+            <button class="play-btn"
+            onclick="openGame('fruit-catcher.html')">
+                ▶ Play Now
+            </button>
+
+        </article>
+
+    </section>
+
+    <section class="adventure-box">
+
+        <h2>🌟 Ready, Little Explorer?</h2>
+
+        <p>
+            Every adventure brings a new discovery.
+            Play, explore, learn and enjoy your journey!
+        </p>
+
+        <div style="font-size:38px;">
+            🧑‍🚀 🚀 🌈 🪐
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © Kids Fun World | Every Play Opens a New World 🌎
+</footer>
+
+<script>
+
+function goHome() {
+    window.location.href = "index.html";
+}
+
+function openGame(page) {
+    window.location.href = page;
+}
+
+</script>
+
+</body>
+</html>
